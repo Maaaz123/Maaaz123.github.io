@@ -137,6 +137,23 @@ body:has(#role-tri:checked) .site .zone.z-tri{background:var(--blue-bg);color:va
 body:has(#role-trt:checked) .site .zone.z-trt{background:var(--blue-bg);color:var(--blue)} body:has(#role-trt:checked) .site .zone.z-trt b{color:var(--blue)}
 body:has(#role-trn:checked) .site .zone.z-trn{background:var(--blue-bg);color:var(--blue)} body:has(#role-trn:checked) .site .zone.z-trn b{color:var(--blue)}
 
+.row .pid{color:inherit;border-bottom:1px dashed var(--text-3)} .row .pid:hover{color:var(--blue);border-color:var(--blue)}
+.ov-head .chip .tdot{width:9px;height:9px}
+/* notices: directives / circulars from the commander or any coordinator */
+.icon-btn{position:relative}
+.icon-btn .badge{position:absolute;top:-2px;left:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid var(--surface)}
+.notice-bar{display:flex;gap:10px;align-items:flex-start;margin:10px 16px 0;padding:10px 12px;border-radius:12px;background:var(--orange-bg);font-size:13px;line-height:1.5}
+.notice-bar svg.i{color:var(--orange);margin-top:2px}
+.notice-bar b{display:block;font-size:12px;color:var(--orange)}
+.notice-bar .act{margin-inline-start:auto;height:32px;min-width:0;padding:0 10px;font-size:12px}
+.msg{padding:14px 0;border-bottom:1px solid var(--border)}
+.msg:last-child{border-bottom:0}
+.msg .head{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-2)}
+.msg .head b{color:var(--text);font-size:13px}
+.msg .head .time{margin-inline-start:auto}
+.msg p{margin-top:6px;font-size:14px;line-height:1.6}
+.msg .meta{margin-top:6px;font-size:12px;color:var(--text-3)}
+.msg .kind{height:22px;font-size:11px;padding:0 8px}
 /* triage form: colour only */
 .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .swatches input{display:none}
@@ -371,6 +388,51 @@ textarea.input{height:72px;padding:10px 14px;resize:none}
 }
 /* shorter portrait tablets (iPad mini / 10.2"): shrink the map slightly so the scene and both hospitals fit */
 @media (orientation:portrait) and (max-height:1120px){ :root{--ms:.78; --fy:400px; --sheet-h:34vh} }
+/* =========================================================
+   Phones: top bar on one line, KPIs scroll sideways, panel = bottom sheet, every overlay = full-width bottom sheet
+   ========================================================= */
+@media (max-width:600px){
+  :root{--gap:12px; --top:68px; --kpi-h:92px; --card-h:56px; --sheet-h:44vh; --ms:.72; --fx:520px; --fy:396px}
+  .logo{display:none}
+  .top-actions{left:var(--gap);right:var(--gap);top:12px;gap:8px}
+  .coord-wrap{flex:1;min-width:0}
+  .coord{height:44px;padding:0 10px 0 6px;min-width:0}
+  .coord > div{min-width:0} .coord > div > div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+  .coord .live{font-size:11px}
+  .icon-btn{width:44px;height:44px;flex:none}
+  .top-actions a.icon-btn[title="الملاحة"]{display:none}
+  .role-menu{top:52px;width:min(300px,calc(100vw - 24px))}
+  .kpis{top:var(--top);left:var(--gap);right:var(--gap);padding:8px;gap:8px;overflow-x:auto;scrollbar-width:none;flex-direction:row}
+  .kpis::-webkit-scrollbar{display:none}
+  .kpi-group{flex:none!important;flex-wrap:nowrap;align-content:stretch}
+  .kpi-head{display:none}
+  .kpi-group + .kpi-group{border-inline-start:1px solid var(--border);border-top:0;padding:0;padding-inline-start:8px}
+  .kpi{flex:none;width:76px;padding:8px}
+  .kpi .v{font-size:19px}
+  .kpi .l{white-space:normal!important;overflow:visible!important;font-size:11.5px;line-height:1.3}
+  .kpi.alert{width:92px}
+  .legend{top:calc(var(--top) + var(--kpi-h) + 8px)}
+  .legend label{height:36px;font-size:12px}
+  .incident{left:var(--gap);right:var(--gap);height:var(--card-h);padding:0 10px;gap:10px;bottom:calc(var(--sheet-h) + var(--gap) + 8px)}
+  .incident h1{font-size:14px}
+  .incident .btn{height:38px;padding:0 12px;font-size:13px}
+  .incident .ic{width:32px;height:32px;border-radius:10px}
+  .panel{left:var(--gap);right:var(--gap);bottom:var(--gap);height:var(--sheet-h)}
+  .tabs{overflow-x:auto;scrollbar-width:none}
+  .tabs label{flex:none;padding:10px 10px 12px}
+  .pane{padding:0 12px 12px}
+  .notice-bar{margin:8px 12px 0}
+  .overlay .sheet,.overlay .modal{top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;max-height:92vh;transform:none;border-radius:20px 20px 0 0}
+  .ov-head{padding:16px}
+  .ov-body{padding:4px 16px 16px}
+  .ov-foot,.stack{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .opts label{min-width:0;padding:0 12px;font-size:13px}
+  .grid2{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .tile{padding:10px}
+  .tile .v{font-size:20px}
+  .swatches label{height:56px}
+}
 </style>
 </head>
 <body>
@@ -396,6 +458,7 @@ textarea.input{height:72px;padding:10px 14px;resize:none}
   <symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
 </svg>
 
@@ -492,7 +555,7 @@ textarea.input{height:72px;padding:10px 14px;resize:none}
         <span class="avatar" data-roles="cmd">ف</span><div data-roles="cmd"><div style="font-weight:600">فيصل الدوسري · قائد منطقة الحدث</div><span class="live">قائد + 8 منسقين في الحدث</span></div>
         <span class="avatar" data-roles="tri">س</span><div data-roles="tri"><div style="font-weight:600">سلطان العتيبي · منسق منطقة الفرز 1</div><span class="live">قائد + 8 منسقين في الحدث</span></div>
         <span class="avatar" data-roles="trt">ن</span><div data-roles="trt"><div style="font-weight:600">نورة الشهري · منسق منطقة العلاج 1</div><span class="live">قائد + 8 منسقين في الحدث</span></div>
-        <span class="avatar" data-roles="trn" style="font-size:17px">أ</span><div data-roles="trn"><div style="font-weight:600">أنس · منسق منطقة النقل 1</div><span class="live">قائد + 8 منسقين في الحدث</span></div>
+        <span class="avatar" data-roles="trn">ع</span><div data-roles="trn"><div style="font-weight:600">عمر الشمري · منسق منطقة النقل 1</div><span class="live">قائد + 8 منسقين في الحدث</span></div>
         <span class="avatar" data-roles="stg" style="font-size:17px">أ</span><div data-roles="stg"><div style="font-weight:600">أحمد الزهراني · منسق منطقة الإسناد 1</div><span class="live">قائد + 8 منسقين في الحدث</span></div>
         <svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
       </summary>
@@ -501,10 +564,11 @@ textarea.input{height:72px;padding:10px 14px;resize:none}
         <label for="role-cmd"><span class="avatar">ف</span><span>قائد منطقة الحدث<small>فيصل الدوسري</small></span></label>
         <label for="role-tri"><span class="avatar">س</span><span>منسق منطقة الفرز 1<small>سلطان العتيبي</small></span></label>
         <label for="role-trt"><span class="avatar">ن</span><span>منسق منطقة العلاج 1<small>نورة الشهري</small></span></label>
-        <label for="role-trn"><span class="avatar" style="font-size:17px">أ</span><span>منسق منطقة النقل 1<small>أنس</small></span></label>
+        <label for="role-trn"><span class="avatar">ع</span><span>منسق منطقة النقل 1<small>عمر الشمري</small></span></label>
         <label for="role-stg"><span class="avatar" style="font-size:17px">أ</span><span>منسق منطقة الإسناد 1<small>أحمد الزهراني</small></span></label>
       </div>
     </details>
+    <a class="icon-btn" href="#notices" title="التعاميم والتوجيهات"><svg class="i"><use href="#i-mega"/></svg><span class="badge num">2</span></a>
     <a class="icon-btn" href="#" title="الملاحة"><svg class="i"><use href="#i-nav"/></svg></a>
     <label class="icon-btn" for="dark" title="الوضع الليلي"><svg class="i"><use href="#i-moon"/></svg></label>
   </div>
@@ -550,6 +614,8 @@ textarea.input{height:72px;padding:10px 14px;resize:none}
     <div class="panel-cta" data-roles="trn"><a class="btn primary block" href="#assign"><svg class="i"><use href="#i-plus"/></svg>إسناد مريض لسيارة</a></div>
     <div class="panel-cta" data-roles="stg"><a class="btn primary block" href="#register"><svg class="i"><use href="#i-plus"/></svg>تسجيل سيارة</a></div>
 
+    <div class="notice-bar" data-roles="tri trt trn stg"><svg class="i sm"><use href="#i-mega"/></svg><div><b>تعميم من قائد الحدث · 14:38</b>مستشفى الحبيب لا يستقبل. حوّلوا الحالات الحمراء إلى مدينة الملك سعود.</div><a class="act" href="#notices">اطّلعت</a></div>
+
     <!-- قائد منطقة الحدث -->
     <div class="pane p1" data-roles="cmd">
       <div class="section-title"><span>الفرز</span><span class="num">منطقتان</span></div>
@@ -559,14 +625,14 @@ textarea.input{height:72px;padding:10px 14px;resize:none}
       <div class="row"><div class="main"><div class="t">علاج 1</div><div class="s">2 مرضى · نورة الشهري</div></div><span class="side">بدأ علاج 1 من 2</span></div>
       <div class="row"><div class="main"><div class="t">علاج 2</div><div class="s">مريض واحد · ريم العمري</div></div><span class="side">بدأ العلاج</span></div>
       <div class="section-title"><span>النقل</span><span class="num">منطقتان</span></div>
-      <div class="row"><div class="main"><div class="t">نقل 1</div><div class="s">2 مرضى · أنس</div></div><span class="side">سيارة قادمة لـ P-008</span></div>
+      <div class="row"><div class="main"><div class="t">نقل 1</div><div class="s">2 مرضى · عمر الشمري</div></div><span class="side">سيارة قادمة لـ P-008</span></div>
       <div class="row"><div class="main"><div class="t">نقل 2</div><div class="s">مريض واحد · خالد الحربي</div></div><span class="side">بانتظار سيارة</span></div>
       <div class="section-title"><span>الإسناد</span><span class="num">منطقتان</span></div>
       <div class="row"><div class="main"><div class="t">إسناد 1</div><div class="s">3 سيارات جاهزة · أحمد الزهراني</div></div><span class="side"><span style="color:var(--red)">الناقص 2</span></span></div>
       <div class="row"><div class="main"><div class="t">إسناد 2</div><div class="s">سيارة جاهزة · بدر السبيعي</div></div><span class="side"></span></div>
       <div class="section-title"><span>في الطريق للمستشفيات</span><span class="num">2</span></div>
-      <div class="row"><i class="tdot red" title="P-006"></i><div class="main"><div class="t num">P-006</div><div class="s">RCD-1151 · مدينة الملك سعود الطبية</div></div><a class="act" href="#assign" data-roles="trn">تغيير المستشفى</a></div>
-      <div class="row"><i class="tdot yellow" title="P-007"></i><div class="main"><div class="t num">P-007</div><div class="s">RCD-1162 · مستشفى دله – النخيل</div></div><a class="act" href="#assign" data-roles="trn">تغيير المستشفى</a></div>
+      <div class="row"><i class="tdot red" title="P-006"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-006</a></div><div class="s">RCD-1151 · مدينة الملك سعود الطبية</div></div><a class="act" href="#assign" data-roles="trn">تغيير المستشفى</a></div>
+      <div class="row"><i class="tdot yellow" title="P-007"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-007</a></div><div class="s">RCD-1162 · مستشفى دله – النخيل</div></div><a class="act" href="#assign" data-roles="trn">تغيير المستشفى</a></div>
     </div>
     <div class="pane p2" data-roles="cmd">
       <div class="section-title"><span>جاهزة في منطقة الإسناد 1</span><span class="num">3</span></div>
@@ -585,68 +651,68 @@ textarea.input{height:72px;padding:10px 14px;resize:none}
     </div>
     <div class="pane p3" data-roles="cmd">
       <div class="section-title"><span>فرز 1</span><span class="num">2</span></div>
-      <div class="row"><i class="tdot black" title="P-013"></i><div class="main"><div class="t num">P-013</div><div class="s">سُجّل 14:39</div></div><span class="stat">مساره لم يُحدَّد</span></div>
-      <div class="row"><i class="tdot red" title="P-012"></i><div class="main"><div class="t num">P-012</div><div class="s">سُجّل 14:38</div></div><a class="act primary" href="#" data-roles="tri">إرسال للعلاج</a></div>
+      <div class="row"><i class="tdot black" title="P-013"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-013</a></div><div class="s">سُجّل 14:39</div></div><span class="stat">مساره لم يُحدَّد</span></div>
+      <div class="row"><i class="tdot red" title="P-012"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-012</a></div><div class="s">سُجّل 14:38</div></div><a class="act primary" href="#" data-roles="tri">إرسال للعلاج</a></div>
       <div class="section-title"><span>فرز 2</span><span class="num">1</span></div>
-      <div class="row"><i class="tdot yellow" title="P-011"></i><div class="main"><div class="t num">P-011</div><div class="s">سُجّل 14:36 · ماجد القحطاني</div></div></div>
+      <div class="row"><i class="tdot yellow" title="P-011"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-011</a></div><div class="s">سُجّل 14:36 · ماجد القحطاني</div></div></div>
       <div class="section-title"><span>علاج 1</span><span class="num">2</span></div>
-      <div class="row"><i class="tdot red" title="P-010"></i><div class="main"><div class="t num">P-010</div><div class="s">وصل العلاج 14:32</div></div><a class="act primary" href="#treat" data-roles="trt">بدء العلاج</a></div>
-      <div class="row"><i class="tdot red" title="P-009"></i><div class="main"><div class="t num">P-009</div><div class="s">بدأ 14:34 · غُيّر لونه</div></div><a class="act" href="#" data-roles="trt">جاهز للنقل</a></div>
+      <div class="row"><i class="tdot red" title="P-010"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-010</a></div><div class="s">وصل العلاج 14:32</div></div><a class="act primary" href="#treat" data-roles="trt">بدء العلاج</a></div>
+      <div class="row"><i class="tdot red" title="P-009"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-009</a></div><div class="s">بدأ 14:34 · غُيّر لونه</div></div><a class="act" href="#" data-roles="trt">جاهز للنقل</a></div>
       <div class="section-title"><span>علاج 2</span><span class="num">1</span></div>
-      <div class="row"><i class="tdot yellow" title="P-014"></i><div class="main"><div class="t num">P-014</div><div class="s">بدأ العلاج 14:36 · ريم العمري</div></div></div>
+      <div class="row"><i class="tdot yellow" title="P-014"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-014</a></div><div class="s">بدأ العلاج 14:36 · ريم العمري</div></div></div>
       <div class="section-title"><span>نقل 1</span><span class="num">2</span></div>
-      <div class="row"><i class="tdot yellow" title="P-004"></i><div class="main"><div class="t num">P-004</div><div class="s">جاهز للنقل منذ 14:35</div></div><a class="act primary" href="#assign" data-roles="trn">إسناد</a></div>
-      <div class="row"><i class="tdot red" title="P-008"></i><div class="main"><div class="t num">P-008</div><div class="s">RCD-1188 · مدينة الملك سعود الطبية</div></div><span class="stat blue">السيارة قادمة</span></div>
+      <div class="row"><i class="tdot yellow" title="P-004"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-004</a></div><div class="s">جاهز للنقل منذ 14:35</div></div><a class="act primary" href="#assign" data-roles="trn">إسناد</a></div>
+      <div class="row"><i class="tdot red" title="P-008"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-008</a></div><div class="s">RCD-1188 · مدينة الملك سعود الطبية</div></div><span class="stat blue">السيارة قادمة</span></div>
       <div class="section-title"><span>نقل 2</span><span class="num">1</span></div>
-      <div class="row"><i class="tdot green" title="P-015"></i><div class="main"><div class="t num">P-015</div><div class="s">جاهز للنقل منذ 14:37 · خالد الحربي</div></div></div>
+      <div class="row"><i class="tdot green" title="P-015"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-015</a></div><div class="s">جاهز للنقل منذ 14:37 · خالد الحربي</div></div></div>
       <div class="section-title"><span>في الطريق</span><span class="num">2</span></div>
-      <div class="row"><i class="tdot red" title="P-006"></i><div class="main"><div class="t num">P-006</div><div class="s">RCD-1151 · مدينة الملك سعود الطبية</div></div><a class="act" href="#assign" data-roles="trn">تغيير المستشفى</a></div>
-      <div class="row"><i class="tdot yellow" title="P-007"></i><div class="main"><div class="t num">P-007</div><div class="s">RCD-1162 · مستشفى دله – النخيل</div></div><a class="act" href="#assign" data-roles="trn">تغيير المستشفى</a></div>
+      <div class="row"><i class="tdot red" title="P-006"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-006</a></div><div class="s">RCD-1151 · مدينة الملك سعود الطبية</div></div><a class="act" href="#assign" data-roles="trn">تغيير المستشفى</a></div>
+      <div class="row"><i class="tdot yellow" title="P-007"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-007</a></div><div class="s">RCD-1162 · مستشفى دله – النخيل</div></div><a class="act" href="#assign" data-roles="trn">تغيير المستشفى</a></div>
       <div class="section-title"><span>سُلّموا</span><span class="num">4</span></div>
-      <div class="row"><i class="tdot green" title="P-005"></i><div class="main"><div class="t num">P-005</div><div class="s">RCD-1140 · مستشفى الحبيب – السليمانية</div></div><span class="stat num">14:31</span></div>
-      <div class="row"><i class="tdot red" title="P-003"></i><div class="main"><div class="t num">P-003</div><div class="s">RCD-1179 · مدينة الملك سعود الطبية</div></div><span class="stat num">14:05</span></div>
-      <div class="row"><i class="tdot yellow" title="P-002"></i><div class="main"><div class="t num">P-002</div><div class="s">RCD-1204 · مستشفى دله – النخيل</div></div><span class="stat num">14:01</span></div>
-      <div class="row"><i class="tdot green" title="P-001"></i><div class="main"><div class="t num">P-001</div><div class="s">RCD-1151 · مستشفى الحبيب – السليمانية</div></div><span class="stat num">13:58</span></div>
+      <div class="row"><i class="tdot green" title="P-005"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-005</a></div><div class="s">RCD-1140 · مستشفى الحبيب – السليمانية</div></div><span class="stat num">14:31</span></div>
+      <div class="row"><i class="tdot red" title="P-003"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-003</a></div><div class="s">RCD-1179 · مدينة الملك سعود الطبية</div></div><span class="stat num">14:05</span></div>
+      <div class="row"><i class="tdot yellow" title="P-002"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-002</a></div><div class="s">RCD-1204 · مستشفى دله – النخيل</div></div><span class="stat num">14:01</span></div>
+      <div class="row"><i class="tdot green" title="P-001"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-001</a></div><div class="s">RCD-1151 · مستشفى الحبيب – السليمانية</div></div><span class="stat num">13:58</span></div>
     </div>
 
     <!-- منسق منطقة الفرز 1 -->
     <div class="pane p1" data-roles="tri">
       <div class="section-title"><span>في منطقة الفرز 1</span><span class="num">2</span></div>
-      <div class="row"><i class="tdot black" title="P-013"></i><div class="main"><div class="t num">P-013</div><div class="s">سُجّل 14:39</div></div><span class="stat">مساره لم يُحدَّد</span></div>
-      <div class="row"><i class="tdot red" title="P-012"></i><div class="main"><div class="t num">P-012</div><div class="s">سُجّل 14:38</div></div><a class="act primary" href="#" data-roles="tri">إرسال للعلاج</a></div>
+      <div class="row"><i class="tdot black" title="P-013"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-013</a></div><div class="s">سُجّل 14:39</div></div><span class="stat">مساره لم يُحدَّد</span></div>
+      <div class="row"><i class="tdot red" title="P-012"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-012</a></div><div class="s">سُجّل 14:38</div></div><a class="act primary" href="#" data-roles="tri">إرسال للعلاج</a></div>
       <div class="section-title"><span>أُرسلوا للعلاج</span><span class="num">2</span></div>
-      <div class="row"><i class="tdot red" title="P-010"></i><div class="main"><div class="t num">P-010</div><div class="s">أُرسل 14:32</div></div><span class="stat">في علاج 1</span></div>
-      <div class="row"><i class="tdot red" title="P-009"></i><div class="main"><div class="t num">P-009</div><div class="s">أُرسل 14:30</div></div><span class="stat">في علاج 1</span></div>
+      <div class="row"><i class="tdot red" title="P-010"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-010</a></div><div class="s">أُرسل 14:32</div></div><span class="stat">في علاج 1</span></div>
+      <div class="row"><i class="tdot red" title="P-009"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-009</a></div><div class="s">أُرسل 14:30</div></div><span class="stat">في علاج 1</span></div>
     </div>
 
     <!-- منسق منطقة العلاج 1 -->
     <div class="pane p1" data-roles="trt">
       <div class="section-title"><span>لم يبدأ علاجهم</span><span class="num">1</span></div>
-      <div class="row"><i class="tdot red" title="P-010"></i><div class="main"><div class="t num">P-010</div><div class="s">وصل العلاج 14:32</div></div><a class="act primary" href="#treat" data-roles="trt">بدء العلاج</a></div>
+      <div class="row"><i class="tdot red" title="P-010"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-010</a></div><div class="s">وصل العلاج 14:32</div></div><a class="act primary" href="#treat" data-roles="trt">بدء العلاج</a></div>
       <div class="section-title"><span>تحت العلاج</span><span class="num">1</span></div>
-      <div class="row"><i class="tdot red" title="P-009"></i><div class="main"><div class="t num">P-009</div><div class="s">بدأ 14:34 · غُيّر لونه</div></div><a class="act" href="#" data-roles="trt">جاهز للنقل</a></div>
+      <div class="row"><i class="tdot red" title="P-009"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-009</a></div><div class="s">بدأ 14:34 · غُيّر لونه</div></div><a class="act" href="#" data-roles="trt">جاهز للنقل</a></div>
       <div class="section-title"><span>أُرسلوا لمنطقة النقل</span><span class="num">2</span></div>
-      <div class="row"><i class="tdot yellow" title="P-004"></i><div class="main"><div class="t num">P-004</div><div class="s">جاهز للنقل 14:35</div></div><span class="stat">بانتظار سيارة</span></div>
-      <div class="row"><i class="tdot red" title="P-008"></i><div class="main"><div class="t num">P-008</div><div class="s">جاهز للنقل 14:29</div></div><span class="stat blue">السيارة قادمة</span></div>
+      <div class="row"><i class="tdot yellow" title="P-004"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-004</a></div><div class="s">جاهز للنقل 14:35</div></div><span class="stat">بانتظار سيارة</span></div>
+      <div class="row"><i class="tdot red" title="P-008"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-008</a></div><div class="s">جاهز للنقل 14:29</div></div><span class="stat blue">السيارة قادمة</span></div>
     </div>
 
     <!-- منسق منطقة النقل 1 -->
     <div class="pane p1" data-roles="trn">
       <div class="section-title"><span>بانتظار النقل</span><span class="num">2</span></div>
-      <div class="row"><i class="tdot yellow" title="P-004"></i><div class="main"><div class="t num">P-004</div><div class="s">جاهز للنقل منذ 14:35</div></div><a class="act primary" href="#assign" data-roles="trn">إسناد</a></div>
-      <div class="row"><i class="tdot red" title="P-008"></i><div class="main"><div class="t num">P-008</div><div class="s">RCD-1188 · مدينة الملك سعود الطبية</div></div><span class="stat blue">السيارة قادمة</span></div>
+      <div class="row"><i class="tdot yellow" title="P-004"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-004</a></div><div class="s">جاهز للنقل منذ 14:35</div></div><a class="act primary" href="#assign" data-roles="trn">إسناد</a></div>
+      <div class="row"><i class="tdot red" title="P-008"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-008</a></div><div class="s">RCD-1188 · مدينة الملك سعود الطبية</div></div><span class="stat blue">السيارة قادمة</span></div>
       <div class="section-title"><span>قادمون من علاج 1</span><span class="num">1</span></div>
-      <div class="row"><i class="tdot red" title="P-009"></i><div class="main"><div class="t num">P-009</div><div class="s">تحت العلاج منذ 14:34</div></div><span class="stat">لم يُجهّز بعد</span></div>
+      <div class="row"><i class="tdot red" title="P-009"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-009</a></div><div class="s">تحت العلاج منذ 14:34</div></div><span class="stat">لم يُجهّز بعد</span></div>
     </div>
     <div class="pane p2" data-roles="trn">
       <div class="section-title"><span>في الطريق</span><span class="num">2</span></div>
-      <div class="row"><i class="tdot red" title="P-006"></i><div class="main"><div class="t num">P-006</div><div class="s">RCD-1151 · مدينة الملك سعود الطبية</div></div><a class="act" href="#assign" data-roles="trn">تغيير المستشفى</a></div>
-      <div class="row"><i class="tdot yellow" title="P-007"></i><div class="main"><div class="t num">P-007</div><div class="s">RCD-1162 · مستشفى دله – النخيل</div></div><a class="act" href="#assign" data-roles="trn">تغيير المستشفى</a></div>
+      <div class="row"><i class="tdot red" title="P-006"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-006</a></div><div class="s">RCD-1151 · مدينة الملك سعود الطبية</div></div><a class="act" href="#assign" data-roles="trn">تغيير المستشفى</a></div>
+      <div class="row"><i class="tdot yellow" title="P-007"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-007</a></div><div class="s">RCD-1162 · مستشفى دله – النخيل</div></div><a class="act" href="#assign" data-roles="trn">تغيير المستشفى</a></div>
       <div class="section-title"><span>سُلّموا</span><span class="num">4</span></div>
-      <div class="row"><i class="tdot green" title="P-005"></i><div class="main"><div class="t num">P-005</div><div class="s">RCD-1140 · مستشفى الحبيب – السليمانية</div></div><span class="stat num">14:31</span></div>
-      <div class="row"><i class="tdot red" title="P-003"></i><div class="main"><div class="t num">P-003</div><div class="s">RCD-1179 · مدينة الملك سعود الطبية</div></div><span class="stat num">14:05</span></div>
-      <div class="row"><i class="tdot yellow" title="P-002"></i><div class="main"><div class="t num">P-002</div><div class="s">RCD-1204 · مستشفى دله – النخيل</div></div><span class="stat num">14:01</span></div>
-      <div class="row"><i class="tdot green" title="P-001"></i><div class="main"><div class="t num">P-001</div><div class="s">RCD-1151 · مستشفى الحبيب – السليمانية</div></div><span class="stat num">13:58</span></div>
+      <div class="row"><i class="tdot green" title="P-005"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-005</a></div><div class="s">RCD-1140 · مستشفى الحبيب – السليمانية</div></div><span class="stat num">14:31</span></div>
+      <div class="row"><i class="tdot red" title="P-003"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-003</a></div><div class="s">RCD-1179 · مدينة الملك سعود الطبية</div></div><span class="stat num">14:05</span></div>
+      <div class="row"><i class="tdot yellow" title="P-002"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-002</a></div><div class="s">RCD-1204 · مستشفى دله – النخيل</div></div><span class="stat num">14:01</span></div>
+      <div class="row"><i class="tdot green" title="P-001"></i><div class="main"><div class="t num"><a class="pid" href="#patient">P-001</a></div><div class="s">RCD-1151 · مستشفى الحبيب – السليمانية</div></div><span class="stat num">13:58</span></div>
     </div>
 
     <!-- منسق منطقة الإسناد 1 -->
@@ -656,7 +722,7 @@ textarea.input{height:72px;padding:10px 14px;resize:none}
       <a class="row" href="#unit"><span class="dot" style="--c:var(--s-staging)"></span><div class="main"><div class="t">RCD-1204 <span class="pill grey" style="height:22px">BLS</span></div><div class="s">طاقم 2 · سُجّلت 14:20</div></div><span class="side">منذ 16 د</span></a>
       <a class="row" href="#unit"><span class="dot" style="--c:var(--s-staging)"></span><div class="main"><div class="t">EXT-03 <span class="tag-ext">خارجي</span></div><div class="s">شركة النخبة للإسعاف · BLS · سجّلها مركز العمليات</div></div><span class="side">منذ 9 د</span></a>
       <div class="section-title"><span>طلبات منسقي النقل</span><span class="num">1</span></div>
-      <div class="row"><span class="dot" style="--c:var(--s-to-scene)"></span><div class="main"><div class="t">RCD-1188 → نقل 1</div><div class="s">لاستلام P-008 · طلبها أنس 14:36</div></div><span class="stat blue">أُرسلت</span></div>
+      <div class="row"><span class="dot" style="--c:var(--s-to-scene)"></span><div class="main"><div class="t">RCD-1188 → نقل 1</div><div class="s">لاستلام P-008 · طلبها عمر الشمري 14:36</div></div><span class="stat blue">أُرسلت</span></div>
       <div class="section-title"><span>دعوات السيارات الخارجية</span><span class="num">2</span></div>
       <div class="row"><svg class="i" style="color:var(--text-2)"><use href="#i-link"/></svg><div class="main"><div class="t">EXT-04 · شركة الرعاية الطبية</div><div class="s">فُتح الرابط 14:35 · بانتظار رمز التحقق</div></div><a class="act" href="#register">إعادة الإرسال</a></div>
       <div class="row"><svg class="i" style="color:var(--text-2)"><use href="#i-link"/></svg><div class="main"><div class="t">EXT-05 · شركة الشفاء للإسعاف</div><div class="s">أرسله مركز العمليات 14:37</div></div><span class="stat">لم يُفتح</span></div>
@@ -683,13 +749,14 @@ textarea.input{height:72px;padding:10px 14px;resize:none}
     <!-- Log (all roles) -->
     <div class="pane p4">
       <ol class="tl">
+        <li style="--c:var(--orange)"><div class="time num">14:38</div><div class="what">تعميم للجميع: مستشفى الحبيب لا يستقبل</div><div class="who">فيصل الدوسري · قائد منطقة الحدث</div></li>
         <li style="--c:var(--t-black)"><div class="time num">14:39</div><div class="what">تسجيل P-013 في منطقة الفرز 1</div><div class="who">سلطان العتيبي · منسق الفرز 1</div></li>
         <li style="--c:var(--t-red)"><div class="time num">14:38</div><div class="what">تسجيل P-012 في منطقة الفرز 1</div><div class="who">سلطان العتيبي · منسق الفرز 1</div></li>
         <li style="--c:var(--green)"><div class="time num">14:37</div><div class="what">تسجيل RCD-1213 — وصلت منطقة الإسناد 2</div><div class="who">بدر السبيعي · منسق الإسناد 2</div></li>
-        <li><div class="time num">14:36</div><div class="what">إسناد P-008 إلى RCD-1188 – مدينة الملك سعود الطبية</div><div class="who">أنس · منسق النقل 1</div></li>
+        <li><div class="time num">14:36</div><div class="what">إسناد P-008 إلى RCD-1188 – مدينة الملك سعود الطبية</div><div class="who">عمر الشمري · منسق النقل 1</div></li>
         <li><div class="time num">14:35</div><div class="what">P-004 جاهز للنقل</div><div class="who">نورة الشهري · منسق العلاج 1</div></li>
         <li style="--c:var(--t-red)"><div class="time num">14:34</div><div class="what">بدء علاج P-009 وتغيير لونه من الأصفر إلى الأحمر</div><div class="who">نورة الشهري · منسق العلاج 1</div></li>
-        <li style="--c:var(--orange)"><div class="time num">14:33</div><div class="what">تغيير مستشفى P-006 من مستشفى الحبيب إلى مدينة الملك سعود الطبية (الطوارئ ممتلئة)</div><div class="who">أنس · منسق النقل 1</div></li>
+        <li style="--c:var(--orange)"><div class="time num">14:33</div><div class="what">تغيير مستشفى P-006 من مستشفى الحبيب إلى مدينة الملك سعود الطبية (الطوارئ ممتلئة)</div><div class="who">عمر الشمري · منسق النقل 1</div></li>
         <li style="--c:var(--green)"><div class="time num">14:31</div><div class="what">تسليم P-005 في مستشفى الحبيب – السليمانية</div><div class="who">طاقم RCD-1140</div></li>
         <li><div class="time num">14:27</div><div class="what">تسجيل EXT-03 – شركة النخبة للإسعاف بعد رمز التحقق</div><div class="who">مركز العمليات</div></li>
         <li><div class="time num">14:22</div><div class="what">فتح منطقة فرز 2 وعلاج 2 ونقل 2 جنوب الطريق، ومنطقة إسناد 2</div><div class="who">فيصل الدوسري · قائد منطقة الحدث</div></li>
@@ -805,8 +872,73 @@ textarea.input{height:72px;padding:10px 14px;resize:none}
         </div>
       </div>
       <div class="field"><span class="lab">ملاحظات العلاج</span><textarea class="input" placeholder="مثال: نزيف في الساق، رُبطت ضمادة ضاغطة"></textarea></div>
+      <div class="section-title" style="margin-top:24px"><span>بيانات المريض (إن وُجدت)</span></div>
+      <div class="field"><span class="lab">الاسم</span><input class="input" placeholder="غير معروف"></div>
+      <div class="grid2">
+        <div class="field"><span class="lab">العمر (تقريبي)</span><input class="input num" inputmode="numeric" placeholder="مثال: 40"></div>
+        <div class="field"><span class="lab">الجنس</span><div class="opts seg"><input type="radio" name="gt" id="gt1"><label for="gt1">ذكر</label><input type="radio" name="gt" id="gt2"><label for="gt2">أنثى</label></div></div>
+      </div>
+      <div class="field"><span class="lab">رقم الهوية / الإقامة (إن وُجد)</span><input class="input num" inputmode="numeric" style="direction:ltr;text-align:right" placeholder="10 أرقام"></div>
     </div>
     <div class="ov-foot"><a class="btn primary" href="#">بدء العلاج</a><a class="btn outline" href="#">إلغاء</a></div>
+  </div>
+</div>
+
+<!-- =========================================================
+     OVERLAY 3c — patient data, completed after triage (العلاج، النقل، القائد)
+     ========================================================= -->
+<div class="overlay" id="patient">
+  <a class="scrim" href="#" aria-label="إغلاق"></a>
+  <div class="sheet fit" style="width:440px">
+    <div class="ov-head"><h2>بيانات المريض</h2><span class="chip num"><i class="tdot yellow"></i>P-004</span><a class="x" href="#"><svg class="i"><use href="#i-x"/></svg></a></div>
+    <div class="ov-body">
+      <div class="note"><svg class="i sm"><use href="#i-info"/></svg>كل الخانات اختيارية، وتُستكمل متى توفرت.</div>
+      <div class="field"><span class="lab">الاسم</span><input class="input" placeholder="غير معروف"></div>
+      <div class="grid2">
+        <div class="field"><span class="lab">العمر (تقريبي)</span><input class="input num" inputmode="numeric" placeholder="مثال: 40"></div>
+        <div class="field"><span class="lab">الجنس</span><div class="opts seg"><input type="radio" name="gp" id="gp1"><label for="gp1">ذكر</label><input type="radio" name="gp" id="gp2"><label for="gp2">أنثى</label></div></div>
+      </div>
+      <div class="field"><span class="lab">رقم الهوية / الإقامة (إن وُجد)</span><input class="input num" inputmode="numeric" style="direction:ltr;text-align:right" placeholder="10 أرقام"></div>
+    </div>
+    <div class="ov-foot"><a class="btn primary" href="#">حفظ البيانات</a><a class="btn outline" href="#">إلغاء</a></div>
+  </div>
+</div>
+
+<!-- =========================================================
+     OVERLAY 3d — circulars & directives (any role writes, the commander sees all + who read)
+     ========================================================= -->
+<div class="overlay" id="notices">
+  <a class="scrim" href="#" aria-label="إغلاق"></a>
+  <div class="sheet" style="width:460px">
+    <div class="ov-head"><h2>التعاميم والتوجيهات</h2><a class="x" href="#"><svg class="i"><use href="#i-x"/></svg></a></div>
+    <div class="ov-body">
+      <div class="section-title"><span>تعميم أو توجيه جديد</span></div>
+      <div class="field" style="margin-top:0"><div class="opts seg"><input type="radio" name="nk" id="nk1" checked><label for="nk1">تعميم</label><input type="radio" name="nk" id="nk2"><label for="nk2">توجيه</label></div></div>
+      <div class="field"><textarea class="input" placeholder="اكتب نص التعميم أو التوجيه"></textarea></div>
+      <a class="btn primary block" style="margin-top:12px" href="#notices">إرسال للجميع</a>
+
+      <div class="section-title" style="margin-top:24px"><span>المرسلة في هذا الحدث</span><span class="num">4</span></div>
+      <div class="msg">
+        <div class="head"><span class="pill red kind">تعميم</span><b>فيصل الدوسري · قائد الحدث</b><span class="time num">14:38</span></div>
+        <p>مستشفى الحبيب لا يستقبل. حوّلوا الحالات الحمراء إلى مدينة الملك سعود.</p>
+        <div class="meta"><span data-roles="cmd">اطّلع عليه 6 من 8 · لم يطّلع: ماجد القحطاني، خالد الحربي</span><span data-roles="tri trt trn stg">لم تطّلع عليه بعد</span></div>
+      </div>
+      <div class="msg">
+        <div class="head"><span class="pill orange kind">توجيه</span><b>عمر الشمري · منسق النقل 1</b><span class="time num">14:35</span></div>
+        <p>نحتاج سيارتي ALS إضافيتين لمنطقة النقل 1، الحالات الحمراء تزيد.</p>
+        <div class="meta"><span data-roles="cmd">اطّلع عليه 8 من 8</span><span data-roles="tri trt trn stg">اطّلعت عليه 14:36</span></div>
+      </div>
+      <div class="msg">
+        <div class="head"><span class="pill orange kind">توجيه</span><b>فيصل الدوسري · قائد الحدث</b><span class="time num">14:22</span></div>
+        <p>فُتحت مناطق فرز 2 وعلاج 2 ونقل 2 جنوب الطريق، ومنطقة إسناد 2. المرضى جنوب الطريق يُسجَّلون فيها.</p>
+        <div class="meta"><span data-roles="cmd">اطّلع عليه 8 من 8</span><span data-roles="tri trt trn stg">اطّلعت عليه 14:23</span></div>
+      </div>
+      <div class="msg">
+        <div class="head"><span class="pill red kind">تعميم</span><b>فيصل الدوسري · قائد الحدث</b><span class="time num">14:02</span></div>
+        <p>منطقة الإسناد عند ساحة المواقف شمال طريق الملك فهد. لا تتجه أي سيارة لموقع الحدث إلا بطلب من منسق النقل.</p>
+        <div class="meta"><span data-roles="cmd">اطّلع عليه 8 من 8</span><span data-roles="tri trt trn stg">اطّلعت عليه 14:03</span></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -838,7 +970,6 @@ textarea.input{height:72px;padding:10px 14px;resize:none}
         </div>
       </div>
 
-      </div>
       <div class="field"><span class="lab">سيارة الإسعاف (من مناطق الإسناد)</span>
         <div class="opts">
           <input type="radio" name="u" id="u1" checked><label for="u1"><i class="dot" style="--c:var(--s-staging)"></i>RCD-1179 · إسناد 1</label>
