@@ -75,14 +75,16 @@ body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:var(--ink);-webk
 .s-sol{background:var(--ink);color:var(--paper)}
 .s-sol .kicker{font-size:28px;color:var(--sage);margin-top:14px}
 .s-sol .kicker em{font-style:normal;color:var(--orange)}
-.sol-list{display:grid;grid-template-columns:1fr 1fr;column-gap:120px;row-gap:76px;margin-top:84px}
+.sol-list{display:grid;grid-template-columns:1fr 1fr;column-gap:110px;row-gap:44px;margin-top:54px}
 .sol{display:grid;grid-template-columns:130px 1fr;align-items:start;opacity:0;transform:translateX(-30px)}
 .active .sol{animation:in-x .9s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms)}
 @keyframes in-x{to{opacity:1;transform:none}}
-.sol .n{font-size:124px;font-weight:700;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--sage)}
+.sol .n{font-size:110px;font-weight:700;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--sage)}
 .sol.first .n{color:var(--orange);-webkit-text-stroke:0}
-.sol h3{font-size:46px;font-weight:600;line-height:1.3;color:var(--paper)}
-.sol p{font-size:28px;line-height:1.55;color:#B9C4BF;margin-top:8px}
+.sol h3{font-size:40px;font-weight:600;line-height:1.3;color:var(--paper)}
+.sol p{font-size:25px;line-height:1.5;color:#B9C4BF;margin-top:6px}
+.sol p.ex{font-size:24px;color:var(--paper);background:#24302D;padding:14px 18px;margin-top:12px}
+.sol p.ex b{color:var(--orange);font-weight:600}
 
 /* ---------- 4. plan ---------- */
 .s-plan{background:var(--paper)}
@@ -144,12 +146,12 @@ body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:var(--ink);-webk
   <h2 class="kufi"><span class="line"><span>ستة حلول بالذكاء الاصطناعي</span></span></h2>
   <p class="kicker fade" style="--d:300">الحلان <em>باللون البرتقالي</em> يبدآن في المرحلة الأولى</p>
   <div class="sol-list">
-    <div class="sol first" style="--d:400"><span class="n kufi">١</span><div><h3>ترشيح البرامج</h3><p>البرامج المناسبة لكل طالب بناءً على نتيجة المقياس والمرحلة الدراسية</p></div></div>
-    <div class="sol" style="--d:500"><span class="n kufi">٢</span><div><h3>مؤشر خطر الانسحاب</h3><p>الطلاب المعرّضون لترك البرنامج، من الحضور والتفاعل</p></div></div>
-    <div class="sol first" style="--d:600"><span class="n kufi">٣</span><div><h3>تكلفة البرنامج والعائد</h3><p>تكلفة الطالب في كل برنامج مقابل الجوائز والقبولات الجامعية</p></div></div>
-    <div class="sol" style="--d:700"><span class="n kufi">٤</span><div><h3>ترشيح طلاب الأولمبياد</h3><p>المرشحون للأولمبيادات الدولية من نتائج المسابقات الوطنية</p></div></div>
-    <div class="sol" style="--d:800"><span class="n kufi">٥</span><div><h3>توزيع المحكّمين</h3><p>إسناد المشاريع حسب التخصص مع التحقق من تعارض المصالح</p></div></div>
-    <div class="sol" style="--d:900"><span class="n kufi">٦</span><div><h3>أداء فصول موهبة</h3><p>مؤشرات للمدارس الشريكة وتنبيه عند انخفاض النتائج</p></div></div>
+    <div class="sol first" style="--d:400"><span class="n kufi">١</span><div><h3>ترشيح البرامج</h3><p>البرامج المناسبة لكل طالب من نتيجة المقياس والمرحلة الدراسية</p><p class="ex"><b>مثال:</b> طالبة في الأول الثانوي تفوقت في الرياضيات، فيقترح لها النظام البرنامج المتقدم في العلوم والرياضيات.</p></div></div>
+    <div class="sol" style="--d:500"><span class="n kufi">٢</span><div><h3>مؤشر خطر الانسحاب</h3><p>الطلاب المعرّضون لترك البرنامج، من الحضور والتفاعل</p><p class="ex"><b>مثال:</b> طالب غاب جلستين متتاليتين وقلّ تفاعله، فيصل لمشرف البرنامج تنبيه للتواصل مع ولي أمره.</p></div></div>
+    <div class="sol first" style="--d:600"><span class="n kufi">٣</span><div><h3>تكلفة البرنامج والعائد</h3><p>تكلفة الطالب في كل برنامج مقابل الجوائز والقبولات الجامعية</p><p class="ex"><b>مثال:</b> برنامجان بنفس الميزانية: أيهما أوصل طلاباً أكثر إلى ميداليات أو قبول في أفضل ١٠٠ جامعة؟</p></div></div>
+    <div class="sol" style="--d:700"><span class="n kufi">٤</span><div><h3>ترشيح طلاب الأولمبياد</h3><p>المرشحون للأولمبيادات الدولية من نتائج المسابقات الوطنية</p><p class="ex"><b>مثال:</b> طالب بنتائج عالية في كانجارو وبيبراس وأولمبياد الموهبة، فيُضاف لقائمة ملتقيات الأولمبياد الدولي.</p></div></div>
+    <div class="sol" style="--d:800"><span class="n kufi">٥</span><div><h3>توزيع المحكّمين</h3><p>إسناد المشاريع حسب التخصص مع التحقق من تعارض المصالح</p><p class="ex"><b>مثال:</b> مشروع في الطاقة المتجددة يُسند لمحكّم هندسة، ويُستبعد المحكّم الذي يعمل في مدرسة الطالب.</p></div></div>
+    <div class="sol" style="--d:900"><span class="n kufi">٦</span><div><h3>أداء فصول موهبة</h3><p>مؤشرات للمدارس الشريكة وتنبيه عند انخفاض النتائج</p><p class="ex"><b>مثال:</b> مدرسة انخفضت نتائج طلابها في الرياضيات هذا الفصل، فيصل تنبيه لفريق الشراكة لدعم المعلم.</p></div></div>
   </div>
 </section>
 
