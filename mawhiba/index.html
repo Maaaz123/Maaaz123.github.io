@@ -7,243 +7,174 @@
 <title>موهبة | منصة Odoo لإدارة البرامج مع حلول الذكاء الاصطناعي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 :root{
-  --ink:#0B1F2E; --ink-2:#12304A; --ink-3:#1A3E5C;
-  --paper:#F6F4EE; --paper-2:#ECE8DD;
-  --gold:#E0B84A; --teal:#2FA58F; --teal-d:#0F7B6C;
-  --mute:#9FB1BF; --text:#C9D6DF;
+  --paper:#F3EFE6; --sand:#E4DCCB; --mist:#C9D6CE; --sage:#9DB5AA;
+  --green:#0E5B4A; --ink:#18211F; --ink-soft:#4B5753; --orange:#E0582A;
+  --ease:cubic-bezier(.2,.7,.1,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--ink);overflow:hidden}
-body{font-family:'Tajawal',Tahoma,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
-h1,h2,h3,.num,.idx{font-family:'Cairo',Tahoma,sans-serif}
+body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;cursor:pointer}
+.kufi{font-family:'Reem Kufi','IBM Plex Sans Arabic',Tahoma,sans-serif}
 
-/* fixed 1920x1080 stage, scaled to the window */
+/* fixed 1920x1080 stage scaled to the window */
 .viewport{position:fixed;inset:0;overflow:hidden}
-.stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center}
-.slide{position:absolute;inset:0;padding:120px 128px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden}
+.slide{position:absolute;inset:0;padding:100px 128px;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
 .slide.active{opacity:1;visibility:visible}
-.slide.light{background:var(--paper);color:#3E4C59}
-.slide.dark{background:var(--ink)}
 
-.eyebrow{font-family:'Cairo';font-size:26px;font-weight:700;color:var(--gold);margin-bottom:14px}
-.light .eyebrow{color:var(--teal-d)}
-h2{font-size:68px;font-weight:800;line-height:1.2;color:#F6F4EE}
-.light h2{color:var(--ink)}
+/* line reveal: text rises out of its own line box */
+.line{display:block;overflow:hidden;padding-bottom:.08em}
+.line>span{display:block;transform:translateY(105%)}
+.active .line>span{animation:up 1s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms)}
+@keyframes up{to{transform:none}}
+.fade{opacity:0}
+.active .fade{animation:fade .9s ease both;animation-delay:calc(var(--d,0) * 1ms)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow-y{to{transform:none}}
+@keyframes grow-x{to{transform:none}}
 
-/* entrance motion, replayed each time a slide opens */
-.in{opacity:0;transform:translateY(26px)}
-.active .in{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 1ms)}
-@keyframes rise{to{opacity:1;transform:none}}
-.active .in-x{animation:slide-in .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 1ms)}
-.in-x{opacity:0;transform:translateX(-40px)}
-@keyframes slide-in{to{opacity:1;transform:none}}
+/* ---------- 1. cover ---------- */
+.s-cover{background:var(--paper)}
+.s-cover .band{position:absolute;top:0;right:0;width:28px;height:100%;background:var(--orange);transform:scaleY(0);transform-origin:top}
+.s-cover.active .band{animation:grow-y 1.2s var(--ease) both}
+.s-cover .ghost{position:absolute;left:-60px;bottom:-190px;font-size:560px;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:2px #D8CFBD;white-space:nowrap;pointer-events:none}
+.s-cover.active .ghost{animation:drift 2.6s var(--ease) both}
+@keyframes drift{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+.s-cover .to{font-size:28px;color:var(--ink-soft);max-width:900px;line-height:1.5}
+.s-cover h1{margin-top:70px;font-weight:700;color:var(--ink)}
+.s-cover h1 .big{font-size:132px;line-height:1.12}
+.s-cover h1 .sub{font-size:72px;line-height:1.3;color:var(--green);margin-top:18px}
+.s-cover .foot{position:absolute;left:128px;right:128px;bottom:90px;display:flex;justify-content:space-between;align-items:flex-end}
+.s-cover .date{font-size:28px;color:var(--ink-soft)}
+.s-cover .foot img{width:330px;height:auto}
 
-/* ---------- cover ---------- */
-.cover{justify-content:space-between;overflow:hidden}
-.orbit{position:absolute;left:-640px;top:44%;width:1100px;height:1100px;transform:translateY(-50%);pointer-events:none}
-.orbit circle{fill:none;stroke-linecap:round}
-.orbit .r1{stroke:#173A55;stroke-width:2}
-.orbit .r2{stroke:#1D4566;stroke-width:2}
-.orbit .arc{stroke:var(--gold);stroke-width:6;stroke-dasharray:0 2000}
-.active .orbit .arc{animation:draw 2.4s .4s cubic-bezier(.3,.6,.2,1) forwards}
-.orbit .arc2{stroke:var(--teal);stroke-width:6;stroke-dasharray:0 2000}
-.active .orbit .arc2{animation:draw2 2.4s .8s cubic-bezier(.3,.6,.2,1) forwards}
-@keyframes draw{to{stroke-dasharray:820 2000}}
-@keyframes draw2{to{stroke-dasharray:520 2000}}
-.orbit .spin{transform-origin:550px 550px;animation:spin 60s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.dot{fill:var(--gold)}
-.cover-top{position:relative;max-width:1320px;margin-top:40px}
-.cover h1{font-size:96px;font-weight:800;line-height:1.15;color:#F6F4EE}
-.cover h1 .hl{color:var(--gold)}
-.cover .lead{font-size:36px;line-height:1.6;color:var(--text);margin-top:40px;max-width:1100px}
-.cover-foot{position:relative;display:flex;justify-content:space-between;align-items:flex-end}
-.cover-foot .date{font-size:26px;color:var(--mute)}
-.cover-foot img{width:380px;height:auto}
-.word{display:inline-block;opacity:0;transform:translateY(40px)}
-.active .word{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 1ms)}
+/* ---------- 2. stairs ---------- */
+.s-stairs{background:var(--paper)}
+.s-stairs h2,.s-sol h2,.s-plan h2{font-size:80px;font-weight:700;line-height:1.15}
+.s-stairs .kicker{font-size:28px;color:var(--ink-soft);margin-top:16px}
+.stairs{position:absolute;left:128px;right:128px;bottom:120px;height:560px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:end}
+.step{height:var(--h);padding:30px;display:flex;flex-direction:column;justify-content:flex-end;transform:scaleY(0);transform-origin:bottom}
+.active .step{animation:grow-y .9s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms)}
+.step .lbl{font-size:26px;line-height:1.4;opacity:0}
+.active .step .lbl{animation:fade .6s ease both;animation-delay:calc(var(--d,0) * 1ms + 500ms)}
+.step .num{font-size:92px;font-weight:700;line-height:1;margin-top:14px;white-space:nowrap}
+.step .num small{font-size:40px;font-weight:600;margin-right:10px}
+.step:nth-child(1){background:var(--sand)}
+.step:nth-child(2){background:var(--mist)}
+.step:nth-child(3){background:var(--sage)}
+.step:nth-child(4){background:var(--green);color:var(--paper)}
+.step:nth-child(5){background:var(--orange)}
+.s-stairs .note{position:absolute;right:128px;top:420px;width:640px;font-size:30px;line-height:1.55}
+.s-stairs .note b{color:var(--green);font-weight:600}
+.s-stairs .src{position:absolute;right:128px;bottom:66px;font-size:20px;color:var(--ink-soft)}
 
-/* ---------- journey ---------- */
-.journey-wrap{position:relative;margin-top:40px;flex:1;display:flex;flex-direction:column;gap:40px}
-.track{position:relative;flex:1;display:flex;align-items:center}
-.track svg{position:absolute;left:0;right:0;top:50%;margin-top:-125px;width:100%;height:20px}
-.track .path{fill:none;stroke:var(--teal);stroke-width:5;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400}
-.active .track .path{animation:path 2.2s .3s cubic-bezier(.4,.1,.2,1) forwards}
-@keyframes path{to{stroke-dashoffset:0}}
-.steps{position:relative;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
-.step{display:flex;flex-direction:column}
-.step .node{width:30px;height:30px;border-radius:50%;background:var(--paper);border:6px solid var(--teal);margin-bottom:22px;transform:scale(0)}
-.active .step .node{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--d,0) * 1ms)}
-@keyframes pop{to{transform:scale(1)}}
-.step:last-child .node{border-color:var(--gold);background:var(--gold)}
-.step .num{font-size:92px;font-weight:800;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
-.step:last-child .num{color:var(--teal-d)}
-.step .lbl{font-size:27px;line-height:1.4;color:#4A5763;margin-top:12px;max-width:310px}
-.insight{margin-top:auto;display:flex;align-items:center;gap:48px;background:var(--ink);border-radius:18px;padding:36px 48px}
-.insight p{font-size:31px;line-height:1.5;color:#F6F4EE;flex:1}
-.insight .src{font-size:22px;color:var(--mute);flex:none;max-width:360px;line-height:1.5}
+/* ---------- 3. solutions ---------- */
+.s-sol{background:var(--ink);color:var(--paper)}
+.s-sol .kicker{font-size:28px;color:var(--sage);margin-top:14px}
+.s-sol .kicker em{font-style:normal;color:var(--orange)}
+.sol-list{display:grid;grid-template-columns:1fr 1fr;column-gap:120px;row-gap:76px;margin-top:84px}
+.sol{display:grid;grid-template-columns:130px 1fr;align-items:start;opacity:0;transform:translateX(-30px)}
+.active .sol{animation:in-x .9s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms)}
+@keyframes in-x{to{opacity:1;transform:none}}
+.sol .n{font-size:124px;font-weight:700;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--sage)}
+.sol.first .n{color:var(--orange);-webkit-text-stroke:0}
+.sol h3{font-size:46px;font-weight:600;line-height:1.3;color:var(--paper)}
+.sol p{font-size:28px;line-height:1.55;color:#B9C4BF;margin-top:8px}
 
-/* ---------- solutions ---------- */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px;flex:1}
-.card{position:relative;background:var(--ink-2);border-radius:18px;padding:40px 42px;overflow:hidden;display:flex;flex-direction:column}
-.card .idx{font-size:28px;font-weight:800;color:var(--mute)}
-.card h3{font-size:38px;font-weight:700;color:#F6F4EE;margin:14px 0 14px;line-height:1.3}
-.card p{font-size:27px;line-height:1.55;color:var(--text)}
-.card.first{background:var(--paper);}
-.card.first h3{color:var(--ink)}
-.card.first p{color:#3E4C59}
-.card.first .idx{color:var(--teal-d)}
-.badge{position:absolute;top:40px;left:42px;font-family:'Cairo';font-size:21px;font-weight:700;color:var(--ink);background:var(--gold);padding:6px 18px;border-radius:999px}
-.card::after{content:"";position:absolute;right:0;bottom:0;height:6px;width:0;background:var(--teal)}
-.card.first::after{background:var(--gold)}
-.active .card::after{animation:bar 1s cubic-bezier(.3,.6,.2,1) forwards;animation-delay:calc(var(--d,0) * 1ms + 400ms)}
-@keyframes bar{to{width:100%}}
+/* ---------- 4. plan ---------- */
+.s-plan{background:var(--paper)}
+.gantt{margin-top:56px}
+.months{display:grid;grid-template-columns:repeat(9,1fr);font-size:22px;color:var(--ink-soft);margin-bottom:12px}
+.bars{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(3,172px);row-gap:16px;background:repeating-linear-gradient(to left,transparent 0,transparent calc(100%/9 - 2px),#E2DBCD calc(100%/9 - 2px),#E2DBCD calc(100%/9))}
+.bar{padding:24px 30px;display:flex;flex-direction:column;justify-content:center;transform:scaleX(0);transform-origin:right}
+.active .bar{animation:grow-x 1s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms)}
+.bar h3{font-size:38px;font-weight:700;line-height:1.2}
+.bar p{font-size:24px;line-height:1.45;margin-top:6px}
+.bar.b1{grid-column:1 / span 3;grid-row:1;background:var(--green);color:var(--paper)}
+.bar.b2{grid-column:4 / span 3;grid-row:2;background:var(--sage)}
+.bar.b3{grid-column:7 / span 3;grid-row:3;background:var(--sand)}
+.next{position:absolute;left:128px;right:128px;bottom:80px;background:var(--orange);padding:30px 44px;display:flex;align-items:baseline;gap:36px;transform:scaleX(0);transform-origin:right}
+.active .next{animation:grow-x 1s var(--ease) both;animation-delay:1300ms}
+.next .k{font-size:28px;font-weight:700;white-space:nowrap}
+.next p{font-size:34px;font-weight:500;line-height:1.4}
 
-/* ---------- plan ---------- */
-.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:44px 0 26px;flex:1}
-.phase{background:#FCFBF8;border-radius:18px;padding:48px 46px;position:relative;display:flex;flex-direction:column;justify-content:center}
-.phase.now{background:var(--ink)}
-.phase .when{font-family:'Cairo';font-size:24px;font-weight:700;color:var(--teal-d)}
-.phase.now .when{color:var(--gold)}
-.phase h3{font-size:54px;font-weight:800;color:var(--ink);margin:10px 0 22px}
-.phase.now h3{color:#F6F4EE}
-.phase li{list-style:none;font-size:30px;line-height:1.5;color:#3E4C59;padding-right:26px;position:relative;margin-bottom:12px}
-.phase li::before{content:"";position:absolute;right:0;top:17px;width:10px;height:10px;border-radius:50%;background:var(--teal)}
-.phase.now li{color:var(--text)}
-.phase.now li::before{background:var(--gold)}
-.months{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:30px}
-.months span{height:14px;border-radius:7px;background:var(--paper-2);position:relative;overflow:hidden}
-.months span i{position:absolute;inset:0;background:var(--teal);transform:scaleX(0);transform-origin:right}
-.active .months span i{animation:fill .35s ease forwards;animation-delay:calc(var(--m) * 140ms + 500ms)}
-.months span.p1 i{background:var(--gold)}
-@keyframes fill{to{transform:scaleX(1)}}
-.month-labels{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:12px;font-size:22px;color:#6B7784}
-.next{display:flex;align-items:center;gap:40px;background:var(--ink);border-radius:18px;padding:36px 48px}
-.next .tag{font-family:'Cairo';font-size:24px;font-weight:700;color:var(--ink);background:var(--gold);padding:8px 22px;border-radius:999px;flex:none}
-.next p{font-size:31px;line-height:1.5;color:#F6F4EE}
-
-/* ---------- controls ---------- */
-.controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;z-index:5;background:rgba(11,31,46,.72);backdrop-filter:blur(8px);padding:10px 16px;border-radius:999px}
-.controls button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#F6F4EE;font-size:20px}
-.controls button:hover{background:rgba(255,255,255,.1)}
-.controls button:focus-visible{outline:2px solid var(--gold)}
-.dots{display:flex;gap:8px}
-.dots b{width:9px;height:9px;border-radius:5px;background:#4B6378;transition:width .3s,background .3s;cursor:pointer}
-.dots b.on{width:30px;background:var(--gold)}
-.progress{position:fixed;top:0;right:0;height:4px;background:var(--gold);transition:width .5s ease;z-index:5}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition:none!important}
-}
+/* ---------- counter ---------- */
+.counter{position:fixed;left:28px;bottom:22px;font-size:18px;color:#8C968F;z-index:5;user-select:none}
+.counter b{color:var(--orange);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="progress" id="progress"></div>
 <div class="viewport"><div class="stage" id="stage">
 
-<!-- 1. Cover -->
-<section class="slide dark cover active" aria-label="الغلاف">
-  <svg class="orbit" viewBox="0 0 1100 1100" aria-hidden="true">
-    <circle class="r1" cx="550" cy="550" r="520"/>
-    <circle class="r2" cx="550" cy="550" r="400"/>
-    <circle class="r1" cx="550" cy="550" r="280"/>
-    <g class="spin">
-      <circle class="arc" cx="550" cy="550" r="520" transform="rotate(-90 550 550)"/>
-      <circle class="arc2" cx="550" cy="550" r="400" transform="rotate(30 550 550)"/>
-      <circle class="dot" cx="1070" cy="550" r="10"/>
-    </g>
-  </svg>
-  <div class="cover-top">
-    <p class="eyebrow in" style="--d:100">مقترح مقدّم إلى مؤسسة الملك عبدالعزيز ورجاله للموهبة والإبداع</p>
-    <h1>
-      <span class="word" style="--d:250">منصة</span> <span class="word" style="--d:330">Odoo</span> <span class="word" style="--d:410">لإدارة</span> <span class="word" style="--d:490">برامج</span> <span class="word hl" style="--d:570">موهبة</span><br>
-      <span class="word" style="--d:700">مع</span> <span class="word" style="--d:780">حلول</span> <span class="word" style="--d:860">الذكاء</span> <span class="word" style="--d:940">الاصطناعي</span>
-    </h1>
-    <p class="lead in" style="--d:1200">إدارة البرامج والمسابقات والشراكات والتكاليف على نظام واحد، مع تحليلات تدعم قرارات الترشيح والمتابعة وقياس الأثر.</p>
-  </div>
-  <div class="cover-foot">
-    <p class="date in" style="--d:1500">ديسمبر 2026</p>
-    <img class="in" style="--d:1600" src="sharek-logo.png" alt="شعار شركة شريك">
+<section class="slide s-cover active" aria-label="الغلاف">
+  <div class="band"></div>
+  <div class="ghost kufi" aria-hidden="true">موهبة</div>
+  <p class="to fade" style="--d:300">مقترح مقدّم إلى مؤسسة الملك عبدالعزيز ورجاله للموهبة والإبداع</p>
+  <h1 class="kufi">
+    <span class="line big"><span style="--d:450">منصة Odoo</span></span>
+    <span class="line big"><span style="--d:600">لإدارة برامج موهبة</span></span>
+    <span class="line sub"><span style="--d:800">مع حلول الذكاء الاصطناعي</span></span>
+  </h1>
+  <div class="foot">
+    <p class="date fade" style="--d:1300">ديسمبر ٢٠٢٦</p>
+    <img class="fade" style="--d:1400" src="sharek-logo.png" alt="شعار شركة شريك">
   </div>
 </section>
 
-<!-- 2. Journey -->
-<section class="slide light" aria-label="مؤشرات برامج موهبة">
-  <p class="eyebrow in">نطاق العمل الحالي</p>
-  <h2 class="in" style="--d:100">مؤشرات برامج موهبة</h2>
-  <div class="journey-wrap">
-    <div class="track">
-      <svg viewBox="0 0 1664 20" preserveAspectRatio="none" aria-hidden="true">
-        <path class="path" d="M1649 10 L300 10"/>
-      </svg>
-      <div class="steps">
-        <div class="step"><span class="node" style="--d:300"></span><span class="num" data-to="686" data-suffix="K">0</span><p class="lbl in" style="--d:400">طالب وطالبة تم اختبارهم</p></div>
-        <div class="step"><span class="node" style="--d:700"></span><span class="num" data-to="244" data-suffix="K">0</span><p class="lbl in" style="--d:800">موهوب تم اكتشافهم</p></div>
-        <div class="step"><span class="node" style="--d:1100"></span><span class="num" data-to="88499">0</span><p class="lbl in" style="--d:1200">مستفيد من الإثراء الأكاديمي</p></div>
-        <div class="step"><span class="node" style="--d:1500"></span><span class="num" data-to="12298">0</span><p class="lbl in" style="--d:1600">مستفيد من البرنامج المتقدم في العلوم والرياضيات</p></div>
-        <div class="step"><span class="node" style="--d:1900"></span><span class="num" data-to="963">0</span><p class="lbl in" style="--d:2000">قبول في أفضل 100 جامعة عالمية</p></div>
-      </div>
+<section class="slide s-stairs" aria-label="مؤشرات برامج موهبة">
+  <h2 class="kufi"><span class="line"><span>من الاختبار إلى أفضل الجامعات</span></span></h2>
+  <p class="kicker fade" style="--d:300">مؤشرات برامج موهبة التراكمية</p>
+  <p class="note fade" style="--d:1500"><b>الفرصة:</b> ربط بيانات الطالب من الاختبار حتى القبول الجامعي، لقياس نسب الانتقال بين المراحل وتكلفة كل برنامج.</p>
+  <div class="stairs">
+    <div class="step" style="--h:190px;--d:300"><p class="lbl">طالب وطالبة تم اختبارهم</p><p class="num kufi"><span data-to="686">٠</span><small>ألف</small></p></div>
+    <div class="step" style="--h:280px;--d:450"><p class="lbl">موهوب تم اكتشافهم</p><p class="num kufi"><span data-to="244">٠</span><small>ألف</small></p></div>
+    <div class="step" style="--h:370px;--d:600"><p class="lbl">مستفيد من الإثراء الأكاديمي</p><p class="num kufi"><span data-to="88499">٠</span></p></div>
+    <div class="step" style="--h:460px;--d:750"><p class="lbl">مستفيد من البرنامج المتقدم في العلوم والرياضيات</p><p class="num kufi"><span data-to="12298">٠</span></p></div>
+    <div class="step" style="--h:560px;--d:900"><p class="lbl">قبول في أفضل ١٠٠ جامعة عالمية</p><p class="num kufi"><span data-to="963">٠</span></p></div>
+  </div>
+  <p class="src fade" style="--d:1700">المصدر: «موهبة في أرقام» على mawhiba.sa. الأرقام تراكمية وليست لدفعة واحدة.</p>
+</section>
+
+<section class="slide s-sol" aria-label="حلول الذكاء الاصطناعي">
+  <h2 class="kufi"><span class="line"><span>ستة حلول بالذكاء الاصطناعي</span></span></h2>
+  <p class="kicker fade" style="--d:300">الحلان <em>باللون البرتقالي</em> يبدآن في المرحلة الأولى</p>
+  <div class="sol-list">
+    <div class="sol first" style="--d:400"><span class="n kufi">١</span><div><h3>ترشيح البرامج</h3><p>البرامج المناسبة لكل طالب بناءً على نتيجة المقياس والمرحلة الدراسية</p></div></div>
+    <div class="sol" style="--d:500"><span class="n kufi">٢</span><div><h3>مؤشر خطر الانسحاب</h3><p>الطلاب المعرّضون لترك البرنامج، من الحضور والتفاعل</p></div></div>
+    <div class="sol first" style="--d:600"><span class="n kufi">٣</span><div><h3>تكلفة البرنامج والعائد</h3><p>تكلفة الطالب في كل برنامج مقابل الجوائز والقبولات الجامعية</p></div></div>
+    <div class="sol" style="--d:700"><span class="n kufi">٤</span><div><h3>ترشيح طلاب الأولمبياد</h3><p>المرشحون للأولمبيادات الدولية من نتائج المسابقات الوطنية</p></div></div>
+    <div class="sol" style="--d:800"><span class="n kufi">٥</span><div><h3>توزيع المحكّمين</h3><p>إسناد المشاريع حسب التخصص مع التحقق من تعارض المصالح</p></div></div>
+    <div class="sol" style="--d:900"><span class="n kufi">٦</span><div><h3>أداء فصول موهبة</h3><p>مؤشرات للمدارس الشريكة وتنبيه عند انخفاض النتائج</p></div></div>
+  </div>
+</section>
+
+<section class="slide s-plan" aria-label="خطة التنفيذ">
+  <h2 class="kufi"><span class="line"><span>تسعة أشهر، ثلاث مراحل</span></span></h2>
+  <div class="gantt">
+    <div class="months fade" style="--d:200"><span>الشهر ١</span><span>٢</span><span>٣</span><span>٤</span><span>٥</span><span>٦</span><span>٧</span><span>٨</span><span>٩</span></div>
+    <div class="bars">
+      <div class="bar b1" style="--d:400"><h3 class="kufi">التشغيل</h3><p>إدارة البرامج على Odoo، ترشيح البرامج، تكلفة البرنامج والعائد</p></div>
+      <div class="bar b2" style="--d:700"><h3 class="kufi">المتابعة</h3><p>مؤشر خطر الانسحاب، أداء فصول موهبة</p></div>
+      <div class="bar b3" style="--d:1000"><h3 class="kufi">المسابقات</h3><p>ترشيح طلاب الأولمبياد، توزيع المحكّمين</p></div>
     </div>
-    <div class="insight in" style="--d:2300">
-      <p>الفرصة: ربط بيانات الطالب من الاختبار حتى القبول الجامعي، لقياس نسب الانتقال بين المراحل وتكلفة كل برنامج.</p>
-      <p class="src">المصدر: موهبة في أرقام، mawhiba.sa. الأرقام تراكمية.</p>
-    </div>
   </div>
-</section>
-
-<!-- 3. Solutions -->
-<section class="slide dark" aria-label="حلول الذكاء الاصطناعي">
-  <p class="eyebrow in">حلول الذكاء الاصطناعي</p>
-  <h2 class="in" style="--d:100">ستة حلول مقترحة</h2>
-  <div class="grid">
-    <div class="card first in" style="--d:250"><span class="badge">المرحلة الأولى</span><span class="idx">01</span><h3>ترشيح البرامج</h3><p>ترشيح البرامج المناسبة لكل طالب بناءً على نتيجة المقياس والمرحلة الدراسية</p></div>
-    <div class="card in" style="--d:350"><span class="idx">02</span><h3>مؤشر خطر الانسحاب</h3><p>تحديد الطلاب المعرّضين للانسحاب من البرامج بناءً على الحضور والتفاعل</p></div>
-    <div class="card first in" style="--d:450"><span class="badge">المرحلة الأولى</span><span class="idx">03</span><h3>تكلفة البرنامج والعائد</h3><p>احتساب تكلفة الطالب لكل برنامج وربطها بالمخرجات: الجوائز والقبولات الجامعية</p></div>
-    <div class="card in" style="--d:550"><span class="idx">04</span><h3>ترشيح طلاب الأولمبياد</h3><p>تحديد المرشحين للأولمبيادات الدولية من نتائج المسابقات الوطنية</p></div>
-    <div class="card in" style="--d:650"><span class="idx">05</span><h3>توزيع المحكّمين</h3><p>إسناد المشاريع للمحكّمين حسب التخصص مع التحقق من تعارض المصالح</p></div>
-    <div class="card in" style="--d:750"><span class="idx">06</span><h3>أداء فصول موهبة</h3><p>مؤشرات أداء للمدارس الشريكة مع تنبيه عند انخفاض النتائج</p></div>
-  </div>
-</section>
-
-<!-- 4. Plan -->
-<section class="slide light" aria-label="خطة التنفيذ">
-  <p class="eyebrow in">خطة التنفيذ</p>
-  <h2 class="in" style="--d:100">التنفيذ على ثلاث مراحل خلال تسعة أشهر</h2>
-  <div class="months" aria-hidden="true">
-    <span class="p1"><i style="--m:0"></i></span><span class="p1"><i style="--m:1"></i></span><span class="p1"><i style="--m:2"></i></span>
-    <span><i style="--m:3"></i></span><span><i style="--m:4"></i></span><span><i style="--m:5"></i></span>
-    <span><i style="--m:6"></i></span><span><i style="--m:7"></i></span><span><i style="--m:8"></i></span>
-  </div>
-  <div class="month-labels" aria-hidden="true"><span>الشهر 1 إلى 3</span><span>الشهر 4 إلى 6</span><span>الشهر 7 إلى 9</span></div>
-  <div class="phases">
-    <div class="phase now in" style="--d:300"><p class="when">المرحلة الأولى</p><h3>التشغيل</h3><ul><li>إدارة البرامج على Odoo: التسجيل والشركاء والتكاليف</li><li>ترشيح البرامج، وتكلفة البرنامج والعائد</li></ul></div>
-    <div class="phase in" style="--d:450"><p class="when">المرحلة الثانية</p><h3>المتابعة</h3><ul><li>مؤشر خطر الانسحاب</li><li>أداء فصول موهبة</li></ul></div>
-    <div class="phase in" style="--d:600"><p class="when">المرحلة الثالثة</p><h3>المسابقات</h3><ul><li>ترشيح طلاب الأولمبياد</li><li>توزيع المحكّمين</li></ul></div>
-  </div>
-  <div class="next in" style="--d:900">
-    <span class="tag">الخطوة التالية</span>
-    <p>ورشة عمل لمدة أسبوعين مع فرق البرامج لتحديد المتطلبات، يليها نموذج أولي خلال أربعة أسابيع.</p>
-  </div>
+  <div class="next"><span class="k kufi">الخطوة التالية</span><p>ورشة عمل لمدة أسبوعين مع فرق البرامج، ثم نموذج أولي خلال أربعة أسابيع.</p></div>
 </section>
 
 </div></div>
-
-<nav class="controls" aria-label="التنقل بين الشرائح">
-  <button id="prev" aria-label="الشريحة السابقة">&#8594;</button>
-  <div class="dots" id="dots"></div>
-  <button id="next" aria-label="الشريحة التالية">&#8592;</button>
-  <button id="fs" aria-label="ملء الشاشة">&#x26F6;</button>
-</nav>
+<div class="counter" id="counter" aria-live="polite"></div>
 
 <script>
 (function(){
   const stage=document.getElementById('stage');
   const slides=[...document.querySelectorAll('.slide')];
-  const dots=document.getElementById('dots');
-  const progress=document.getElementById('progress');
+  const counter=document.getElementById('counter');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ar=n=>n.toLocaleString('ar-EG');
   let i=0;
 
   function fit(){
@@ -252,16 +183,13 @@ h2{font-size:68px;font-weight:800;line-height:1.2;color:#F6F4EE}
   }
   addEventListener('resize',fit);fit();
 
-  slides.forEach((_,k)=>{const b=document.createElement('b');b.onclick=()=>go(k);dots.appendChild(b)});
-
   function countUp(el){
-    const to=+el.dataset.to, suf=el.dataset.suffix||'';
-    const fmt=n=>n.toLocaleString('en-US')+suf;
-    if(reduce){el.textContent=fmt(to);return}
-    const t0=performance.now(), dur=1600;
+    const to=+el.dataset.to;
+    if(reduce){el.textContent=ar(to);return}
+    const t0=performance.now(), dur=1400;
     (function tick(t){
       const p=Math.min((t-t0)/dur,1), e=1-Math.pow(1-p,3);
-      el.textContent=fmt(Math.round(to*e));
+      el.textContent=ar(Math.round(to*e));
       if(p<1)requestAnimationFrame(tick);
     })(t0);
   }
@@ -271,26 +199,23 @@ h2{font-size:68px;font-weight:800;line-height:1.2;color:#F6F4EE}
     slides[i].classList.remove('active');
     i=n;
     const s=slides[i];
-    void s.offsetWidth; // restart CSS animations
+    void s.offsetWidth; // restart the slide's animations
     s.classList.add('active');
-    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
-    progress.style.width=((i+1)/slides.length*100)+'%';
-    s.querySelectorAll('[data-to]').forEach((el,k)=>{el.textContent='0';setTimeout(()=>countUp(el),reduce?0:300+k*400)});
+    counter.innerHTML='<b>'+ar(i+1)+'</b> / '+ar(slides.length);
+    s.querySelectorAll('[data-to]').forEach((el,k)=>{el.textContent=ar(0);setTimeout(()=>countUp(el),reduce?0:500+k*150)});
     history.replaceState(null,'','#'+(i+1));
   }
 
-  document.getElementById('next').onclick=()=>go(i+1);
-  document.getElementById('prev').onclick=()=>go(i-1);
-  document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
-
-  // Arabic reads right to left: the left arrow moves forward
+  // Arabic reads right to left: left arrow, space and click move forward
   addEventListener('keydown',e=>{
     if(['ArrowLeft','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
     else if(['ArrowRight','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
     else if(e.key==='Home')go(0);
     else if(e.key==='End')go(slides.length-1);
-    else if(e.key==='f')document.getElementById('fs').click();
+    else if(e.key==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
   });
+  // click the right edge to go back, anywhere else to go forward
+  addEventListener('click',e=>go(e.clientX>innerWidth*0.85?i-1:i+1));
   let x0=null;
   addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
   addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(dx>0?i+1:i-1);x0=null});
