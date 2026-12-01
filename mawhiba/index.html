@@ -86,9 +86,10 @@ body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:var(--ink);-webk
 
 /* ---------- 4. plan ---------- */
 .s-plan{background:var(--paper)}
-.gantt{margin-top:56px}
+.gantt{margin-top:60px}
+.s-plan .kicker{font-size:28px;color:var(--ink-soft);margin-top:16px}
 .months{display:grid;grid-template-columns:repeat(9,1fr);font-size:22px;color:var(--ink-soft);margin-bottom:12px}
-.bars{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(3,172px);row-gap:16px;background:repeating-linear-gradient(to left,transparent 0,transparent calc(100%/9 - 2px),#E2DBCD calc(100%/9 - 2px),#E2DBCD calc(100%/9))}
+.bars{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(3,168px);row-gap:16px}
 .bar{padding:24px 30px;display:flex;flex-direction:column;justify-content:center;transform:scaleX(0);transform-origin:right}
 .active .bar{animation:grow-x 1s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms)}
 .bar h3{font-size:38px;font-weight:700;line-height:1.2}
@@ -153,16 +154,16 @@ body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:var(--ink);-webk
 </section>
 
 <section class="slide s-plan" aria-label="خطة التنفيذ">
-  <h2 class="kufi"><span class="line"><span>تسعة أشهر، ثلاث مراحل</span></span></h2>
+  <h2 class="kufi"><span class="line"><span>ثلاث مراحل مقترحة</span></span></h2>
+  <p class="kicker fade" style="--d:300">تسلسل مقترح للنقاش، يُحدد نطاقه بعد ورشة العمل</p>
   <div class="gantt">
-    <div class="months fade" style="--d:200"><span>الشهر ١</span><span>٢</span><span>٣</span><span>٤</span><span>٥</span><span>٦</span><span>٧</span><span>٨</span><span>٩</span></div>
     <div class="bars">
-      <div class="bar b1" style="--d:400"><h3 class="kufi">التشغيل</h3><p>إدارة البرامج على Odoo، ترشيح البرامج، تكلفة البرنامج والعائد</p></div>
-      <div class="bar b2" style="--d:700"><h3 class="kufi">المتابعة</h3><p>مؤشر خطر الانسحاب، أداء فصول موهبة</p></div>
-      <div class="bar b3" style="--d:1000"><h3 class="kufi">المسابقات</h3><p>ترشيح طلاب الأولمبياد، توزيع المحكّمين</p></div>
+      <div class="bar b1" style="--d:400"><h3 class="kufi">المرحلة الأولى: التشغيل</h3><p>إدارة البرامج على Odoo، ترشيح البرامج، تكلفة البرنامج والعائد</p></div>
+      <div class="bar b2" style="--d:700"><h3 class="kufi">المرحلة الثانية: المتابعة</h3><p>مؤشر خطر الانسحاب، أداء فصول موهبة</p></div>
+      <div class="bar b3" style="--d:1000"><h3 class="kufi">المرحلة الثالثة: المسابقات</h3><p>ترشيح طلاب الأولمبياد، توزيع المحكّمين</p></div>
     </div>
   </div>
-  <div class="next"><span class="k kufi">الخطوة التالية</span><p>ورشة عمل لمدة أسبوعين مع فرق البرامج، ثم نموذج أولي خلال أربعة أسابيع.</p></div>
+  <div class="next"><span class="k kufi">الخطوة التالية</span><p>ورشة عمل مع فرق البرامج لتحديد الأولويات، ثم نموذج أولي يُعرض على الإدارة.</p></div>
 </section>
 
 </div></div>
