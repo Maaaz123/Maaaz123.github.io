@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WaveTech · ePCR و NEMSIS</title>
+<meta name="description" content="WaveTech ePCR: تقارير رعاية المريض والتحقق والتصدير لـ NEMSIS v3.5 والملف السعودي.">
+<meta name="theme-color" content="#340006">
+<link rel="icon" href="img/wtmark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6F7;--card:#fff;--ink:#2A0F17;--soft:#6F5F66;--mute:#9A8890;--line:#F0E4E9;--tint:#FBF0F4;--wine:#340006;--brand:#72000D;--rose:#A3164F;--pink:#F91495;--link:#A3164F;
+--good:#067A56;--goodbg:#E4F5EE;--bad:#D42A2A;--badbg:#FDECEC;--warn:#A35A04;--warnbg:#FEF3E2;--vio:#5B2FC9;--viobg:#EEE9FC;--sh:0 1px 2px rgba(52,0,6,.04),0 8px 24px rgba(52,0,6,.05);--r:16px;--f:'IBM Plex Sans Arabic',system-ui,sans-serif;--n:'Inter','IBM Plex Sans Arabic',sans-serif}
+.dark{--bg:#12050A;--card:#1E0B11;--ink:#F7EAF0;--soft:#C7B1BA;--mute:#8E7882;--line:#341A23;--tint:#28111A;--link:#FF7AB8;--good:#3CCB97;--goodbg:rgba(60,203,151,.12);--bad:#FF6B6B;--badbg:rgba(255,107,107,.13);--warn:#F2B04A;--warnbg:rgba(242,176,74,.12);--vio:#A98BFF;--viobg:rgba(169,139,255,.14);--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{background:var(--wine);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;text-decoration:none;color:#fff}
+.brand img{height:30px}.brand b{font:800 17px/1 var(--n);letter-spacing:-.01em;display:block}.brand small{font:600 9.5px/1 var(--n);letter-spacing:.16em;color:#FF9BCF;display:block;margin-top:5px}
+.navh{font-size:11px;color:#C9939F;padding:10px 12px 4px;font-weight:600}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:0;background:transparent;color:#F3DDE4;text-align:start;width:100%;font-weight:500;transition:background .2s}
+.nav:hover{background:rgba(255,255,255,.07)}.nav.on{background:#fff;color:var(--wine);font-weight:600}
+.nav svg{width:18px;height:18px;flex:none}.nav .cnt{margin-inline-start:auto;font:700 11px/1 var(--n);background:var(--pink);color:#fff;border-radius:99px;padding:4px 7px}
+.nav.on .cnt{background:var(--badbg);color:var(--bad)}
+.sidefoot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.tg{display:flex;background:rgba(255,255,255,.08);border-radius:12px;padding:3px}
+.tg button{flex:1;border:0;background:transparent;color:#F3DDE4;border-radius:9px;padding:7px 0;font-size:12.5px;font-weight:600}
+.tg button.on{background:#fff;color:var(--wine)}
+.src{font-size:11.5px;color:#D9B4C0;padding:6px 8px;display:flex;align-items:center;gap:7px}.src i{width:7px;height:7px;border-radius:50%;background:#3CCB97;box-shadow:0 0 0 3px rgba(60,203,151,.2)}
+.main{padding:22px 26px 30px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.top h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}.top p{margin:2px 0 0;color:var(--soft);font-size:13px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;min-width:0}
+.card h2{margin:0;font-size:15.5px;font-weight:700}.card .sub{margin:2px 0 0;color:var(--soft);font-size:12.5px}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.k{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px 18px;border:2px solid transparent;text-align:start;display:flex;flex-direction:column;gap:2px;transition:transform .2s,border-color .2s}
+button.k:hover{transform:translateY(-2px)}.k.on{border-color:var(--rose)}
+.k small{color:var(--soft);font-size:12.5px;font-weight:500}.k b{font:800 28px/1.15 var(--n);letter-spacing:-.02em}.k span{color:var(--mute);font-size:12px}
+.k.good b{color:var(--good)}.k.bad b{color:var(--bad)}.k.warn b{color:var(--warn)}.k.vio b{color:var(--vio)}
+.btn{border:0;border-radius:11px;padding:9px 15px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:7px;background:var(--tint);color:var(--ink);transition:filter .2s,transform .1s}
+.btn:active{transform:scale(.98)}.btn:hover{filter:brightness(.97)}.btn svg{width:16px;height:16px}
+.btn.pri{background:var(--wine);color:#fff}.dark .btn.pri{background:var(--pink)}.btn.good{background:var(--good);color:#fff}.btn.bad{background:var(--badbg);color:var(--bad)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:0;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;background:var(--tint);color:var(--soft)}.chip.on{background:var(--wine);color:#fff}.dark .chip.on{background:var(--pink)}
+.search{display:flex;align-items:center;gap:8px;background:var(--tint);border-radius:11px;padding:0 12px;min-width:min(280px,100%)}
+.search svg{width:16px;height:16px;color:var(--mute);flex:none}.search input{border:0;background:transparent;outline:0;padding:9px 0;width:100%}
+.tw{overflow-x:auto;margin:0 -20px;padding:0 20px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+th{color:var(--mute);font-weight:600;font-size:12px;text-align:start;padding:9px 10px;white-space:nowrap;background:var(--tint)}
+th:first-child{border-start-start-radius:10px;border-end-start-radius:10px}th:last-child{border-start-end-radius:10px;border-end-end-radius:10px}
+td{padding:10px;white-space:nowrap;vertical-align:middle}tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--tint) 45%,transparent)}
+tbody tr.click{cursor:pointer}tbody tr.click:hover td{background:var(--tint)}
+.id{font:600 12.5px var(--n);color:var(--link);direction:ltr;unicode-bidi:isolate}
+.mono{font:500 12px var(--n);direction:ltr;unicode-bidi:isolate}
+.ctas{display:inline-grid;place-items:center;min-width:34px;height:22px;border-radius:7px;font:800 11px var(--n);color:#fff}
+.c1{background:var(--vio)}.c2{background:#D42A2A}.c3{background:#D9A21B;color:#3D2A00}.c4{background:#067A56}.c5{background:#7A6B72}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-good{background:var(--goodbg);color:var(--good)}.p-bad{background:var(--badbg);color:var(--bad)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-vio{background:var(--viobg);color:var(--vio)}.p-mute{background:var(--tint);color:var(--soft)}
+.bar{display:flex;align-items:center;gap:8px;min-width:120px}.bar i{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden;display:block}.bar i b{display:block;height:100%;border-radius:9px}
+.bar span{font:700 12px var(--n);min-width:36px}
+.err0{color:var(--mute)}.errn{color:var(--bad);font-weight:700}
+.pg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap;color:var(--soft);font-size:12.5px}
+.pg .chips button{min-width:34px}
+/* report */
+.rh{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.rh h2{font:700 19px var(--n);direction:ltr;unicode-bidi:isolate;margin:0}.rh .meta{color:var(--soft);font-size:13px;margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rgrid{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:16px;align-items:start}
+.toc{position:sticky;top:16px;padding:10px}.toc button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:0;background:transparent;border-radius:10px;padding:9px 10px;text-align:start;font-weight:500}
+.toc button:hover{background:var(--tint)}.toc button .c{font:700 11.5px var(--n)}.toc button.badsec{background:var(--badbg);color:var(--bad)}
+.sec{scroll-margin-top:16px}.sec+.sec{margin-top:16px}
+.sech{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.sech h3{margin:0;font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px}.sech h3 svg{width:18px;height:18px;color:var(--rose)}
+.sech .dom{font:600 11.5px var(--n);color:var(--mute);direction:ltr}
+.fields{display:flex;flex-wrap:wrap;gap:10px}.fields>.fld{flex:1 1 190px}
+.fld{background:var(--tint);border-radius:12px;padding:10px 12px;min-width:0}
+.fld small{display:flex;justify-content:space-between;gap:6px;color:var(--soft);font-size:11.5px}.fld small em{font:600 10.5px var(--n);font-style:normal;color:var(--mute);direction:ltr}
+.fld b{display:block;font-weight:600;margin-top:3px;overflow-wrap:anywhere}
+.fld.miss{background:var(--badbg);box-shadow:inset 0 0 0 1.5px var(--bad);animation:pulse 1.6s ease-in-out infinite}
+.fld.miss small{color:var(--bad)}.fld.miss .why{font-size:11.5px;color:var(--bad);margin-top:4px;display:flex;gap:5px;align-items:flex-start}
+.fld.miss .why svg{width:14px;height:14px;flex:none;margin-top:2px;animation:shake 2.4s ease-in-out infinite}
+.fill{display:flex;gap:6px;margin-top:6px}.fill input,.fill select{flex:1;min-width:0;border:0;border-radius:9px;padding:6px 9px;background:var(--card);outline:1.5px solid transparent}
+.fill input:focus,.fill select:focus{outline-color:var(--rose)}.fill .btn{padding:6px 10px}
+@keyframes pulse{0%,100%{box-shadow:inset 0 0 0 1.5px var(--bad)}50%{box-shadow:inset 0 0 0 1.5px var(--bad),0 0 0 4px var(--badbg)}}
+@keyframes shake{0%,90%,100%{transform:none}93%{transform:rotate(-12deg)}96%{transform:rotate(12deg)}}
+.narr{background:var(--tint);border-radius:12px;padding:12px 14px;line-height:1.9}
+.vrow{display:flex;flex-direction:column;gap:8px}
+.vitem{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--badbg);color:var(--bad);border:0;text-align:start;width:100%}
+.vitem svg{width:16px;height:16px;flex:none;margin-top:3px}.vitem b{display:block;font-size:13px}.vitem span{font-size:12px;opacity:.9}.vitem em{font:600 11px var(--n);font-style:normal;direction:ltr;display:block}
+.okbox{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:var(--goodbg);color:var(--good);font-weight:600}
+.ai{background:linear-gradient(135deg,var(--tint),color-mix(in srgb,var(--pink) 10%,var(--card)));border-radius:14px;padding:14px;margin-top:12px}
+.ai .t{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--rose);font-size:12.5px}.dark .ai .t{color:#FF7AB8}.ai .t svg{width:15px;height:15px}
+.ai p{margin:6px 0 10px;font-size:13px}.ai q{font-weight:600}
+.note{font-size:12.5px;color:var(--soft);display:flex;gap:6px;align-items:flex-start}.note svg{width:14px;height:14px;flex:none;margin-top:3px}
+.msg{margin-top:8px;font-size:12.5px;padding:8px 10px;border-radius:10px}.msg.bad{background:var(--badbg);color:var(--bad)}.msg.good{background:var(--goodbg);color:var(--good)}
+textarea{width:100%;border:0;border-radius:10px;background:var(--tint);padding:8px 10px;min-height:64px;resize:vertical;outline:1.5px solid transparent}textarea:focus{outline-color:var(--rose)}
+/* rules / types */
+.g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.tbars{display:flex;flex-direction:column;gap:12px}.tb{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13px}
+.tb i{height:10px;border-radius:9px;background:var(--line);display:block;overflow:hidden}.tb i b{display:block;height:100%;border-radius:9px;background:var(--rose);animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+.tb span{font:700 12.5px var(--n);text-align:end}
+@keyframes grow{from{width:0!important}}
+.stack{display:flex;height:16px;border-radius:99px;overflow:hidden;gap:3px}.stack b{display:block;height:100%;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--soft)}.leg span{display:flex;align-items:center;gap:6px}.leg i{width:10px;height:10px;border-radius:3px;display:inline-block}.leg strong{color:var(--ink);font-family:var(--n)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.st{background:var(--tint);border-radius:14px;padding:14px 16px;position:relative}.st small{color:var(--soft);font-size:12.5px;display:block}.st b{font:800 24px/1.3 var(--n)}.st span{font-size:12px;color:var(--mute)}.st.bad b{color:var(--bad)}.st.good b{color:var(--good)}
+.st:not(:last-child)::after{content:'';position:absolute;top:50%;inset-inline-end:-10px;width:8px;height:8px;border-top:2px solid var(--mute);border-inline-end:2px solid var(--mute);transform:translateY(-50%) rotate(45deg)}[dir=rtl] .st:not(:last-child)::after{transform:translateY(-50%) rotate(-45deg)}
+@media (max-width:980px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.st::after{display:none}}
+.reasons{display:flex;flex-direction:column;gap:10px}.rs{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:10px;align-items:center}
+.rs div b{font-size:13px;font-weight:600;display:block}.rs div em{font:600 11px var(--n);font-style:normal;color:var(--mute);direction:ltr}.rs>span{font:800 15px var(--n);color:var(--bad);text-align:end}
+/* audit */
+.tl{display:flex;flex-direction:column}.ev{display:grid;grid-template-columns:118px 34px minmax(0,1fr);gap:12px;padding:10px 0}
+.ev .when{font:600 12px var(--n);color:var(--mute);direction:ltr;text-align:end;padding-top:6px}
+.ev .dot{width:34px;height:34px;border-radius:11px;display:grid;place-items:center}.ev .dot svg{width:17px;height:17px}
+.ev .body{background:var(--tint);border-radius:12px;padding:10px 12px;min-width:0}
+.ev .body .l1{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}.ev .body .l2{font-size:12.5px;color:var(--soft);margin-top:3px}
+.chg{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;margin-top:5px}.chg s{color:var(--bad);text-decoration-thickness:1.5px}.chg ins{color:var(--good);text-decoration:none;font-weight:600}
+.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(-50%) translateY(30px);background:var(--wine);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;opacity:0;transition:all .3s;z-index:9;box-shadow:0 10px 30px rgba(52,0,6,.3)}
+[dir=rtl] .toast{transform:translateX(50%) translateY(30px)}.toast.on{opacity:1;transform:translateX(-50%)}[dir=rtl] .toast.on{transform:translateX(50%)}
+.empty{padding:26px;text-align:center;color:var(--soft)}
+.foot{color:var(--mute);font-size:11.5px;text-align:center;margin-top:auto;padding-top:6px}
+.fade{animation:fade .35s ease both}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@media (max-width:1280px){.rgrid{grid-template-columns:220px minmax(0,1fr)}.rgrid .vcol{grid-column:1/-1}}
+@media (max-width:980px){.app{grid-template-columns:minmax(0,1fr)}.side{min-width:0;position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px;gap:6px}
+.brand{padding:0 6px 0 10px}.navh{display:none}.navs{display:flex;gap:4px;overflow-x:auto;width:100%;min-width:0;order:3;scrollbar-width:none}.nav{white-space:nowrap;width:auto;padding:8px 11px}
+.sidefoot{margin:0;margin-inline-start:auto;flex-direction:row}.src{display:none}.tg button{padding:6px 10px}
+.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.rgrid{grid-template-columns:minmax(0,1fr)}.rgrid>*{min-width:0}.toc{position:static;display:flex;overflow-x:auto;gap:4px}.toc button{white-space:nowrap;width:auto}.main{padding:16px 14px 24px}}
+@media (max-width:560px){.ev{grid-template-columns:34px minmax(0,1fr)}.ev .when{grid-column:2;text-align:start;padding:0;order:3}.k b{font-size:23px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* ---------- icons ---------- */
+const P={list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/>',
+hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="2"/>',pulse:'<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',pill:'<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>',
+tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',hosp:'<path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M2 21h20M12 7v6M9 10h6M10 21v-4h4v4"/>',
+pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',unlock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.9-1"/>',
+back:'<path d="M15 18l-6-6 6-6"/>',fwd:'<path d="M9 18l6-6-6-6"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',spark:'<path d="M12 3l2 5.5L19.5 10 14 12l-2 6-2-6-5.5-2L10 8.5z"/>',
+dl:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',ret:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-1"/>'};
+const I=(n,s='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${s}>${P[n]}</svg>`;
+/* ---------- i18n ---------- */
+const STR={
+nav_reports:['تقارير PCR','PCR reports'],nav_report:['التقرير','Report'],nav_valid:['التحقق','Validation'],nav_export:['التصدير لـ NEMSIS','NEMSIS export'],nav_dict:['قاموس البيانات','Data dictionary'],nav_audit:['سجل التدقيق','Audit log'],
+g_work:['التقارير','Reports'],g_comp:['الامتثال','Compliance'],src:['مصدر البيانات: Wave · قبل دقيقتين','Source: Wave · 2 min ago'],
+sub:['منطقة الرياض · نوفمبر 2026','Riyadh Region · November 2026'],
+k_all:['كل التقارير','All reports'],k_done:['مكتمل','Completed'],k_draft:['مسودة','Draft'],k_amend:['معدّل','Amended'],k_all_s:['في الفترة المختارة','In the selected period'],k_done_s:['موقّعة ومقفلة','Signed and locked'],k_draft_s:['تحتاج إكمال','Need completing'],k_amend_s:['عُدّلت بعد القفل','Edited after lock'],
+t_list:['قائمة التقارير','Report list'],t_list_s:['اضغط على أي تقرير لفتحه','Click any report to open it'],ph_search:['ابحث برقم التقرير أو المدينة أو الشكوى','Search by report number, city or complaint'],
+f_all:['الكل','All'],f_err:['فيها أخطاء','With errors'],sort_new:['الأحدث','Newest'],sort_low:['الأقل اكتمالاً','Least complete'],sort_err:['الأكثر أخطاء','Most errors'],
+c_id:['رقم التقرير','Report'],c_date:['التاريخ','Date'],c_city:['المدينة','City'],c_comp:['الشكوى','Complaint'],c_ctas:['CTAS','CTAS'],c_full:['الاكتمال','Completeness'],c_err:['أخطاء التحقق','Validation errors'],c_status:['الحالة','Status'],
+none:['لا يوجد','None'],of:['من','of'],showing:['عرض','Showing'],noRes:['ما في تقارير تطابق البحث','No reports match your search'],filtered:['مفلترة حسب القاعدة','Filtered by rule'],clear:['إلغاء','Clear'],
+back:['رجوع للقائمة','Back to list'],returnCrew:['رجّعه للطاقم','Return to crew'],lockSign:['اعتماد وقفل','Approve and lock'],amend:['تعديل بعد القفل','Amend after lock'],
+needFix:['أكمل الحقول الناقصة أولاً','Complete the missing fields first'],locked:['التقرير مقفل وموقّع','Report locked and signed'],returned:['رجع التقرير للطاقم مع قائمة النواقص','Report returned to crew with the missing items'],
+reasonPh:['سبب التعديل (إلزامي)','Reason for amendment (required)'],reasonReq:['اكتب سبب التعديل','Enter the reason for the amendment'],openAmend:['افتح للتعديل','Open for amendment'],cancel:['إلغاء','Cancel'],amendOpen:['التقرير مفتوح للتعديل، والسبب مسجّل','Report opened for amendment, reason logged'],
+sections:['أقسام التقرير','Report sections'],vthis:['التحقق لهذا التقرير','Validation for this report'],vok:['التقرير يجتاز كل قواعد التحقق','The report passes every validation rule'],
+fillPh:['أدخل القيمة','Enter value'],save:['احفظ','Save'],saved:['حُفظ الحقل وتحدّث التحقق','Field saved, validation updated'],missing:['ناقص','Missing'],
+aiT:['اقتراح ويف من الوصف','Wave suggestion from the narrative'],aiAccept:['اعتمد','Accept'],aiIgnore:['تجاهل','Dismiss'],aiDone:['أُضيف وقت عودة النبض من الوصف','ROSC time added from the narrative'],
+aiNote:['لا يتغيّر التقرير إلا باعتماد الطاقم، وكل اعتماد يُسجّل في سجل التدقيق','The report only changes when the crew approves; every approval is logged'],
+vitTime:['الوقت','Time'],medsNone:['لم تُعطَ أدوية','No medications given'],procNone:['لا إجراءات','No procedures'],
+crew:['الطاقم','Crew'],unit:['الوحدة','Unit'],
+v_t:['قواعد التحقق','Validation rules'],v_s:['قواعد NEMSIS v3.5 والملف السعودي تُطبّق على كل تقرير','NEMSIS v3.5 and Saudi profile rules run on every report'],
+v_k1:['تقارير تجتاز التحقق','Reports passing'],v_k2:['تقارير فيها أخطاء','Reports with errors'],v_k3:['قواعد مفعّلة','Active rules'],v_k4:['أكثر قاعدة فشلاً','Most failed rule'],
+r_rule:['القاعدة','Rule'],r_el:['العنصر','Element'],r_type:['النوع','Type'],r_n:['تقارير فاشلة','Failing reports'],r_open:['افتح التقارير','Open reports'],
+ty_M:['إلزامي','Mandatory'],ty_C:['شرطي','Conditional'],ty_SA:['الملف السعودي','Saudi profile'],ty_R:['مطلوب','Required'],byType:['الأخطاء حسب النوع','Errors by type'],byType_s:['عدد مرات الفشل لكل نوع قاعدة','Failures by rule type'],
+e_t:['دفعات التصدير','Export batches'],e_s:['ملفات NEMSIS v3.5 XML ترسل أسبوعياً','NEMSIS v3.5 XML files, sent weekly'],e_k1:['جاهزة للتصدير','Ready to export'],e_k2:['مقبولة هذا الشهر','Accepted this month'],e_k3:['مرفوضة','Rejected'],e_k4:['آخر دفعة','Last batch'],
+e_new:['جهّز دفعة جديدة','Prepare new batch'],e_id:['الدفعة','Batch'],e_per:['الفترة','Period'],e_cnt:['التقارير','Reports'],e_ok:['مقبولة','Accepted'],e_rej:['مرفوضة','Rejected'],e_st:['الحالة','Status'],e_file:['الملف','File'],
+st_acc:['مقبولة','Accepted'],st_part:['مقبولة جزئياً','Partly accepted'],st_ready:['جاهزة للإرسال','Ready to send'],st_prep:['قيد التجهيز','Preparing'],st_sent:['أُرسلت','Sent'],send:['أرسل','Send'],
+dlXml:['XML','XML'],rej_t:['أسباب الرفض','Rejection reasons'],rej_s:['من آخر 3 دفعات','From the last 3 batches'],newDone:['الدفعة جاهزة للإرسال','Batch ready to send'],sentDone:['أُرسلت الدفعة','Batch sent'],
+d_t:['قاموس البيانات','Data dictionary'],d_s:['كل عنصر في NEMSIS والملف السعودي ومصدره في Wave','Every NEMSIS and Saudi profile element and its Wave source'],
+d_k1:['مربوط مباشرة','Mapped directly'],d_k2:['مشتق أو محوّل','Derived or transformed'],d_k3:['غير موجود في Wave','Not in Wave'],d_k4:['إجمالي العناصر','Total elements'],
+d_el:['العنصر','Element'],d_name:['الاسم','Name'],d_std:['المعيار','Standard'],d_req:['الاشتراط','Usage'],d_src:['المصدر في Wave','Wave source'],d_map:['الربط','Mapping'],d_rule:['التحويل','Transform'],
+m_direct:['مباشر','Direct'],m_derived:['مشتق','Derived'],m_missing:['غير موجود','Missing'],d_all:['كل الأقسام','All sections'],d_note:['يعرض العناصر الأساسية','Showing the core elements'],
+a_t:['سجل التدقيق','Audit log'],a_s:['كل إنشاء وتعديل وقفل وتصدير، بمن ومتى ولماذا','Every create, edit, lock and export: who, when and why'],
+a_all:['الكل','All'],a_create:['إنشاء','Create'],a_edit:['تعديل','Edit'],a_lock:['قفل','Lock'],a_amend:['فتح بعد القفل','Amend'],a_return:['إرجاع للطاقم','Return'],a_ai:['اقتراح ويف','Wave suggestion'],a_export:['تصدير','Export'],
+a_reason:['السبب','Reason'],a_k1:['أحداث اليوم','Events today'],a_k2:['تعديلات بعد القفل','Edits after lock'],a_k3:['بسبب مسجّل','With a logged reason'],a_k4:['اقتراحات معتمدة','Accepted suggestions'],
+yes:['نعم','Yes'],no:['لا','No'],foot:['نموذج تصميمي ببيانات اصطناعية · WaveTech · طبقة فوق Wave','Design prototype with synthetic data · WaveTech · a layer on top of Wave'],
+pass:['يجتاز','Passes'],lang:['English','عربي']};
+let LANG='ar',THEME='light';
+try{LANG=localStorage.getItem('epcr-lang')||'ar';THEME=localStorage.getItem('epcr-theme')||'light'}catch(e){}
+const t=k=>(STR[k]||[k,k])[LANG==='ar'?0:1];const tx=o=>o==null?'':(typeof o==='string'?o:(LANG==='ar'?o[0]:o[1]));
+const N=n=>Number(n).toLocaleString('en-US');const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- seeded data ---------- */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(20261118);const pick=(a)=>a[Math.floor(R()*a.length)];const between=(a,b)=>a+Math.floor(R()*(b-a+1));
+const CITY=[['RUH',['الرياض','Riyadh'],55],['KHJ',['الخرج','Al-Kharj'],10],['DIR',['الدرعية','Diriyah'],8],['MJM',['المجمعة','Al-Majmaah'],8],['SHQ',['شقراء','Shaqra'],6],['DWD',['الدوادمي','Dawadmi'],7],['LYL',['ليلى (الأفلاج)','Layla (Al-Aflaj)'],6]];
+const CMP={arrest:[['توقف القلب','Cardiac arrest'],1,2.4,'I46.9'],chest:[['ألم في الصدر','Chest pain'],2,9,'R07.4'],stroke:[['اشتباه جلطة دماغية','Suspected stroke'],2,4,'I63.9'],sob:[['ضيق تنفس','Shortness of breath'],3,11,'R06.0'],
+mva:[['حادث مروري','Road traffic collision'],3,12,'V89.2'],loc:[['تغير مستوى الوعي','Altered consciousness'],3,7,'R40.4'],abd:[['ألم في البطن','Abdominal pain'],4,13,'R10.4'],fall:[['سقوط','Fall'],4,15,'W19'],fever:[['حمى','Fever'],4,11,'R50.9'],minor:[['إصابة بسيطة','Minor injury'],5,15.6,'T14.0']};
+const wpick=(arr,wi)=>{const s=arr.reduce((a,x)=>a+x[wi],0);let r=R()*s;for(const x of arr){r-=x[wi];if(r<=0)return x}return arr[arr.length-1]};
+const CK=Object.keys(CMP).map(k=>[k,CMP[k][2]]);
+const RULES=[
+{id:'R01',el:'SA.eArrest.01',type:'SA',ar:'وقت عودة النبض مطلوب عند تحقق العودة',en:'ROSC time required when ROSC is achieved',elig:r=>r.c==='arrest',n:11},
+{id:'R02',el:'eArrest.11',type:'M',ar:'النظم الأول عند المراقبة إلزامي في حالات توقف القلب',en:'First monitored rhythm is mandatory in cardiac arrest',elig:r=>r.c==='arrest',n:11},
+{id:'R03',el:'SA.eDisposition.01',type:'SA',ar:'اسم المستلم في المستشفى مطلوب عند النقل',en:'Receiving clinician required when transported',elig:r=>r.tr,n:76},
+{id:'R04',el:'eMedications.06',type:'C',ar:'وحدة الجرعة مطلوبة لكل دواء',en:'Dose unit required for every medication',elig:r=>['arrest','chest','sob'].includes(r.c),n:38},
+{id:'R05',el:'eTimes.06',type:'C',ar:'الوصول للموقع يجب أن يكون بعد الانطلاق',en:'Arrived on scene must be after en route',elig:()=>true,n:21},
+{id:'R06',el:'SA.ePatient.01',type:'SA',ar:'رقم الهوية أو الإقامة 10 أرقام',en:'National ID or Iqama must be 10 digits',elig:()=>true,n:17},
+{id:'R07',el:'eSituation.11',type:'M',ar:'الانطباع الأولي (ICD-10) إلزامي',en:'Primary impression (ICD-10) is mandatory',elig:()=>true,n:70},
+{id:'R08',el:'eVitals.10',type:'M',ar:'نبض القلب مطلوب في قراءة واحدة على الأقل',en:'Heart rate required in at least one vitals set',elig:()=>true,n:44},
+{id:'R09',el:'SA.eSituation.01',type:'SA',ar:'مستوى الفرز CTAS إلزامي',en:'CTAS triage level is mandatory',elig:()=>true,n:31},
+{id:'R10',el:'eTimes.12',type:'C',ar:'وقت التسليم مطلوب عند النقل للمستشفى',en:'Transfer of care time required when transported',elig:r=>r.tr,n:47},
+{id:'R11',el:'eNarrative.01',type:'R',ar:'وصف الحالة مطلوب',en:'Patient care narrative is required',elig:()=>true,n:22},
+{id:'R12',el:'eProcedures.03',type:'C',ar:'رمز الإجراء مطلوب لكل إجراء موثق',en:'Procedure code required for every documented procedure',elig:r=>['arrest','mva','chest'].includes(r.c),n:19}];
+const RB=Object.fromEntries(RULES.map(r=>[r.id,r]));
+const REPORTS=[];(function(){
+  const total=2600,end=Date.UTC(2026,10,18,4,54),start=Date.UTC(2026,10,1,0,5);
+  for(let i=0;i<total;i++){const seq=3082-i;const ts=end-Math.round((end-start)*(i/(total-1)))-between(0,4)*60000;
+    const cy=wpick(CITY,2);const ck=wpick(CK,1)[0];const tr=!(['minor','fever','fall'].includes(ck)&&R()<.3);
+    REPORTS.push({id:`PCR-${cy[0]}-2026-${String(seq).padStart(6,'0')}`,ts,city:cy,c:ck,ctas:CMP[ck][1],tr,err:[],st:'done',seed:seq*7919});}
+  const idx=[...REPORTS.keys()];for(let i=idx.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+  idx.slice(0,196).forEach(i=>REPORTS[i].st='draft');idx.slice(196,368).forEach(i=>REPORTS[i].st='amend');
+  const F=new Set([...idx.slice(0,196),...idx.slice(368,518),...idx.slice(196,236)]);
+  const fl=[...F];
+  const ORD=['R01','R02','R12','R04','R10','R03'];for(const rule of [...RULES].sort((a,b)=>((ORD.indexOf(a.id)+1)||99)-((ORD.indexOf(b.id)+1)||99))){
+    let need=rule.n;const cands=fl.filter(i=>rule.elig(REPORTS[i]));cands.sort((a,b)=>REPORTS[a].err.length-REPORTS[b].err.length||R()-.5);
+    for(const i of cands){if(!need)break;if(!REPORTS[i].err.includes(rule.id)){REPORTS[i].err.push(rule.id);need--}}
+    if(need){const more=idx.filter(i=>!F.has(i)&&rule.elig(REPORTS[i])).slice(0,need);more.forEach(i=>{REPORTS[i].err.push(rule.id);F.add(i)})}
+  }
+  for(const i of F)if(!REPORTS[i].err.length)REPORTS[i].err.push('R07');
+  const ft=REPORTS.find(r=>r.id.endsWith('003061'));if(ft.st!=='draft'){const sw=REPORTS.find(r=>r.st==='draft'&&r!==ft&&!r.err.some(e=>RB[e].elig!==RULES[4].elig&&!RB[e].elig(ft)));sw.st=ft.st;const fe=ft.err;ft.err=sw.err;sw.err=fe}Object.assign(ft,{city:CITY[0],c:'arrest',ctas:1,tr:true,st:'draft',err:['R01','R04'],feat:true,id:'PCR-RUH-2026-003061'});
+  for(const r of REPORTS)setFull(r);
+})();
+function setFull(r){const s=rng(r.seed)();r.full=r.err.length?Math.max(52,Math.round(r.st==='draft'?78-r.err.length*6-s*14:95-r.err.length*5-s*6)):Math.round(91+s*9)}
+/* ---------- report detail ---------- */
+const NAMES=[['م. ع. ق.','M. A. Q.'],['ف. س. ح.','F. S. H.'],['ع. ن. ش.','A. N. Sh.'],['ن. م. د.','N. M. D.'],['س. ر. ع.','S. R. A.'],['خ. ي. م.','Kh. Y. M.']];
+const HOSP=[['المستشفى التجريبي (أ)','Demo Hospital A'],['المستشفى التجريبي (ب)','Demo Hospital B'],['المستشفى التجريبي (ج)','Demo Hospital C'],['المستشفى التجريبي (د)','Demo Hospital D']];
+const fmtT=ms=>{const d=new Date(ms);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
+const fmtD=ms=>{const d=new Date(ms);return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')} ${fmtT(ms)}`};
+const DETAIL={};
+function detail(r){if(DETAIL[r.id])return DETAIL[r.id];const g=rng(r.seed);const b=(a,c)=>a+Math.floor(g()*(c-a+1));const m=60000;
+  const T0=r.ts-b(40,70)*m;const tt=[T0,T0+b(1,2)*m,0,0,0,0,0,0];tt[2]=tt[1]+b(1,2)*m;tt[3]=tt[2]+b(6,14)*m;tt[4]=tt[3]+b(1,3)*m;tt[5]=tt[4]+b(10,22)*m;tt[6]=tt[5]+b(9,20)*m;tt[7]=tt[6]+b(8,25)*m;
+  const age=r.c==='arrest'?b(48,79):r.c==='fever'?b(2,60):b(18,85);const male=g()<.58;const nm=NAMES[b(0,NAMES.length-1)];
+  const v=(k)=>({hr:r.c==='arrest'?[0,112,104]:[b(78,118),b(74,108)],sbp:r.c==='arrest'?[0,96,108]:[b(108,162),b(104,150)],dbp:r.c==='arrest'?[0,58,66]:[b(64,96),b(62,90)],rr:r.c==='arrest'?[0,12,14]:[b(14,26),b(14,22)],spo:r.c==='arrest'?[0,93,95]:[b(91,99),b(93,99)],gcs:r.c==='arrest'?[3,6,8]:[b(13,15),15],glu:[b(90,180)]})[k];
+  const vt=r.c==='arrest'?[tt[4]+m,tt[4]+12*m,tt[5]-2*m]:[tt[4]+3*m,tt[5]-m];
+  const meds={arrest:[['Epinephrine','1','mg','IV'],['Epinephrine','1','mg','IV'],['Amiodarone','300','mg','IV']],chest:[['Aspirin','300','mg','PO'],['Nitroglycerin','0.4','mg','SL']],sob:[['Salbutamol','5','mg','NEB']]}[r.c]||[];
+  const procs={arrest:[['CPR','89666000'],['Defibrillation','308842001'],['Airway: i-gel','424979004']],mva:[['Spinal immobilisation','426919000'],['Wound dressing','182531007']],chest:[['12-lead ECG','268400002']]}[r.c]||[];
+  const d={tt,age,male,nm,vt,v,meds,procs,unit:`AMB-${r.city[0]}-${String(b(1,18)).padStart(2,'0')}`,crew:[`EMS-USER-${b(100,399)}`,`EMS-USER-${b(100,399)}`],hosp:HOSP[b(0,3)],rosc:r.c==='arrest'?tt[4]+b(9,16)*m:0,
+    idn:`1${b(0,9)}•••••${b(10,99)}`,nat:g()<.7?['سعودي','Saudi']:['مقيم','Resident'],aiDone:false};
+  d.narr=r.c==='arrest'?[`بلاغ عن شخص فاقد للوعي في المنزل. وصل الفريق ${fmtT(tt[3])}، المريض بلا نبض ولا تنفس، وبدأ المارة الإنعاش قبل الوصول. النظم الأول رجفان بطيني. أُعطيت صدمتان، وأُعطي أدرينالين 1 ملغ كل 4 دقائق. عادت الدورة الدموية بعد الصدمة الثانية ${fmtT(d.rosc)}. نُقل المريض إلى ${d.hosp[0]} وسُلّم لطبيب الطوارئ.`,`Called for an unconscious person at home. Crew arrived ${fmtT(tt[3])}; patient pulseless and apnoeic, bystander CPR in progress. First rhythm VF. Two shocks delivered, epinephrine 1 mg every 4 minutes. ROSC after the second shock at ${fmtT(d.rosc)}. Transported to ${d.hosp[1]} and handed to the ED physician.`]
+   :[`وصل الفريق ${fmtT(tt[3])}. المريض ${male?'ذكر':'أنثى'} عمره ${age} سنة يشكو من ${CMP[r.c][0][0]}. العلامات الحيوية مستقرة نسبياً، وتمت المتابعة أثناء ${r.tr?'النقل إلى '+d.hosp[0]:'العلاج في الموقع'}.`,`Crew arrived ${fmtT(tt[3])}. ${male?'Male':'Female'}, ${age} years, presenting with ${CMP[r.c][0][1].toLowerCase()}. Vitals broadly stable, monitored during ${r.tr?'transport to '+d.hosp[1]:'on-scene treatment'}.`];
+  return DETAIL[r.id]=d}
+const FILLED={};
+function sectionsFor(r){const d=detail(r);const miss=new Set(r.err.map(e=>RB[e].el));const F=(el,lab,val,kind)=>({el,lab,val:FILLED[r.id+el]??val,miss:miss.has(el)&&!(FILLED[r.id+el]),kind});
+  const S=[];
+  S.push({k:'times',ic:'clock',t:['الأوقات','Times'],dom:'eTimes',f:[F('eTimes.01',['استلام البلاغ','PSAP call'],fmtT(d.tt[0])),F('eTimes.03',['إسناد الوحدة','Unit notified'],fmtT(d.tt[1])),F('eTimes.05',['الانطلاق','En route'],fmtT(d.tt[2])),F('eTimes.06',['الوصول للموقع','Arrived on scene'],fmtT(d.tt[3]),'time'),F('eTimes.07',['الوصول للمريض','Arrived at patient'],fmtT(d.tt[4])),F('eTimes.09',['مغادرة الموقع','Left scene'],r.tr?fmtT(d.tt[5]):'—'),F('eTimes.11',['الوصول للمستشفى','Arrived at destination'],r.tr?fmtT(d.tt[6]):'—'),F('eTimes.12',['تسليم المريض','Transfer of care'],r.tr?fmtT(d.tt[7]):'—','time')]});
+  S.push({k:'patient',ic:'user',t:['المريض','Patient'],dom:'ePatient',f:[F('ePatient.02',['الاسم','Name'],tx(d.nm)),F('SA.ePatient.01',['رقم الهوية أو الإقامة','National ID / Iqama'],d.idn,'id'),F('ePatient.13',['الجنس','Gender'],d.male?tx(['ذكر','Male']):tx(['أنثى','Female'])),F('ePatient.15',['العمر','Age'],`${d.age} ${tx(['سنة','years'])}`),F('SA.ePatient.02',['الجنسية','Nationality'],tx(d.nat)),F('ePatient.07',['المدينة','City'],tx(r.city[1]))]});
+  S.push({k:'situation',ic:'steth',t:['الحالة والفرز','Situation and triage'],dom:'eSituation',f:[F('eSituation.04',['الشكوى الرئيسية','Chief complaint'],tx(CMP[r.c][0])),F('eSituation.01',['بدء الأعراض','Symptom onset'],fmtT(d.tt[0]-14*60000)),F('eSituation.11',['الانطباع الأولي (ICD-10)','Primary impression (ICD-10)'],CMP[r.c][3],'text'),F('SA.eSituation.01',['مستوى CTAS','CTAS level'],['I','II','III','IV','V'][r.ctas-1],'ctas')]});
+  S.push({k:'vitals',ic:'pulse',t:['العلامات الحيوية','Vitals'],dom:'eVitals',vit:true,missHR:miss.has('eVitals.10')&&!FILLED[r.id+'eVitals.10']});
+  if(r.c==='arrest')S.push({k:'arrest',ic:'heart',t:['توقف القلب','Cardiac arrest'],dom:'eArrest',f:[F('eArrest.01',['توقف القلب','Cardiac arrest'],tx(['نعم، قبل وصول الإسعاف','Yes, prior to EMS arrival'])),F('eArrest.04',['شاهد التوقف','Witnessed by'],tx(['أحد المارة','Bystander'])),F('eArrest.03',['محاولة الإنعاش','Resuscitation attempted'],tx(['نعم: ضغطات وصدمات','Yes: compressions and defibrillation'])),F('eArrest.07',['جهاز AED قبل الوصول','AED prior to EMS'],tx(['لا','No'])),F('eArrest.11',['النظم الأول','First monitored rhythm'],tx(['رجفان بطيني','Ventricular fibrillation']),'text'),F('eArrest.12',['عودة النبض','Any ROSC'],tx(['نعم','Yes'])),F('SA.eArrest.01',['وقت عودة النبض','ROSC time'],fmtT(d.rosc),'time')]});
+  S.push({k:'meds',ic:'pill',t:['الأدوية','Medications'],dom:'eMedications',meds:true,missU:miss.has('eMedications.06')&&!FILLED[r.id+'eMedications.06']});
+  S.push({k:'procs',ic:'tool',t:['الإجراءات','Procedures'],dom:'eProcedures',procs:true,missP:miss.has('eProcedures.03')&&!FILLED[r.id+'eProcedures.03']});
+  S.push({k:'disp',ic:'hosp',t:['المآل والتسليم','Disposition and handover'],dom:'eDisposition',f:[F('eDisposition.12',['المآل','Disposition'],r.tr?tx(['نُقل للمستشفى','Transported to hospital']):tx(['عولج في الموقع','Treated on scene'])),F('eDisposition.01',['الجهة المستقبلة','Destination'],r.tr?tx(d.hosp):'—'),F('SA.eDisposition.01',['المستلم في المستشفى','Receiving clinician'],r.tr?tx(['د. ح. ع. · طوارئ','Dr H. A. · ED']):'—','text'),F('eDisposition.17',['طريقة النقل','Transport mode'],r.tr?tx(r.ctas<=2?['طارئ بإنارة وصافرة','Emergent, lights and siren']:['غير طارئ','Non-emergent']):'—')]});
+  S.push({k:'narr',ic:'pen',t:['وصف الحالة','Narrative'],dom:'eNarrative',narr:true,missN:miss.has('eNarrative.01')&&!FILLED[r.id+'eNarrative.01']});
+  for(const s of S){s.total=s.f?s.f.length:1;s.bad=s.f?s.f.filter(x=>x.miss).length:((s.missHR||s.missU||s.missP||s.missN)?1:0)}
+  return S}
+/* ---------- other data ---------- */
+const DOMS=['eTimes','ePatient','eSituation','eVitals','eArrest','eMedications','eProcedures','eDisposition','eNarrative','eResponse','eDispatch','eCrew'];
+const DICT=[
+['eTimes.01',['استلام البلاغ','PSAP call date/time'],'N','M','Incidents.CallReceivedAt','direct',''],['eTimes.03',['إسناد الوحدة','Unit notified by dispatch'],'N','M','Dispatch.AssignedAt','direct',''],['eTimes.05',['الانطلاق','Unit en route'],'N','M','UnitStatus.EnRouteAt','direct',''],
+['eTimes.06',['الوصول للموقع','Unit arrived on scene'],'N','M','UnitStatus.OnSceneAt','direct',''],['eTimes.07',['الوصول للمريض','Arrived at patient'],'N','R','PCR.PatientContactAt','direct',''],['eTimes.09',['مغادرة الموقع','Unit left scene'],'N','M','UnitStatus.DepartedAt','direct',''],
+['eTimes.11',['الوصول للمستشفى','Arrived at destination'],'N','M','UnitStatus.AtHospitalAt','direct',''],['eTimes.12',['تسليم المريض','Transfer of care'],'N','M','Handover.CompletedAt','direct',''],
+['ePatient.02',['الاسم','Patient name'],'N','R','Patients.FullName','direct',['تُخزّن مشفّرة','Stored encrypted']],['ePatient.13',['الجنس','Gender'],'N','M','Patients.Gender','derived',['M/F ← رموز NEMSIS','M/F → NEMSIS codes']],['ePatient.15',['العمر','Age'],'N','R','Patients.BirthDate','derived',['يُحسب من تاريخ الميلاد','Calculated from birth date']],
+['ePatient.16',['وحدة العمر','Age units'],'N','R','Patients.BirthDate','derived',['سنوات أو شهور أو أيام','Years, months or days']],['SA.ePatient.01',['رقم الهوية أو الإقامة','National ID / Iqama'],'S','M','Patients.NationalId','direct',['تحقق 10 أرقام','10-digit check']],['SA.ePatient.02',['الجنسية','Nationality'],'S','R','Patients.Nationality','derived',['ISO 3166','ISO 3166']],
+['eSituation.01',['بدء الأعراض','Symptom onset'],'N','R','PCR.OnsetAt','direct',''],['eSituation.04',['الشكوى الرئيسية','Chief complaint'],'N','R','PCR.ChiefComplaint','direct',''],['eSituation.11',['الانطباع الأولي','Primary impression'],'N','M','PCR.DiagnosisCode','derived',['قائمة Wave ← ICD-10','Wave list → ICD-10']],
+['SA.eSituation.01',['مستوى CTAS','CTAS level'],'S','M','Triage.Level','derived',['1–5 ← I–V','1–5 → I–V']],['eVitals.06',['الضغط الانقباضي','Systolic BP'],'N','R','Vitals.Systolic','direct',''],['eVitals.07',['الضغط الانبساطي','Diastolic BP'],'N','R','Vitals.Diastolic','direct',''],
+['eVitals.10',['نبض القلب','Heart rate'],'N','M','Vitals.HeartRate','direct',''],['eVitals.12',['تشبع الأكسجين','Pulse oximetry'],'N','R','Vitals.SpO2','direct',''],['eVitals.14',['معدل التنفس','Respiratory rate'],'N','R','Vitals.RespRate','direct',''],
+['eVitals.18',['سكر الدم','Blood glucose'],'N','R','Vitals.Glucose','direct',''],['eVitals.23',['مقياس غلاسكو','Total GCS'],'N','R','Vitals.GcsEye+Verbal+Motor','derived',['مجموع المكونات الثلاثة','Sum of the three components']],
+['eArrest.01',['توقف القلب','Cardiac arrest'],'N','M','Arrest.IsArrest','derived',['نعم/لا ← رموز NEMSIS','Yes/No → NEMSIS codes']],['eArrest.04',['شاهد التوقف','Arrest witnessed by'],'N','M',null,'missing',['حقل جديد في نموذج Wave','New field in the Wave form']],['eArrest.11',['النظم الأول','First monitored rhythm'],'N','M','Arrest.FirstRhythm','direct',''],
+['eArrest.12',['عودة النبض','Any ROSC'],'N','M','Arrest.Rosc','direct',''],['SA.eArrest.01',['وقت عودة النبض','ROSC time'],'S','C',null,'missing',['يُستخرج من الوصف ويعتمده الطاقم','Extracted from narrative, crew approves']],
+['eMedications.03',['الدواء','Medication'],'N','M','Meds.DrugCode','derived',['قائمة Wave ← RxNorm','Wave list → RxNorm']],['eMedications.05',['الجرعة','Dose'],'N','R','Meds.Dose','direct',''],['eMedications.06',['وحدة الجرعة','Dose units'],'N','C','Meds.DoseText','derived',['تُفصل من نص الجرعة','Parsed from dose text']],
+['eMedications.07',['طريقة الإعطاء','Route'],'N','R','Meds.Route','derived',['رموز NEMSIS','NEMSIS codes']],['eProcedures.03',['الإجراء','Procedure'],'N','M','Procs.ProcName','derived',['الاسم ← SNOMED CT','Name → SNOMED CT']],
+['eDisposition.01',['الجهة المستقبلة','Destination name'],'N','R','Handover.HospitalId','derived',['سجل المنشآت','Facility registry']],['eDisposition.12',['المآل','Incident disposition'],'N','M','PCR.Outcome','derived',['رموز NEMSIS','NEMSIS codes']],
+['eDisposition.17',['طريقة النقل','Transport mode'],'N','R','Transport.Mode','direct',''],['SA.eDisposition.01',['المستلم في المستشفى','Receiving clinician'],'S','C',null,'missing',['من نظام المستشفى عند الربط','From the hospital system when linked']],
+['eNarrative.01',['وصف الحالة','Patient care narrative'],'N','R','PCR.Narrative','direct',''],['eResponse.05',['نوع الخدمة','Type of service'],'N','M','Incidents.ServiceType','derived',['رموز NEMSIS','NEMSIS codes']],['eDispatch.01',['سبب البلاغ','Dispatch reason'],'N','M','Incidents.CallType','derived',['قائمة Wave ← NEMSIS','Wave list → NEMSIS']],
+['eCrew.01',['رقم الفرد في الطاقم','Crew member ID'],'N','R','Crew.EmployeeId','direct',''],['eCrew.02',['مستوى الشهادة','Crew certification level'],'N','R','Crew.License','derived',['تصنيف الهيئة ← NEMSIS','SCFHS level → NEMSIS']]];
+const BATCHES=[['EXP-2026-11-W1',['1–7 نوفمبر','Nov 1–7'],640,612,28,'acc'],['EXP-2026-11-W2',['8–14 نوفمبر','Nov 8–14'],655,631,24,'acc'],['EXP-2026-11-W3',['15–18 نوفمبر','Nov 15–18'],648,619,29,'part']].map(x=>({id:x[0],per:x[1],n:x[2],ok:x[3],rej:x[4],st:x[5]}));
+const REJ=[['SA.eDisposition.01',['المستلم في المستشفى غير موثق','Receiving clinician missing'],26],['eSituation.11',['رمز ICD-10 غير صالح','Invalid ICD-10 code'],19],['eTimes.12',['وقت التسليم ناقص','Transfer of care time missing'],14],['SA.ePatient.01',['صيغة رقم الهوية','National ID format'],11],['eMedications.06',['وحدة الجرعة ناقصة','Dose unit missing'],11]];
+const AUDIT=[];(function(){const base=Date.UTC(2026,10,18,5,30);const U=['EMS-USER-214','EMS-USER-118','QA-USER-07','QA-USER-03','DATA-USER-02','EMS-USER-301'];
+  const add=(min,type,user,rid,extra)=>AUDIT.push(Object.assign({ts:base-min*60000,type,user,rid},extra||{}));
+  add(3,'ai','QA-USER-07','PCR-RUH-2026-003038',{fld:'SA.eArrest.01',from:'',to:'02:14'});add(9,'lock','EMS-USER-118','PCR-RUH-2026-003082');add(14,'edit','EMS-USER-214','PCR-DWD-2026-003081',{fld:'eVitals.10',from:'',to:'108'});
+  add(22,'amend','QA-USER-03','PCR-MJM-2026-003076',{reason:['تصحيح وقت التسليم بعد مراجعة سجل المستشفى','Handover time corrected after checking the hospital log']});add(23,'edit','QA-USER-03','PCR-MJM-2026-003076',{fld:'eTimes.12',from:'08:51',to:'08:44'});
+  add(31,'return','QA-USER-07','PCR-RUH-2026-003075',{reason:['ينقص الانطباع الأولي ورقم الهوية','Primary impression and national ID missing']});add(40,'create','EMS-USER-301','PCR-RUH-2026-003074');add(46,'export','DATA-USER-02','EXP-2026-11-W3',{n:648});
+  add(58,'ai','QA-USER-07','PCR-KHJ-2026-003044',{fld:'SA.eSituation.01',from:'III',to:'I'});add(64,'lock','EMS-USER-214','PCR-RUH-2026-003073');add(77,'amend','QA-USER-07','PCR-RUH-2026-003066',{reason:['إضافة دواء ذُكر في الوصف','Adding a medication mentioned in the narrative']});
+  add(78,'edit','QA-USER-07','PCR-RUH-2026-003066',{fld:'eMedications.03',from:'',to:'Epinephrine 1 mg IV'});add(95,'create','EMS-USER-118','PCR-RUH-2026-003071');add(110,'return','QA-USER-03','PCR-SHQ-2026-003058',{reason:['وحدة الجرعة ناقصة','Dose unit missing']});
+  add(132,'lock','EMS-USER-301','PCR-RUH-2026-003060');add(150,'edit','EMS-USER-214','PCR-KHJ-2026-003052',{fld:'SA.eDisposition.01',from:'',to:'Dr K. M.'});add(171,'create','EMS-USER-214','PCR-KHJ-2026-003052');add(190,'export','DATA-USER-02','EXP-2026-11-W3',{n:648,prep:1})})();
+/* ---------- state + routing ---------- */
+const S={view:'reports',rid:'PCR-RUH-2026-003061',flt:'all',q:'',sort:'new',page:1,rule:null,dsec:'all',dq:'',dmap:'all',af:'all',amendOpen:false,msg:null,aiHide:false};
+function go(view,extra){Object.assign(S,{view,msg:null,amendOpen:false},extra||{});const h=view==='report'?`#report/${S.rid}`:`#${view}`;if(location.hash!==h)history.replaceState(null,'',h);render();window.scrollTo(0,0)}
+function fromHash(){const h=location.hash.slice(1);if(h.startsWith('report/')){const id=h.slice(7);if(REPORTS.some(r=>r.id===id)){S.view='report';S.rid=id;return}}if(['reports','report','valid','export','dict','audit'].includes(h))S.view=h}
+let toastT;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)}
+const errCount=()=>REPORTS.filter(r=>r.err.length).length;
+const ruleCount=id=>REPORTS.filter(r=>r.err.includes(id)).length;
+const statusPill=st=>({done:`<span class="pill p-good">${t('k_done')}</span>`,draft:`<span class="pill p-warn">${t('k_draft')}</span>`,amend:`<span class="pill p-vio">${t('k_amend')}</span>`})[st];
+const fullBar=v=>`<div class="bar"><i><b style="width:${v}%;background:${v>=90?'var(--good)':v>=75?'var(--warn)':'var(--bad)'}"></b></i><span>${v}%</span></div>`;
+const ctas=n=>`<span class="ctas c${n}">${['I','II','III','IV','V'][n-1]}</span>`;
+const tyPill=ty=>`<span class="pill ${ty==='M'?'p-bad':ty==='SA'?'p-vio':ty==='C'?'p-warn':'p-mute'}">${t('ty_'+ty)}</span>`;
+/* ---------- views ---------- */
+function vReports(){const all=REPORTS.length,done=REPORTS.filter(r=>r.st==='done').length,dr=REPORTS.filter(r=>r.st==='draft').length,am=REPORTS.filter(r=>r.st==='amend').length;
+  let L=REPORTS.filter(r=>(S.flt==='all'||r.st===S.flt||(S.flt==='err'&&r.err.length))&&(!S.rule||r.err.includes(S.rule)));
+  if(S.q){const q=S.q.toLowerCase();L=L.filter(r=>r.id.toLowerCase().includes(q)||r.city[1].join(' ').toLowerCase().includes(q)||CMP[r.c][0].join(' ').toLowerCase().includes(q))}
+  if(S.sort==='low')L=[...L].sort((a,b)=>a.full-b.full);if(S.sort==='err')L=[...L].sort((a,b)=>b.err.length-a.err.length||a.full-b.full);
+  const per=12,pages=Math.max(1,Math.ceil(L.length/per));S.page=Math.min(S.page,pages);const rows=L.slice((S.page-1)*per,S.page*per);
+  const k=(f,lab,sub,n,cls)=>`<button class="k ${cls} ${S.flt===f?'on':''}" data-act="flt" data-v="${f}"><small>${t(lab)}</small><b>${N(n)}</b><span>${t(sub)}</span></button>`;
+  const pb=[];const p0=Math.max(1,Math.min(S.page-2,pages-4));for(let p=p0;p<=Math.min(pages,p0+4);p++)pb.push(`<button class="chip ${p===S.page?'on':''}" data-act="page" data-v="${p}">${p}</button>`);
+  return `<div class="kp">${k('all','k_all','k_all_s',all,'')}${k('done','k_done','k_done_s',done,'good')}${k('draft','k_draft','k_draft_s',dr,'warn')}${k('amend','k_amend','k_amend_s',am,'vio')}</div>
+  <div class="card fade"><div class="hd"><div><h2>${t('t_list')}</h2><p class="sub">${t('t_list_s')}</p></div>
+  <div class="chips"><label class="search">${I('search')}<input id="q" value="${esc(S.q)}" placeholder="${t('ph_search')}" aria-label="${t('ph_search')}"></label></div></div>
+  <div class="hd" style="margin-top:-4px"><div class="chips"><button class="chip ${S.flt==='all'?'on':''}" data-act="flt" data-v="all">${t('f_all')}</button><button class="chip ${S.flt==='err'?'on':''}" data-act="flt" data-v="err">${t('f_err')} · ${N(errCount())}</button>
+  ${S.rule?`<span class="pill p-bad">${t('filtered')}: <span class="mono">${RB[S.rule].el}</span> <button class="chip" style="padding:2px 8px" data-act="clearRule">${t('clear')}</button></span>`:''}</div>
+  <div class="chips">${['new','low','err'].map(s=>`<button class="chip ${S.sort===s?'on':''}" data-act="sort" data-v="${s}">${t('sort_'+s)}</button>`).join('')}</div></div>
+  <div class="tw"><table><thead><tr><th>${t('c_id')}</th><th>${t('c_date')}</th><th>${t('c_city')}</th><th>${t('c_comp')}</th><th>${t('c_ctas')}</th><th>${t('c_full')}</th><th>${t('c_err')}</th><th>${t('c_status')}</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr class="click" data-act="open" data-v="${r.id}" tabindex="0"><td><span class="id">${r.id}</span></td><td class="mono">${fmtD(r.ts)}</td><td>${tx(r.city[1])}</td><td>${tx(CMP[r.c][0])}</td><td>${ctas(r.ctas)}</td><td>${fullBar(r.full)}</td>
+  <td>${r.err.length?`<span class="errn">${r.err.length}</span>`:`<span class="err0">${t('none')}</span>`}</td><td>${statusPill(r.st)}</td></tr>`).join('')}</tbody></table>
+  ${rows.length?'':`<div class="empty">${t('noRes')}</div>`}</div>
+  <div class="pg"><span>${t('showing')} ${L.length?N((S.page-1)*per+1):0}–${N(Math.min(S.page*per,L.length))} ${t('of')} ${N(L.length)}</span><div class="chips">
+  <button class="chip" data-act="page" data-v="${Math.max(1,S.page-1)}" aria-label="prev">${I(LANG==='ar'?'fwd':'back','width="14" height="14"')}</button>${pb.join('')}<button class="chip" data-act="page" data-v="${Math.min(pages,S.page+1)}" aria-label="next">${I(LANG==='ar'?'back':'fwd','width="14" height="14"')}</button></div></div></div>`}
+function vReport(){const r=REPORTS.find(x=>x.id===S.rid);const d=detail(r);const secs=sectionsFor(r);
+  const field=f=>{const opt=f.kind==='ctas'?`<select data-fld="${f.el}"><option value="">—</option>${['I','II','III','IV','V'].map(x=>`<option>${x}</option>`).join('')}</select>`:`<input data-fld="${f.el}" type="${f.kind==='time'?'time':'text'}" placeholder="${t('fillPh')}" aria-label="${tx(f.lab)}">`;
+    const rule=r.err.map(e=>RB[e]).find(x=>x.el===f.el);
+    return f.miss?`<div class="fld miss"><small>${tx(f.lab)}<em>${f.el}</em></small><div class="why">${I('alert')}<span>${rule?tx([rule.ar,rule.en]):t('missing')}</span></div>${r.st!=='done'?`<div class="fill">${opt}<button class="btn pri" data-act="fill" data-v="${f.el}">${t('save')}</button></div>`:''}</div>`
+     :`<div class="fld"><small>${tx(f.lab)}<em>${f.el}</em></small><b>${esc(f.val)}</b></div>`};
+  const missBlock=(el)=>{const rule=r.err.map(e=>RB[e]).find(x=>x.el===el);const isU=el==='eMedications.06';return `<div class="fld miss" style="margin-top:10px"><small>${rule?tx([rule.ar,rule.en]):''}<em>${el}</em></small>${r.st!=='done'?`<div class="fill">${isU?`<select data-fld="${el}"><option value="">—</option><option>mg</option><option>mcg</option><option>mL</option></select>`:`<input data-fld="${el}" placeholder="${t('fillPh')}">`}<button class="btn pri" data-act="fill" data-v="${el}">${t('save')}</button></div>`:''}</div>`};
+  const body=s=>{if(s.f)return `<div class="fields">${s.f.map(field).join('')}</div>`;
+    if(s.vit){const keys=[['hr',['النبض','HR'],'eVitals.10'],['sbp',['الانقباضي','SBP'],'eVitals.06'],['dbp',['الانبساطي','DBP'],'eVitals.07'],['rr',['التنفس','RR'],'eVitals.14'],['spo',['SpO₂','SpO₂'],'eVitals.12'],['gcs',['GCS','GCS'],'eVitals.23']];
+      return `<div class="tw"><table><thead><tr><th>${t('vitTime')}</th>${keys.map(k=>`<th>${tx(k[1])} <span class="mono" style="color:var(--mute)">${k[2]}</span></th>`).join('')}</tr></thead><tbody>${d.vt.map((tm,i)=>`<tr><td class="mono">${fmtT(tm)}</td>${keys.map(k=>`<td class="mono">${k[0]==='hr'&&s.missHR?'<span class="errn">—</span>':(d.v(k[0])[i]??'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${s.missHR?missBlock('eVitals.10'):''}`}
+    if(s.meds)return d.meds.length?`<div class="tw"><table><thead><tr><th>${tx(['الدواء','Medication'])} <span class="mono">eMedications.03</span></th><th>${tx(['الجرعة','Dose'])}</th><th>${tx(['الوحدة','Unit'])} <span class="mono">eMedications.06</span></th><th>${tx(['الطريقة','Route'])}</th></tr></thead><tbody>${d.meds.map((m,i)=>`<tr><td>${m[0]}</td><td class="mono">${m[1]}</td><td class="mono">${s.missU&&i===0?'<span class="errn">—</span>':(i===0&&FILLED[r.id+'eMedications.06'])||m[2]}</td><td class="mono">${m[3]}</td></tr>`).join('')}</tbody></table></div>${s.missU?missBlock('eMedications.06'):''}`:`<div class="note">${t('medsNone')}</div>`;
+    if(s.procs)return d.procs.length?`<div class="fields">${d.procs.map((p,i)=>`<div class="fld ${s.missP&&i===0?'miss':''}"><small>${p[0]}<em>eProcedures.03</em></small><b class="mono">${s.missP&&i===0?'—':'SNOMED '+p[1]}</b></div>`).join('')}</div>${s.missP?missBlock('eProcedures.03'):''}`:`<div class="note">${t('procNone')}</div>`;
+    if(s.narr)return s.missN?missBlock('eNarrative.01'):`<div class="narr">${esc(FILLED[r.id+'eNarrative.01']||tx(d.narr))}</div>`};
+  const totF=secs.reduce((a,s)=>a+s.total,0),bad=r.err.length;
+  const ai=r.feat&&r.err.includes('R01')&&!S.aiHide?`<div class="ai"><div class="t">${I('spark')}${t('aiT')}</div><p>${LANG==='ar'?'الوصف يذكر: ':'The narrative says: '}<q>${LANG==='ar'?'عادت الدورة الدموية بعد الصدمة الثانية '+fmtT(d.rosc):'ROSC after the second shock at '+fmtT(d.rosc)}</q><br>${LANG==='ar'?'إضافة: ':'Add: '}<span class="mono">SA.eArrest.01 = ${fmtT(d.rosc)}</span></p><div class="acts"><button class="btn pri" data-act="aiOk">${t('aiAccept')}</button><button class="btn" data-act="aiNo">${t('aiIgnore')}</button></div><div class="note" style="margin-top:8px">${I('lock')}${t('aiNote')}</div></div>`:'';
+  const act=r.st==='done'?(S.amendOpen?`<div style="min-width:260px"><textarea id="reason" placeholder="${t('reasonPh')}"></textarea><div class="acts" style="margin-top:6px"><button class="btn pri" data-act="amendGo">${I('unlock')}${t('openAmend')}</button><button class="btn" data-act="amendX">${t('cancel')}</button></div></div>`:`<button class="btn" data-act="amend">${I('unlock')}${t('amend')}</button>`)
+    :`<button class="btn" data-act="ret">${I('ret')}${t('returnCrew')}</button><button class="btn pri" data-act="lock">${I('lock')}${t('lockSign')}</button>`;
+  return `<div class="card fade"><div class="rh"><div><button class="btn" data-act="nav" data-v="reports" style="margin-bottom:10px">${I(LANG==='ar'?'fwd':'back')}${t('back')}</button><h2>${r.id}</h2>
+  <div class="meta">${statusPill(r.st)}${ctas(r.ctas)}<span>${tx(CMP[r.c][0])} · ${tx(r.city[1])} · <span class="mono">${fmtD(r.ts)}</span></span><span>· ${t('unit')} <span class="mono">${d.unit}</span> · ${t('crew')} <span class="mono">${d.crew.join(', ')}</span></span></div></div>
+  <div><div class="acts">${act}</div>${S.msg?`<div class="msg ${S.msg[1]}">${S.msg[0]}</div>`:''}</div></div>
+  <div class="kp" style="margin-top:14px"><div class="k ${r.full>=90?'good':r.full>=75?'warn':'bad'}"><small>${t('c_full')}</small><b>${r.full}%</b></div><div class="k ${bad?'bad':'good'}"><small>${t('c_err')}</small><b>${bad}</b></div><div class="k"><small>${tx(['الحقول في التقرير','Fields in report'])}</small><b>${totF}</b></div><div class="k"><small>${tx(['زمن الاستجابة','Response time'])}</small><b>${Math.round((d.tt[3]-d.tt[0])/60000)} <span style="font-size:14px">${tx(['دقيقة','min'])}</span></b></div></div></div>
+  <div class="rgrid"><nav class="card toc" aria-label="${t('sections')}">${secs.map(s=>`<button data-act="jump" data-v="${s.k}" class="${s.bad?'badsec':''}"><span>${tx(s.t)}</span><span class="c">${s.bad?I('alert','width="14" height="14"'):`<span style="color:var(--good)">${I('check','width="14" height="14"')}</span>`}</span></button>`).join('')}</nav>
+  <div>${secs.map(s=>`<section class="card sec" id="sec-${s.k}"><div class="sech"><h3>${I(s.ic)}${tx(s.t)}</h3><span class="dom">${s.dom}</span></div>${body(s)}</section>`).join('')}</div>
+  <aside class="card vcol" style="position:sticky;top:16px"><h2>${t('vthis')}</h2><p class="sub" style="margin-bottom:12px">NEMSIS v3.5 · ${tx(['الملف السعودي','Saudi profile'])}</p>
+  ${bad?`<div class="vrow">${r.err.map(e=>{const x=RB[e];return `<button class="vitem" data-act="jumpEl" data-v="${x.el}">${I('alert')}<div><em>${x.el} · ${t('ty_'+x.type)}</em><b>${tx([x.ar,x.en])}</b></div></button>`}).join('')}</div>`:`<div class="okbox">${I('check','width="18" height="18"')}${t('vok')}</div>`}${ai}</aside></div>`}
+function vValid(){const pass=REPORTS.length-errCount();const rows=RULES.map(x=>({...x,c:ruleCount(x.id)})).sort((a,b)=>b.c-a.c);const max=rows[0].c;
+  const bt={};rows.forEach(x=>bt[x.type]=(bt[x.type]||0)+x.c);const bmax=Math.max(...Object.values(bt));
+  return `<div class="kp"><div class="k good"><small>${t('v_k1')}</small><b>${N(pass)}</b><span>${(pass/REPORTS.length*100).toFixed(1)}% ${t('of')} ${N(REPORTS.length)}</span></div><div class="k bad"><small>${t('v_k2')}</small><b>${N(errCount())}</b><span>${t('k_draft')}: ${N(REPORTS.filter(r=>r.err.length&&r.st==='draft').length)}</span></div>
+  <div class="k"><small>${t('v_k3')}</small><b>${RULES.length}</b><span>NEMSIS · ${tx(['الملف السعودي','Saudi'])}</span></div><div class="k bad"><small>${t('v_k4')}</small><b class="mono" style="font-size:18px;line-height:1.9">${rows[0].el}</b><span>${N(rows[0].c)} ${tx(['تقرير','reports'])}</span></div></div>
+  <div class="g2"><div class="card fade"><div class="hd"><div><h2>${t('v_t')}</h2><p class="sub">${t('v_s')}</p></div></div><div class="tw"><table><thead><tr><th>${t('r_el')}</th><th>${t('r_rule')}</th><th>${t('r_type')}</th><th>${t('r_n')}</th><th></th></tr></thead><tbody>
+  ${rows.map(x=>`<tr><td><span class="mono">${x.el}</span></td><td style="white-space:normal;min-width:220px">${tx([x.ar,x.en])}</td><td>${tyPill(x.type)}</td><td><div class="bar"><i><b style="width:${x.c/max*100}%;background:var(--bad)"></b></i><span>${N(x.c)}</span></div></td><td><button class="btn" data-act="byRule" data-v="${x.id}">${t('r_open')}</button></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card fade"><h2>${t('byType')}</h2><p class="sub" style="margin-bottom:16px">${t('byType_s')}</p><div class="tbars">${['M','SA','C','R'].map(ty=>`<div class="tb"><span style="font-family:var(--f);text-align:start;font-weight:500">${t('ty_'+ty)}</span><i><b style="width:${(bt[ty]||0)/bmax*100}%"></b></i><span>${N(bt[ty]||0)}</span></div>`).join('')}</div>
+  <h2 style="margin-top:22px">${tx(['التقارير الفاشلة حسب المدينة','Failing reports by city'])}</h2><p class="sub" style="margin-bottom:14px">${tx(['نسبة التقارير التي فيها خطأ واحد على الأقل','Share of reports with at least one error'])}</p><div class="tbars">${CITY.map(c=>{const all=REPORTS.filter(r=>r.city[0]===c[0]);const bad=all.filter(r=>r.err.length).length;return {c,p:bad/all.length*100}}).sort((a,b)=>b.p-a.p).map(x=>`<div class="tb"><span style="font-family:var(--f);text-align:start;font-weight:500">${tx(x.c[1])}</span><i><b style="width:${x.p/30*100}%;background:${x.p>15?'var(--bad)':'var(--warn)'}"></b></i><span>${x.p.toFixed(1)}%</span></div>`).join('')}</div>
+  <div class="ai" style="margin-top:18px"><div class="t">${I('spark')}${tx(['قراءة ويف','Wave reading'])}</div><p>${LANG==='ar'?`أكثر من نصف الأخطاء من حقلين: <b class="mono">${rows[0].el}</b> و <b class="mono">${rows[1].el}</b>. الأول غير موجود في Wave اليوم، وإضافته للنموذج تحل ${N(rows[0].c)} تقريراً.`:`Over half the errors come from two fields: <b class="mono">${rows[0].el}</b> and <b class="mono">${rows[1].el}</b>. The first is not in Wave today; adding it to the form fixes ${N(rows[0].c)} reports.`}</p></div></div></div>`}
+function vExport(){const ready=REPORTS.length-errCount();const acc=BATCHES.reduce((a,b)=>a+b.ok,0),rej=BATCHES.reduce((a,b)=>a+b.rej,0);const last=BATCHES[BATCHES.length-1];
+  const st={acc:['p-good','st_acc'],part:['p-warn','st_part'],ready:['p-vio','st_ready'],prep:['p-mute','st_prep'],sent:['p-good','st_sent']};
+  return `<div class="kp"><div class="k good"><small>${t('e_k1')}</small><b>${N(ready)}</b><span>${t('of')} ${N(REPORTS.length)} · ${tx(['تجتاز التحقق','pass validation'])}</span></div><div class="k"><small>${t('e_k2')}</small><b>${N(acc)}</b><span>${BATCHES.length} ${tx(['دفعات','batches'])}</span></div>
+  <div class="k bad"><small>${t('e_k3')}</small><b>${N(rej)}</b><span>${(rej/(acc+rej)*100).toFixed(1)}%</span></div><div class="k"><small>${t('e_k4')}</small><b class="mono" style="font-size:17px;line-height:1.9">${last.id}</b><span>${tx(last.per)}</span></div></div>
+  <div class="g2"><div class="card fade"><div class="hd"><div><h2>${t('e_t')}</h2><p class="sub">${t('e_s')}</p></div><button class="btn pri" data-act="newBatch">${I('plus')}${t('e_new')}</button></div>
+  <div class="tw"><table><thead><tr><th>${t('e_id')}</th><th>${t('e_per')}</th><th>${t('e_cnt')}</th><th>${t('e_ok')}</th><th>${t('e_rej')}</th><th>${t('e_st')}</th><th>${t('e_file')}</th></tr></thead><tbody>
+  ${[...BATCHES].reverse().map(b=>`<tr><td><span class="mono">${b.id}</span></td><td>${tx(b.per)}</td><td class="mono">${N(b.n)}</td><td class="mono" style="color:var(--good)">${b.ok==null?'—':N(b.ok)}</td><td class="mono" style="color:${b.rej?'var(--bad)':'var(--mute)'}">${b.rej==null?'—':N(b.rej)}</td><td><span class="pill ${st[b.st][0]}">${t(st[b.st][1])}</span></td>
+  <td><div class="acts">${b.st==='prep'?'':`<button class="btn" data-act="xml" data-v="${b.id}">${I('dl')}${t('dlXml')}</button>`}${b.st==='ready'?`<button class="btn pri" data-act="sendB" data-v="${b.id}">${I('send')}${t('send')}</button>`:''}</div></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card fade"><h2>${t('rej_t')}</h2><p class="sub" style="margin-bottom:14px">${t('rej_s')}</p><div class="reasons">${REJ.map(x=>`<div class="rs"><div><b>${tx(x[1])}</b><em>${x[0]}</em></div><span>${x[2]}</span></div>`).join('')}</div>
+  <div class="note" style="margin-top:16px">${I('shield')}${tx(['كل ملف يمر على Schematron الخاص بـ NEMSIS v3.5 وقواعد الملف السعودي قبل الإرسال','Every file is checked against the NEMSIS v3.5 Schematron and the Saudi profile rules before sending'])}</div></div></div>
+  <div class="card fade"><div class="hd"><div><h2>${tx(['الدفعة القادمة','Next batch'])}</h2><p class="sub">${tx(['19–25 نوفمبر · تُرسل الأحد 08:00','Nov 19–25 · sent Sunday 08:00'])}</p></div><button class="btn" data-act="byRuleAll">${I('alert')}${tx(['افتح التقارير الفاشلة','Open failing reports'])}</button></div>
+  <div class="flow"><div class="st"><small>${tx(['تقارير من Wave','Reports from Wave'])}</small><b>${N(REPORTS.length-1943)}</b><span>${tx(['منذ آخر دفعة','Since the last batch'])}</span></div>
+  <div class="st good"><small>${tx(['تجتاز التحقق','Pass validation'])}</small><b>${N(Math.max(0,ready-1862))}</b><span>${tx(['جاهزة للملف','Ready for the file'])}</span></div>
+  <div class="st bad"><small>${tx(['بانتظار التصحيح','Awaiting correction'])}</small><b>${N(errCount()-81)}</b><span>${tx(['رجعت للطواقم','Returned to crews'])}</span></div>
+  <div class="st"><small>${tx(['المتوقع قبوله','Expected to be accepted'])}</small><b>${(ready/REPORTS.length*100).toFixed(1)}%</b><span>${tx(['حسب آخر 3 دفعات','Based on the last 3 batches'])}</span></div></div></div>`}
+function vDict(){const L=DICT.filter(x=>(S.dsec==='all'||x[0].replace('SA.','').startsWith(S.dsec))&&(S.dmap==='all'||x[5]===S.dmap)&&(!S.dq||(x[0]+' '+x[1].join(' ')+' '+(x[4]||'')).toLowerCase().includes(S.dq.toLowerCase())));
+  const tot=404,dir=287,der=61,mis=56;
+  return `<div class="kp"><button class="k good ${S.dmap==='direct'?'on':''}" data-act="dmap" data-v="direct"><small>${t('d_k1')}</small><b>${dir}</b><span>${Math.round(dir/tot*100)}%</span></button><button class="k warn ${S.dmap==='derived'?'on':''}" data-act="dmap" data-v="derived"><small>${t('d_k2')}</small><b>${der}</b><span>${Math.round(der/tot*100)}%</span></button>
+  <button class="k bad ${S.dmap==='missing'?'on':''}" data-act="dmap" data-v="missing"><small>${t('d_k3')}</small><b>${mis}</b><span>${Math.round(mis/tot*100)}%</span></button><button class="k ${S.dmap==='all'?'on':''}" data-act="dmap" data-v="all"><small>${t('d_k4')}</small><b>${tot}</b><span>NEMSIS v3.5 · SA</span></button></div>
+  <div class="card fade"><div class="hd"><div><h2>${t('d_t')}</h2><p class="sub">${t('d_s')}</p></div><label class="search">${I('search')}<input id="dq" value="${esc(S.dq)}" placeholder="${t('ph_search').split(' ')[0]} eTimes, ${tx(['الهوية','ID'])}…" aria-label="search"></label></div>
+  <div class="stack" aria-hidden="true"><b style="width:${dir/tot*100}%;background:var(--good)"></b><b style="width:${der/tot*100}%;background:var(--warn)"></b><b style="width:${mis/tot*100}%;background:var(--bad)"></b></div>
+  <div class="leg"><span><i style="background:var(--good)"></i>${t('d_k1')} <strong>${dir}</strong></span><span><i style="background:var(--warn)"></i>${t('d_k2')} <strong>${der}</strong></span><span><i style="background:var(--bad)"></i>${t('d_k3')} <strong>${mis}</strong></span></div>
+  <div class="chips" style="margin:14px 0"><button class="chip ${S.dsec==='all'?'on':''}" data-act="dsec" data-v="all">${t('d_all')}</button>${DOMS.map(d=>`<button class="chip ${S.dsec===d?'on':''}" data-act="dsec" data-v="${d}"><span class="mono">${d}</span></button>`).join('')}</div>
+  <div class="tw"><table><thead><tr><th>${t('d_el')}</th><th>${t('d_name')}</th><th>${t('d_std')}</th><th>${t('d_req')}</th><th>${t('d_src')}</th><th>${t('d_map')}</th><th>${t('d_rule')}</th></tr></thead><tbody>
+  ${L.map(x=>`<tr><td><span class="mono" style="font-weight:700">${x[0]}</span></td><td>${tx(x[1])}</td><td>${x[2]==='S'?`<span class="pill p-vio">${tx(['سعودي','Saudi'])}</span>`:'<span class="pill p-mute">NEMSIS</span>'}</td><td>${tyPill(x[3])}</td>
+  <td>${x[4]?`<span class="mono">${x[4]}</span>`:'<span class="errn">—</span>'}</td><td><span class="pill ${x[5]==='direct'?'p-good':x[5]==='derived'?'p-warn':'p-bad'}">${t('m_'+x[5])}</span></td><td style="color:var(--soft);font-size:12.5px">${x[6]?tx(x[6]):'—'}</td></tr>`).join('')}</tbody></table>${L.length?'':`<div class="empty">${t('noRes')}</div>`}</div>
+  <div class="pg"><span>${t('d_note')} · ${L.length} ${t('of')} ${tot}</span></div></div>`}
+function vAudit(){const types=['all','create','edit','lock','amend','return','ai','export'];const L=AUDIT.filter(e=>S.af==='all'||e.type===S.af).sort((a,b)=>b.ts-a.ts);
+  const col={create:['p-mute','doc'],edit:['p-warn','pen'],lock:['p-good','lock'],amend:['p-vio','unlock'],return:['p-bad','ret'],ai:['p-vio','spark'],export:['p-good','up']};
+  const am=AUDIT.filter(e=>e.type==='amend');
+  return `<div class="kp"><div class="k"><small>${t('a_k1')}</small><b>${AUDIT.length}</b><span>${tx(['آخر 3 ساعات','Last 3 hours'])}</span></div><div class="k vio"><small>${t('a_k2')}</small><b>${am.length}</b><span>${tx(['كل تعديل بسبب مكتوب','Each with a written reason'])}</span></div>
+  <div class="k good"><small>${t('a_k3')}</small><b>${am.length?Math.round(am.filter(e=>e.reason).length/am.length*100):100}%</b><span>${tx(['إلزامي عند فتح تقرير مقفل','Required to reopen a locked report'])}</span></div><div class="k"><small>${t('a_k4')}</small><b>${AUDIT.filter(e=>e.type==='ai').length}</b><span>${tx(['بموافقة المراجع','Approved by a reviewer'])}</span></div></div>
+  <div class="card fade"><div class="hd"><div><h2>${t('a_t')}</h2><p class="sub">${t('a_s')}</p></div><div class="chips">${types.map(x=>`<button class="chip ${S.af===x?'on':''}" data-act="af" data-v="${x}">${t('a_'+x)}</button>`).join('')}</div></div>
+  <div class="tl">${L.map(e=>`<div class="ev fade"><div class="when">${fmtD(e.ts)}</div><div class="dot pill ${col[e.type][0]}" style="padding:0">${I(col[e.type][1])}</div><div class="body"><div class="l1"><b>${t('a_'+e.type)}</b>${e.rid.startsWith('PCR')?`<button class="id" style="border:0;background:none;padding:0" data-act="open" data-v="${e.rid}">${e.rid}</button>`:`<span class="mono">${e.rid}</span>`}<span style="color:var(--mute)">·</span><span class="mono" style="color:var(--soft)">${e.user}</span></div>
+  ${e.fld?`<div class="chg"><span class="mono" style="color:var(--soft)">${e.fld}</span>${e.from?`<s class="mono">${esc(e.from)}</s>`:`<s>${tx(['فارغ','empty'])}</s>`}<span>${I(LANG==='ar'?'back':'fwd','width="12" height="12"')}</span><ins class="mono">${esc(e.to)}</ins></div>`:''}
+  ${e.reason?`<div class="l2"><b>${t('a_reason')}:</b> ${tx(e.reason)}</div>`:''}${e.n?`<div class="l2">${N(e.n)} ${tx(['تقرير','reports'])}${e.prep?' · '+tx(['تجهيز الملف','File prepared']):' · NEMSIS v3.5 XML'}</div>`:''}</div></div>`).join('')}${L.length?'':`<div class="empty">${t('noRes')}</div>`}</div></div>`}
+/* ---------- shell ---------- */
+const NAV=[['g_work',[['reports','list'],['report','doc']]],['g_comp',[['valid','shield'],['export','up'],['dict','book'],['audit','hist']]]];
+const TITLES={reports:['nav_reports',['كل تقارير رعاية المريض من Wave، بحالتها واكتمالها','Every patient care report from Wave, with status and completeness']],report:['nav_report',['تقرير ePCR مقسم حسب أقسام NEMSIS v3.5','An ePCR report organised by NEMSIS v3.5 sections']],valid:['nav_valid',['أين تفشل التقارير، ولماذا','Where reports fail, and why']],export:['nav_export',['إرسال التقارير المكتملة بصيغة NEMSIS v3.5','Sending completed reports in NEMSIS v3.5 format']],dict:['nav_dict',['ربط كل عنصر بمصدره في Wave','Mapping every element to its Wave source']],audit:['nav_audit',['من غيّر ماذا، ومتى، ولماذا','Who changed what, when and why']]};
+function render(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';document.documentElement.classList.toggle('dark',THEME==='dark');
+  const dr=REPORTS.filter(r=>r.st==='draft'&&r.err.length).length;
+  const view={reports:vReports,report:vReport,valid:vValid,export:vExport,dict:vDict,audit:vAudit}[S.view]();
+  document.getElementById('app').innerHTML=`<aside class="side"><a class="brand" href="../" aria-label="WaveTech EMS"><img src="img/wtmark.png" alt=""><span><b>WaveTech</b><small>ePCR · NEMSIS</small></span></a>
+  <div class="navs">${NAV.map(g=>`<div class="navh">${t(g[0])}</div>${g[1].map(([k,ic])=>`<button class="nav ${S.view===k?'on':''}" data-act="nav" data-v="${k}">${I(ic)}<span>${t('nav_'+k)}</span>${k==='reports'?`<span class="cnt">${dr}</span>`:''}${k==='valid'?`<span class="cnt">${N(errCount())}</span>`:''}</button>`).join('')}`).join('')}</div>
+  <div class="sidefoot"><div class="tg" role="group" aria-label="language"><button class="${LANG==='ar'?'on':''}" data-act="lang" data-v="ar">عربي</button><button class="${LANG==='en'?'on':''}" data-act="lang" data-v="en">English</button></div>
+  <div class="tg" role="group" aria-label="theme"><button class="${THEME==='light'?'on':''}" data-act="theme" data-v="light">${tx(['فاتح','Light'])}</button><button class="${THEME==='dark'?'on':''}" data-act="theme" data-v="dark">${tx(['داكن','Dark'])}</button></div><div class="src"><i></i>${t('src')}</div></div></aside>
+  <main class="main"><div class="top"><div><h1>${t(TITLES[S.view][0])}</h1><p>${tx(TITLES[S.view][1])} · ${t('sub')}</p></div></div>${view}<div class="foot">${t('foot')}</div></main>`;
+  document.title=`WaveTech · ${t(TITLES[S.view][0])}`}
+function audit(type,rid,extra){AUDIT.push(Object.assign({ts:Date.UTC(2026,10,18,5,31)+AUDIT.filter(e=>e.live).length*60000,type,user:'QA-USER-07',rid,live:true},extra||{}))}
+function fixField(r,el,val){const rule=r.err.find(e=>RB[e].el===el);FILLED[r.id+el]=val;if(rule){r.err=r.err.filter(e=>e!==rule)}setFull(r)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;const r=REPORTS.find(x=>x.id===S.rid);
+  switch(a){case'nav':go(v);break;case'open':go('report',{rid:v,aiHide:false});break;case'flt':S.flt=v;S.page=1;render();break;case'sort':S.sort=v;S.page=1;render();break;case'page':S.page=+v;render();break;
+  case'clearRule':S.rule=null;render();break;case'byRuleAll':go('reports',{rule:null,flt:'err',page:1,q:'',sort:'err'});break;case'byRule':go('reports',{rule:v,flt:'all',page:1,q:'',sort:'new'});break;
+  case'lang':LANG=v;try{localStorage.setItem('epcr-lang',v)}catch(x){}render();break;case'theme':THEME=v;try{localStorage.setItem('epcr-theme',v)}catch(x){}render();break;
+  case'jump':document.getElementById('sec-'+v)?.scrollIntoView({behavior:'smooth',block:'start'});break;
+  case'jumpEl':{const f=document.querySelector(`[data-fld="${v}"]`);if(f){f.closest('.card').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>f.focus({preventScroll:true}),400)}break}
+  case'fill':{const inp=document.querySelector(`[data-fld="${v}"]`);const val=inp&&inp.value.trim();if(!val){S.msg=[t('fillPh'),'bad'];inp&&inp.focus();render();break}fixField(r,v,val);audit('edit',r.id,{fld:v,from:'',to:val});S.msg=[t('saved'),'good'];render();toast(t('saved'));break}
+  case'aiOk':{const d=detail(r);fixField(r,'SA.eArrest.01',fmtT(d.rosc));audit('ai',r.id,{fld:'SA.eArrest.01',from:'',to:fmtT(d.rosc)});S.msg=[t('aiDone'),'good'];render();toast(t('aiDone'));break}
+  case'aiNo':S.aiHide=true;render();break;
+  case'lock':if(r.err.length){S.msg=[`${t('needFix')} (${r.err.length})`,'bad'];render()}else{r.st='done';setFull(r);audit('lock',r.id);S.msg=[t('locked'),'good'];render();toast(t('locked'))}break;
+  case'ret':audit('return',r.id,{reason:[r.err.length?r.err.map(e=>RB[e].ar).join('، '):'مراجعة','‎'+(r.err.length?r.err.map(e=>RB[e].en).join(', '):'Review')]});S.msg=[t('returned'),'good'];render();toast(t('returned'));break;
+  case'amend':S.amendOpen=true;S.msg=null;render();document.getElementById('reason')?.focus();break;case'amendX':S.amendOpen=false;S.msg=null;render();break;
+  case'amendGo':{const rs=document.getElementById('reason').value.trim();if(!rs){S.msg=[t('reasonReq'),'bad'];render();S.amendOpen=true;break}r.st='amend';S.amendOpen=false;audit('amend',r.id,{reason:[rs,rs]});S.msg=[t('amendOpen'),'good'];render();toast(t('amendOpen'));break}
+  case'newBatch':{if(BATCHES.some(b=>b.st==='prep'||b.st==='ready'))break;const b={id:'EXP-2026-11-W4',per:['19–25 نوفمبر','Nov 19–25'],n:Math.max(0,REPORTS.length-errCount()-1862),ok:null,rej:null,st:'prep'};BATCHES.push(b);audit('export',b.id,{n:b.n,prep:1});render();setTimeout(()=>{b.st='ready';if(S.view==='export')render();toast(t('newDone'))},1400);break}
+  case'sendB':{const b=BATCHES.find(x=>x.id===v);b.st='sent';audit('export',b.id,{n:b.n});render();toast(t('sentDone'));break}
+  case'xml':downloadXml(v);break;case'dsec':S.dsec=v;render();break;case'dmap':S.dmap=v;render();break;case'af':S.af=v;render();break}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-act]'))e.target.click();if(e.key==='Enter'&&e.target.matches('[data-fld]'))document.querySelector(`[data-act="fill"][data-v="${e.target.dataset.fld}"]`)?.click()});
+let qT;document.addEventListener('input',e=>{if(e.target.id==='q'||e.target.id==='dq'){const id=e.target.id,pos=e.target.selectionStart;clearTimeout(qT);qT=setTimeout(()=>{if(id==='q'){S.q=e.target.value;S.page=1}else S.dq=e.target.value;render();const el=document.getElementById(id);if(el){el.focus();el.setSelectionRange(pos,pos)}},220)}});
+function downloadXml(bid){const sample=REPORTS.filter(r=>!r.err.length).slice(0,3);const x=s=>esc(s);
+  const pcr=r=>{const d=detail(r);const iso=ms=>new Date(ms).toISOString().replace('.000Z','+03:00');return `    <PatientCareReport UUID="${r.id}">
+      <eRecord><eRecord.01>${r.id}</eRecord.01></eRecord>
+      <eTimes><eTimes.01>${iso(d.tt[0])}</eTimes.01><eTimes.03>${iso(d.tt[1])}</eTimes.03><eTimes.05>${iso(d.tt[2])}</eTimes.05><eTimes.06>${iso(d.tt[3])}</eTimes.06><eTimes.07>${iso(d.tt[4])}</eTimes.07></eTimes>
+      <ePatient><ePatient.13>${d.male?'9906003':'9906001'}</ePatient.13><ePatient.15>${d.age}</ePatient.15><ePatient.16>2516009</ePatient.16></ePatient>
+      <eSituation><eSituation.04>${x(CMP[r.c][0][1])}</eSituation.04><eSituation.11>${CMP[r.c][3]}</eSituation.11></eSituation>
+      <SA.eSituation><SA.eSituation.01>${r.ctas}</SA.eSituation.01></SA.eSituation>
+    </PatientCareReport>`};
+  const xml=`<?xml version="1.0" encoding="UTF-8"?>\n<!-- WaveTech · ${bid} · sample of 3 reports · synthetic data -->\n<EMSDataSet xmlns="http://www.nemsis.org" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">\n  <Header>\n${sample.map(pcr).join('\n')}\n  </Header>\n</EMSDataSet>\n`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'application/xml'}));a.download=`${bid}-sample.xml`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+window.addEventListener('hashchange',()=>{fromHash();render()});
+fromHash();render();
+</script>
+</body>
+</html>
