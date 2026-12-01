@@ -130,7 +130,7 @@ textarea{width:100%;border:0;border-radius:10px;background:var(--tint);padding:8
 .lockban{display:flex;gap:12px;background:var(--viobg);color:var(--vio);border-radius:var(--r);padding:16px 18px}.lockban textarea{color:var(--ink)}
 .confirm{background:var(--badbg);border-radius:14px;padding:12px 14px;color:var(--bad)}.confirm textarea{background:var(--card)}
 fieldset:disabled .in input,fieldset:disabled .in select,fieldset:disabled .in textarea,fieldset:disabled .rt input,fieldset:disabled .rt select{opacity:.7;cursor:not-allowed}
-@media (max-width:1100px){.egrid{grid-template-columns:minmax(0,1fr)}.eside{position:static;order:-1}}
+@media (max-width:1180px){.egrid{grid-template-columns:minmax(0,1fr) 280px}}@media (max-width:980px){.egrid{grid-template-columns:minmax(0,1fr)}.eside{position:static;order:-1}}
 .foot{color:var(--mute);font-size:11.5px;text-align:center;margin-top:auto;padding-top:6px}
 .fade{animation:fade .35s ease both}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
 @media (max-width:1280px){.rgrid{grid-template-columns:220px minmax(0,1fr)}.rgrid .vcol{grid-column:1/-1}}
@@ -460,7 +460,7 @@ function sideHtml(){const f=S.form,errs=validate(f),r=S.formId&&REPORTS.find(x=>
   const canDel=!r||st==='draft';
   return `<h2>${t('liveCheck')}</h2><p class="sub">${t('liveCheck_s')}</p>
   <div class="bar" style="margin:12px 0 4px"><i><b style="width:${full}%;background:${full>=90?'var(--good)':full>=75?'var(--warn)':'var(--bad)'}"></b></i><span>${full}%</span></div>
-  ${errs.length?`<div class="vrow" style="margin-top:8px">${errs.map(e=>{const x=RB[e];return `<button class="vitem" data-act="focusEl" data-v="${x.el}">${I('alert')}<div><em>${x.el} · ${t('ty_'+x.type)}</em><b>${tx([x.ar,x.en])}</b></div></button>`}).join('')}</div>`:`<div class="okbox" style="margin-top:8px">${I('check','width="18" height="18"')}${t('vok')}</div>`}
+  ${errs.length?`<div class="vrow" style="margin-top:8px">${(window.innerWidth<=980&&errs.length>4?errs.slice(0,3):errs).map(e=>{const x=RB[e];return `<button class="vitem" data-act="focusEl" data-v="${x.el}">${I('alert')}<div><em>${x.el} · ${t('ty_'+x.type)}</em><b>${tx([x.ar,x.en])}</b></div></button>`}).join('')}${window.innerWidth<=980&&errs.length>4?`<span class="pill p-bad" style="align-self:flex-start">+${errs.length-3} ${tx(['أخطاء أخرى، تظهر بالأحمر في النموذج','more, marked red in the form'])}</span>`:''}</div>`:`<div class="okbox" style="margin-top:8px">${I('check','width="18" height="18"')}${t('vok')}</div>`}
   ${st==='done'?'':`<div class="acts" style="margin-top:14px"><button class="btn" data-act="saveDraft">${I('doc')}${st==='amend'?t('saveChanges'):t('saveDraft')}</button><button class="btn pri" data-act="saveLock">${I('lock')}${t('saveLock')}</button></div>`}
   ${S.emsg&&S.emsg[2]!=='lock'?`<div class="msg ${S.emsg[1]}">${S.emsg[0]}</div>`:''}
   ${S.delOpen?`<div class="confirm" style="margin-top:12px"><b>${t('delQ')}</b><div style="font-size:12.5px;margin:4px 0 8px">${r?`<span class="mono">${r.id}</span> · `:''}${t('delQ_s')}</div><textarea id="dreason" placeholder="${t('delReason')}"></textarea><div class="acts" style="margin-top:8px"><button class="btn good" style="background:var(--bad)" data-act="doDelete">${I('trash')}${t('delConfirm')}</button><button class="btn" data-act="cancelDelete">${t('cancel')}</button></div></div>`
