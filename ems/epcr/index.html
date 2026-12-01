@@ -119,6 +119,18 @@ textarea{width:100%;border:0;border-radius:10px;background:var(--tint);padding:8
 .toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(-50%) translateY(30px);background:var(--wine);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;opacity:0;transition:all .3s;z-index:9;box-shadow:0 10px 30px rgba(52,0,6,.3)}
 [dir=rtl] .toast{transform:translateX(50%) translateY(30px)}.toast.on{opacity:1;transform:translateX(-50%)}[dir=rtl] .toast.on{transform:translateX(50%)}
 .empty{padding:26px;text-align:center;color:var(--soft)}
+.egrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}.estack{display:flex;flex-direction:column;gap:16px;min-width:0}fieldset.estack{border:0;margin:0;padding:0}
+.eside{position:sticky;top:16px}.frm{display:flex;flex-wrap:wrap;gap:12px}.in{flex:1 1 170px;min-width:0;display:flex;flex-direction:column;gap:5px}.in.wide{flex-basis:100%}
+.in label{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--soft);font-weight:500}.in label em{font:600 10.5px var(--n);font-style:normal;color:var(--mute);direction:ltr}
+.in input,.in select,.in textarea,.rt input,.rt select{width:100%;border:0;border-radius:10px;background:var(--tint);padding:9px 11px;outline:1.5px solid transparent;transition:outline-color .2s,background .2s;min-height:38px}
+.in input:focus,.in select:focus,.in textarea:focus,.rt input:focus,.rt select:focus{outline-color:var(--rose)}.in textarea{min-height:110px;line-height:1.8}
+.inv{outline-color:var(--bad)!important;background:var(--badbg)!important;animation:pulse2 1.6s ease-in-out infinite}@keyframes pulse2{50%{box-shadow:0 0 0 4px var(--badbg)}}
+.rt td{padding:5px 4px;background:transparent!important}.rt th{padding:7px 6px}.rt input{min-width:70px;padding:7px 8px}.rt select{min-width:76px;padding:7px 8px}
+.ib{border:0;background:var(--tint);border-radius:9px;width:34px;height:34px;display:inline-grid;place-items:center;color:var(--soft);flex:none}.ib svg{width:16px;height:16px}.ib.bad{background:var(--badbg);color:var(--bad)}.ib:hover{filter:brightness(.96)}
+.lockban{display:flex;gap:12px;background:var(--viobg);color:var(--vio);border-radius:var(--r);padding:16px 18px}.lockban textarea{color:var(--ink)}
+.confirm{background:var(--badbg);border-radius:14px;padding:12px 14px;color:var(--bad)}.confirm textarea{background:var(--card)}
+fieldset:disabled .in input,fieldset:disabled .in select,fieldset:disabled .in textarea,fieldset:disabled .rt input,fieldset:disabled .rt select{opacity:.7;cursor:not-allowed}
+@media (max-width:1100px){.egrid{grid-template-columns:minmax(0,1fr)}.eside{position:static;order:-1}}
 .foot{color:var(--mute);font-size:11.5px;text-align:center;margin-top:auto;padding-top:6px}
 .fade{animation:fade .35s ease both}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
 @media (max-width:1280px){.rgrid{grid-template-columns:220px minmax(0,1fr)}.rgrid .vcol{grid-column:1/-1}}
@@ -145,7 +157,7 @@ tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2
 pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
 check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',unlock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.9-1"/>',
 back:'<path d="M15 18l-6-6 6-6"/>',fwd:'<path d="M9 18l6-6-6-6"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',spark:'<path d="M12 3l2 5.5L19.5 10 14 12l-2 6-2-6-5.5-2L10 8.5z"/>',
-dl:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',ret:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-1"/>'};
+dl:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',ret:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-1"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'};
 const I=(n,s='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${s}>${P[n]}</svg>`;
 /* ---------- i18n ---------- */
 const STR={
@@ -182,7 +194,7 @@ a_t:['سجل التدقيق','Audit log'],a_s:['كل إنشاء وتعديل و�
 a_all:['الكل','All'],a_create:['إنشاء','Create'],a_edit:['تعديل','Edit'],a_lock:['قفل','Lock'],a_amend:['فتح بعد القفل','Amend'],a_return:['إرجاع للطاقم','Return'],a_ai:['اقتراح ويف','Wave suggestion'],a_export:['تصدير','Export'],
 a_reason:['السبب','Reason'],a_k1:['أحداث اليوم','Events today'],a_k2:['تعديلات بعد القفل','Edits after lock'],a_k3:['بسبب مسجّل','With a logged reason'],a_k4:['اقتراحات معتمدة','Accepted suggestions'],
 yes:['نعم','Yes'],no:['لا','No'],foot:['نموذج تصميمي ببيانات اصطناعية · WaveTech · طبقة فوق Wave','Design prototype with synthetic data · WaveTech · a layer on top of Wave'],
-pass:['يجتاز','Passes'],lang:['English','عربي']};
+pass:['يجتاز','Passes'],nav_entry:['إدخال وتعديل','Data entry'],newReport:['تقرير جديد','New report'],editing:['تعديل','Editing'],notSaved:['غير محفوظ','Not saved'],entryHint:['التحقق يشتغل وأنت تكتب','Validated as you type'],openPh:['رقم تقرير للتعديل','Report number to edit'],open:['افتح','Open'],notFound:['ما لقينا تقرير بهذا الرقم','No report with that number'],addRow:['أضف','Add'],delRow:['احذف السطر','Remove row'],narrPh:['اكتب ما حدث من وصول الفريق حتى التسليم','Describe what happened from arrival to handover'],liveCheck:['التحقق المباشر','Live validation'],liveCheck_s:['قواعد NEMSIS v3.5 والملف السعودي','NEMSIS v3.5 and Saudi profile rules'],saveDraft:['احفظ كمسودة','Save as draft'],saveChanges:['احفظ التعديلات','Save changes'],saveLock:['احفظ واعتمد','Save and approve'],savedDraft:['حُفظ التقرير','Report saved'],delete:['احذف التقرير','Delete report'],discard:['إلغاء التقرير','Discard'],delQ:['متأكد من حذف التقرير؟','Delete this report?'],delQ_s:['الحذف نهائي ويُسجّل في سجل التدقيق مع السبب','Deletion is permanent and logged in the audit trail with the reason'],delReason:['سبب الحذف (إلزامي)','Reason for deletion (required)'],delReasonReq:['اكتب سبب الحذف','Enter the reason for deletion'],delConfirm:['احذف نهائياً','Delete permanently'],deleted:['حُذف التقرير وسُجّل السبب','Report deleted, reason logged'],noDelete:['المسودات فقط تنحذف، والتقرير المقفل يُعدّل بسبب','Only drafts can be deleted; locked reports are amended with a reason'],viewReport:['عرض التقرير','View report'],lockedForm:['التقرير مقفل وموقّع','This report is locked and signed'],lockedForm_s:['للتعديل افتحه بسبب مكتوب، ويبقى السبب في سجل التدقيق','To edit, open it with a written reason; the reason stays in the audit log'],savedLocal:['التعديلات محفوظة في هذا المتصفح','Changes are saved in this browser'],resetData:['رجّع البيانات الأصلية','Restore original data'],stillBad:['حُفظ، لكن القيمة ما تجتاز القاعدة','Saved, but the value still fails the rule'],editForm:['تعديل','Edit'],a_delete:['حذف','Delete'],changed:['حقول تغيّرت','fields changed'],c_act:['إجراءات','Actions'],lang:['English','عربي']};
 let LANG='ar',THEME='light';
 try{LANG=localStorage.getItem('epcr-lang')||'ar';THEME=localStorage.getItem('epcr-theme')||'light'}catch(e){}
 const t=k=>(STR[k]||[k,k])[LANG==='ar'?0:1];const tx=o=>o==null?'':(typeof o==='string'?o:(LANG==='ar'?o[0]:o[1]));
@@ -207,7 +219,9 @@ const RULES=[
 {id:'R09',el:'SA.eSituation.01',type:'SA',ar:'مستوى الفرز CTAS إلزامي',en:'CTAS triage level is mandatory',elig:()=>true,n:31},
 {id:'R10',el:'eTimes.12',type:'C',ar:'وقت التسليم مطلوب عند النقل للمستشفى',en:'Transfer of care time required when transported',elig:r=>r.tr,n:47},
 {id:'R11',el:'eNarrative.01',type:'R',ar:'وصف الحالة مطلوب',en:'Patient care narrative is required',elig:()=>true,n:22},
-{id:'R12',el:'eProcedures.03',type:'C',ar:'رمز الإجراء مطلوب لكل إجراء موثق',en:'Procedure code required for every documented procedure',elig:r=>['arrest','mva','chest'].includes(r.c),n:19}];
+{id:'R12',el:'eProcedures.03',type:'C',ar:'رمز الإجراء مطلوب لكل إجراء موثق',en:'Procedure code required for every documented procedure',elig:r=>['arrest','mva','chest'].includes(r.c),n:19},
+{id:'R13',el:'eSituation.04',type:'R',ar:'الشكوى الرئيسية مطلوبة',en:'Chief complaint is required',elig:()=>false,n:0},
+{id:'R14',el:'eTimes.01',type:'M',ar:'وقت استلام البلاغ إلزامي',en:'PSAP call time is mandatory',elig:()=>false,n:0}];
 const RB=Object.fromEntries(RULES.map(r=>[r.id,r]));
 const REPORTS=[];(function(){
   const total=2600,end=Date.UTC(2026,10,18,4,54),start=Date.UTC(2026,10,1,0,5);
@@ -246,20 +260,75 @@ function detail(r){if(DETAIL[r.id])return DETAIL[r.id];const g=rng(r.seed);const
   d.narr=r.c==='arrest'?[`بلاغ عن شخص فاقد للوعي في المنزل. وصل الفريق ${fmtT(tt[3])}، المريض بلا نبض ولا تنفس، وبدأ المارة الإنعاش قبل الوصول. النظم الأول رجفان بطيني. أُعطيت صدمتان، وأُعطي أدرينالين 1 ملغ كل 4 دقائق. عادت الدورة الدموية بعد الصدمة الثانية ${fmtT(d.rosc)}. نُقل المريض إلى ${d.hosp[0]} وسُلّم لطبيب الطوارئ.`,`Called for an unconscious person at home. Crew arrived ${fmtT(tt[3])}; patient pulseless and apnoeic, bystander CPR in progress. First rhythm VF. Two shocks delivered, epinephrine 1 mg every 4 minutes. ROSC after the second shock at ${fmtT(d.rosc)}. Transported to ${d.hosp[1]} and handed to the ED physician.`]
    :[`وصل الفريق ${fmtT(tt[3])}. المريض ${male?'ذكر':'أنثى'} عمره ${age} سنة يشكو من ${CMP[r.c][0][0]}. العلامات الحيوية مستقرة نسبياً، وتمت المتابعة أثناء ${r.tr?'النقل إلى '+d.hosp[0]:'العلاج في الموقع'}.`,`Crew arrived ${fmtT(tt[3])}. ${male?'Male':'Female'}, ${age} years, presenting with ${CMP[r.c][0][1].toLowerCase()}. Vitals broadly stable, monitored during ${r.tr?'transport to '+d.hosp[1]:'on-scene treatment'}.`];
   return DETAIL[r.id]=d}
-const FILLED={};
-function sectionsFor(r){const d=detail(r);const miss=new Set(r.err.map(e=>RB[e].el));const F=(el,lab,val,kind)=>({el,lab,val:FILLED[r.id+el]??val,miss:miss.has(el)&&!(FILLED[r.id+el]),kind});
-  const S=[];
-  S.push({k:'times',ic:'clock',t:['الأوقات','Times'],dom:'eTimes',f:[F('eTimes.01',['استلام البلاغ','PSAP call'],fmtT(d.tt[0])),F('eTimes.03',['إسناد الوحدة','Unit notified'],fmtT(d.tt[1])),F('eTimes.05',['الانطلاق','En route'],fmtT(d.tt[2])),F('eTimes.06',['الوصول للموقع','Arrived on scene'],fmtT(d.tt[3]),'time'),F('eTimes.07',['الوصول للمريض','Arrived at patient'],fmtT(d.tt[4])),F('eTimes.09',['مغادرة الموقع','Left scene'],r.tr?fmtT(d.tt[5]):'—'),F('eTimes.11',['الوصول للمستشفى','Arrived at destination'],r.tr?fmtT(d.tt[6]):'—'),F('eTimes.12',['تسليم المريض','Transfer of care'],r.tr?fmtT(d.tt[7]):'—','time')]});
-  S.push({k:'patient',ic:'user',t:['المريض','Patient'],dom:'ePatient',f:[F('ePatient.02',['الاسم','Name'],tx(d.nm)),F('SA.ePatient.01',['رقم الهوية أو الإقامة','National ID / Iqama'],d.idn,'id'),F('ePatient.13',['الجنس','Gender'],d.male?tx(['ذكر','Male']):tx(['أنثى','Female'])),F('ePatient.15',['العمر','Age'],`${d.age} ${tx(['سنة','years'])}`),F('SA.ePatient.02',['الجنسية','Nationality'],tx(d.nat)),F('ePatient.07',['المدينة','City'],tx(r.city[1]))]});
-  S.push({k:'situation',ic:'steth',t:['الحالة والفرز','Situation and triage'],dom:'eSituation',f:[F('eSituation.04',['الشكوى الرئيسية','Chief complaint'],tx(CMP[r.c][0])),F('eSituation.01',['بدء الأعراض','Symptom onset'],fmtT(d.tt[0]-14*60000)),F('eSituation.11',['الانطباع الأولي (ICD-10)','Primary impression (ICD-10)'],CMP[r.c][3],'text'),F('SA.eSituation.01',['مستوى CTAS','CTAS level'],['I','II','III','IV','V'][r.ctas-1],'ctas')]});
-  S.push({k:'vitals',ic:'pulse',t:['العلامات الحيوية','Vitals'],dom:'eVitals',vit:true,missHR:miss.has('eVitals.10')&&!FILLED[r.id+'eVitals.10']});
-  if(r.c==='arrest')S.push({k:'arrest',ic:'heart',t:['توقف القلب','Cardiac arrest'],dom:'eArrest',f:[F('eArrest.01',['توقف القلب','Cardiac arrest'],tx(['نعم، قبل وصول الإسعاف','Yes, prior to EMS arrival'])),F('eArrest.04',['شاهد التوقف','Witnessed by'],tx(['أحد المارة','Bystander'])),F('eArrest.03',['محاولة الإنعاش','Resuscitation attempted'],tx(['نعم: ضغطات وصدمات','Yes: compressions and defibrillation'])),F('eArrest.07',['جهاز AED قبل الوصول','AED prior to EMS'],tx(['لا','No'])),F('eArrest.11',['النظم الأول','First monitored rhythm'],tx(['رجفان بطيني','Ventricular fibrillation']),'text'),F('eArrest.12',['عودة النبض','Any ROSC'],tx(['نعم','Yes'])),F('SA.eArrest.01',['وقت عودة النبض','ROSC time'],fmtT(d.rosc),'time')]});
-  S.push({k:'meds',ic:'pill',t:['الأدوية','Medications'],dom:'eMedications',meds:true,missU:miss.has('eMedications.06')&&!FILLED[r.id+'eMedications.06']});
-  S.push({k:'procs',ic:'tool',t:['الإجراءات','Procedures'],dom:'eProcedures',procs:true,missP:miss.has('eProcedures.03')&&!FILLED[r.id+'eProcedures.03']});
-  S.push({k:'disp',ic:'hosp',t:['المآل والتسليم','Disposition and handover'],dom:'eDisposition',f:[F('eDisposition.12',['المآل','Disposition'],r.tr?tx(['نُقل للمستشفى','Transported to hospital']):tx(['عولج في الموقع','Treated on scene'])),F('eDisposition.01',['الجهة المستقبلة','Destination'],r.tr?tx(d.hosp):'—'),F('SA.eDisposition.01',['المستلم في المستشفى','Receiving clinician'],r.tr?tx(['د. ح. ع. · طوارئ','Dr H. A. · ED']):'—','text'),F('eDisposition.17',['طريقة النقل','Transport mode'],r.tr?tx(r.ctas<=2?['طارئ بإنارة وصافرة','Emergent, lights and siren']:['غير طارئ','Non-emergent']):'—')]});
-  S.push({k:'narr',ic:'pen',t:['وصف الحالة','Narrative'],dom:'eNarrative',narr:true,missN:miss.has('eNarrative.01')&&!FILLED[r.id+'eNarrative.01']});
-  for(const s of S){s.total=s.f?s.f.length:1;s.bad=s.f?s.f.filter(x=>x.miss).length:((s.missHR||s.missU||s.missP||s.missN)?1:0)}
-  return S}
+const fmtDay=ms=>fmtD(ms).slice(0,10);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const WIT={bystander:['أحد المارة','Bystander'],family:['أحد الأهل','Family member'],ems:['طاقم الإسعاف','EMS crew'],none:['بدون شاهد','Not witnessed']};
+const YN={yes:['نعم','Yes'],no:['لا','No']};
+const RHY={vf:['رجفان بطيني','Ventricular fibrillation'],vt:['تسرع بطيني بلا نبض','Pulseless VT'],asys:['توقف انقباض القلب','Asystole'],pea:['نشاط كهربائي بلا نبض','PEA'],unk:['غير معروف','Unknown']};
+const OUT={transport:['نُقل للمستشفى','Transported to hospital'],scene:['عولج في الموقع','Treated on scene'],refused:['رفض النقل','Refused transport']};
+const MODE={emergent:['طارئ بإنارة وصافرة','Emergent, lights and siren'],non:['غير طارئ','Non-emergent']};
+const NAT={SA:['سعودي','Saudi'],RES:['مقيم','Resident']};const GEN={M:['ذكر','Male'],F:['أنثى','Female']};
+const UNITS=['mg','mcg','g','mL','L/min'];const ROUTES=['IV','IO','IM','PO','SL','NEB','IN','ETT'];
+const DRUGS=['Epinephrine','Amiodarone','Aspirin','Nitroglycerin','Salbutamol','Naloxone','Glucose 10%','Oxygen','Paracetamol','Ondansetron'];
+const PROCS={'CPR':'89666000','Defibrillation':'308842001','Airway: i-gel':'424979004','12-lead ECG':'268400002','Spinal immobilisation':'426919000','Wound dressing':'182531007','IV cannulation':'392230005'};
+const ROMAN=['I','II','III','IV','V'];
+const mins=s=>{if(!s)return null;const[a,b]=String(s).split(':').map(Number);return isNaN(a)?null:a*60+(b||0)};
+const cmpL=c=>c&&CMP[c]?tx(CMP[c][0]):'—';
+const cityL=code=>{const c=CITY.find(x=>x[0]===code);return c?tx(c[1]):'—'};
+const narrText=m=>typeof m.narr==='string'?m.narr:tx(m.narr);
+const isTr=m=>m.disp.outcome==='transport';
+const MODEL={};
+function genModel(r){const d=detail(r),e=new Set(r.err),m=60000,V={};['hr','sbp','dbp','rr','spo','gcs'].forEach(k=>V[k]=d.v(k));
+  return {date:fmtDay(r.ts),times:{t01:fmtT(d.tt[0]),t03:fmtT(d.tt[1]),t05:fmtT(d.tt[2]),t06:e.has('R05')?'':fmtT(d.tt[3]),t07:fmtT(d.tt[4]),t09:r.tr?fmtT(d.tt[5]):'',t11:r.tr?fmtT(d.tt[6]):'',t12:r.tr&&!e.has('R10')?fmtT(d.tt[7]):''},
+    pat:{name:d.nm[0],idn:e.has('R06')?'':d.idn,gender:d.male?'M':'F',age:String(d.age),nat:d.nat[1]==='Saudi'?'SA':'RES',city:r.city[0]},
+    sit:{complaint:r.c,onset:fmtT(d.tt[0]-14*m),icd:e.has('R07')?'':CMP[r.c][3],ctas:e.has('R09')?'':String(r.ctas)},
+    vitals:d.vt.map((tm,i)=>({t:fmtT(tm),hr:e.has('R08')?'':String(V.hr[i]??''),sbp:String(V.sbp[i]??''),dbp:String(V.dbp[i]??''),rr:String(V.rr[i]??''),spo:String(V.spo[i]??''),gcs:String(V.gcs[i]??'')})),
+    arrest:r.c==='arrest'?{witness:'bystander',resus:'yes',aed:'no',rhythm:e.has('R02')?'':'vf',rosc:'yes',roscT:e.has('R01')?'':fmtT(d.rosc)}:null,
+    meds:d.meds.map((x,i)=>({drug:x[0],dose:x[1],unit:i===0&&e.has('R04')?'':x[2],route:x[3]})),
+    procs:d.procs.map((p,i)=>({name:p[0],code:i===0&&e.has('R12')?'':p[1]})),
+    disp:{outcome:r.tr?'transport':'scene',hosp:String(HOSP.indexOf(d.hosp)),recv:r.tr&&!e.has('R03')?'د. ح. ع.':'',mode:r.ctas<=2?'emergent':'non'},
+    narr:e.has('R11')?'':d.narr,unit:d.unit,crew:d.crew.join(', ')}}
+function blankModel(){return {date:'2026-11-18',times:{t01:'',t03:'',t05:'',t06:'',t07:'',t09:'',t11:'',t12:''},pat:{name:'',idn:'',gender:'',age:'',nat:'SA',city:'RUH'},sit:{complaint:'',onset:'',icd:'',ctas:''},
+  vitals:[{t:'',hr:'',sbp:'',dbp:'',rr:'',spo:'',gcs:''}],arrest:null,meds:[],procs:[],disp:{outcome:'transport',hosp:'0',recv:'',mode:'non'},narr:'',unit:'AMB-RUH-01',crew:'EMS-USER-214'}}
+const model=r=>r.data||MODEL[r.id]||(MODEL[r.id]=genModel(r));
+function validate(m){const E=[],arr=m.sit.complaint==='arrest'&&m.arrest;
+  if(arr&&m.arrest.rosc==='yes'&&!m.arrest.roscT)E.push('R01');
+  if(arr&&!m.arrest.rhythm)E.push('R02');
+  if(isTr(m)&&!String(m.disp.recv).trim())E.push('R03');
+  if(m.meds.some(x=>x.drug&&!x.unit))E.push('R04');
+  const a=mins(m.times.t05),b=mins(m.times.t06);if(b==null||(a!=null&&b<a&&a-b<720))E.push('R05');
+  const id=String(m.pat.idn||'').trim();if(!id||(!id.includes('•')&&!/^[12]\d{9}$/.test(id)))E.push('R06');
+  if(!String(m.sit.icd).trim())E.push('R07');
+  if(!m.vitals.some(v=>String(v.hr).trim()!==''))E.push('R08');
+  if(!m.sit.ctas)E.push('R09');
+  if(isTr(m)&&!m.times.t12)E.push('R10');
+  if(!narrText(m).trim())E.push('R11');
+  if(m.procs.some(p=>p.name&&!p.code))E.push('R12');
+  if(!m.sit.complaint)E.push('R13');
+  if(!m.times.t01)E.push('R14');
+  return E}
+const completeness=errs=>errs.length?Math.max(40,100-errs.length*7):100;
+function sync(r){const m=r.data;r.err=validate(m);const c=CITY.find(x=>x[0]===m.pat.city);if(c)r.city=c;r.c=m.sit.complaint;r.ctas=m.sit.ctas?+m.sit.ctas:0;r.tr=isTr(m);r.full=completeness(r.err);
+  const ts=Date.parse(`${m.date}T${m.times.t01||'00:00'}:00Z`);if(!isNaN(ts))r.ts=ts}
+const SET={'SA.eArrest.01':(m,v)=>m.arrest.roscT=v,'eArrest.11':(m,v)=>m.arrest.rhythm=v,'SA.eDisposition.01':(m,v)=>m.disp.recv=v,'eMedications.06':(m,v)=>{const x=m.meds.find(x=>x.drug&&!x.unit);if(x)x.unit=v},
+  'eTimes.06':(m,v)=>m.times.t06=v,'SA.ePatient.01':(m,v)=>m.pat.idn=v,'eSituation.11':(m,v)=>m.sit.icd=v.toUpperCase(),'eVitals.10':(m,v)=>{if(!m.vitals.length)m.vitals.push({t:m.times.t07||'',hr:'',sbp:'',dbp:'',rr:'',spo:'',gcs:''});m.vitals[0].hr=v},
+  'SA.eSituation.01':(m,v)=>m.sit.ctas=v,'eTimes.12':(m,v)=>m.times.t12=v,'eNarrative.01':(m,v)=>m.narr=v,'eProcedures.03':(m,v)=>{const x=m.procs.find(p=>p.name&&!p.code);if(x)x.code=v},'eSituation.04':(m,v)=>m.sit.complaint=v,'eTimes.01':(m,v)=>m.times.t01=v};
+const EL2P={'SA.eArrest.01':'arrest.roscT','eArrest.11':'arrest.rhythm','SA.eDisposition.01':'disp.recv','eTimes.06':'times.t06','SA.ePatient.01':'pat.idn','eSituation.11':'sit.icd','SA.eSituation.01':'sit.ctas','eTimes.12':'times.t12','eNarrative.01':'narr','eSituation.04':'sit.complaint','eTimes.01':'times.t01'};
+const SECOF={times:['eTimes.06','eTimes.12','eTimes.01'],patient:['SA.ePatient.01'],situation:['eSituation.11','SA.eSituation.01','eSituation.04'],vitals:['eVitals.10'],arrest:['SA.eArrest.01','eArrest.11'],meds:['eMedications.06'],procs:['eProcedures.03'],disp:['SA.eDisposition.01'],narr:['eNarrative.01']};
+const TIMES=[['t01','eTimes.01',['استلام البلاغ','PSAP call']],['t03','eTimes.03',['إسناد الوحدة','Unit notified']],['t05','eTimes.05',['الانطلاق','En route']],['t06','eTimes.06',['الوصول للموقع','Arrived on scene']],['t07','eTimes.07',['الوصول للمريض','Arrived at patient']],['t09','eTimes.09',['مغادرة الموقع','Left scene']],['t11','eTimes.11',['الوصول للمستشفى','Arrived at destination']],['t12','eTimes.12',['تسليم المريض','Transfer of care']]];
+const VCOLS=[['t',['الوقت','Time'],''],['hr',['النبض','HR'],'eVitals.10'],['sbp',['الانقباضي','SBP'],'eVitals.06'],['dbp',['الانبساطي','DBP'],'eVitals.07'],['rr',['التنفس','RR'],'eVitals.14'],['spo',['SpO₂','SpO₂'],'eVitals.12'],['gcs',['GCS','GCS'],'eVitals.23']];
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+function setP(o,p,v){const k=p.split('.');let x=o;for(let i=0;i<k.length-1;i++)x=x[k[i]];x[k[k.length-1]]=v}
+/* ---------- storage ---------- */
+const STORE_KEY='epcr-store';let DELETED=[];
+function persist(){try{const rep={};REPORTS.forEach(r=>{if(r.data||r.created||r.touched)rep[r.id]={st:r.st,data:r.data||null,created:!!r.created,ts:r.ts,seed:r.seed}});
+  localStorage.setItem(STORE_KEY,JSON.stringify({rep,del:DELETED,audit:AUDIT.filter(e=>e.live)}))}catch(e){}}
+function loadStore(){let s;try{s=JSON.parse(localStorage.getItem(STORE_KEY)||'null')}catch(e){s=null}if(!s)return;
+  for(const [id,x] of Object.entries(s.rep||{})){let r=REPORTS.find(y=>y.id===id);
+    if(!r&&x.created&&x.data){r={id,ts:x.ts,seed:x.seed,st:x.st,err:[],city:CITY[0],c:'',ctas:0,tr:true,created:true};REPORTS.push(r)}
+    if(!r)continue;r.st=x.st;r.touched=true;if(x.data){r.data=x.data;sync(r)}}
+  DELETED=s.del||[];for(const id of DELETED){const i=REPORTS.findIndex(r=>r.id===id);if(i>=0)REPORTS.splice(i,1)}
+  REPORTS.sort((a,b)=>b.ts-a.ts);(s.audit||[]).forEach(e=>AUDIT.push(e))}
 /* ---------- other data ---------- */
 const DOMS=['eTimes','ePatient','eSituation','eVitals','eArrest','eMedications','eProcedures','eDisposition','eNarrative','eResponse','eDispatch','eCrew'];
 const DICT=[
@@ -291,60 +360,127 @@ const AUDIT=[];(function(){const base=Date.UTC(2026,10,18,5,30);const U=['EMS-US
   add(78,'edit','QA-USER-07','PCR-RUH-2026-003066',{fld:'eMedications.03',from:'',to:'Epinephrine 1 mg IV'});add(95,'create','EMS-USER-118','PCR-RUH-2026-003071');add(110,'return','QA-USER-03','PCR-SHQ-2026-003058',{reason:['وحدة الجرعة ناقصة','Dose unit missing']});
   add(132,'lock','EMS-USER-301','PCR-RUH-2026-003060');add(150,'edit','EMS-USER-214','PCR-KHJ-2026-003052',{fld:'SA.eDisposition.01',from:'',to:'Dr K. M.'});add(171,'create','EMS-USER-214','PCR-KHJ-2026-003052');add(190,'export','DATA-USER-02','EXP-2026-11-W3',{n:648,prep:1})})();
 /* ---------- state + routing ---------- */
-const S={view:'reports',rid:'PCR-RUH-2026-003061',flt:'all',q:'',sort:'new',page:1,rule:null,dsec:'all',dq:'',dmap:'all',af:'all',amendOpen:false,msg:null,aiHide:false};
-function go(view,extra){Object.assign(S,{view,msg:null,amendOpen:false},extra||{});const h=view==='report'?`#report/${S.rid}`:`#${view}`;if(location.hash!==h)history.replaceState(null,'',h);render();window.scrollTo(0,0)}
-function fromHash(){const h=location.hash.slice(1);if(h.startsWith('report/')){const id=h.slice(7);if(REPORTS.some(r=>r.id===id)){S.view='report';S.rid=id;return}}if(['reports','report','valid','export','dict','audit'].includes(h))S.view=h}
+const S={view:'reports',rid:'PCR-RUH-2026-003061',flt:'all',q:'',sort:'new',page:1,rule:null,dsec:'all',dq:'',dmap:'all',af:'all',amendOpen:false,msg:null,aiHide:false,form:null,formId:null,emsg:null,delOpen:false};
+function go(view,extra){Object.assign(S,{view,msg:null,amendOpen:false},extra||{});const h=view==='report'?`#report/${S.rid}`:view==='entry'&&S.formId?`#entry/${S.formId}`:`#${view}`;if(location.hash!==h)history.replaceState(null,'',h);render();window.scrollTo(0,0)}
+function fromHash(){const h=location.hash.slice(1);if(h.startsWith('report/')){const id=h.slice(7);if(REPORTS.some(r=>r.id===id)){S.view='report';S.rid=id;return}}if(h.startsWith('entry/')){const r=REPORTS.find(x=>x.id===h.slice(6));if(r){S.view='entry';S.formId=r.id;S.form=formFrom(r);return}}if(['reports','report','entry','valid','export','dict','audit'].includes(h)){S.view=h;if(h==='entry'&&!S.form){S.form=blankModel();S.formId=null}}}
 let toastT;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)}
 const errCount=()=>REPORTS.filter(r=>r.err.length).length;
 const ruleCount=id=>REPORTS.filter(r=>r.err.includes(id)).length;
 const statusPill=st=>({done:`<span class="pill p-good">${t('k_done')}</span>`,draft:`<span class="pill p-warn">${t('k_draft')}</span>`,amend:`<span class="pill p-vio">${t('k_amend')}</span>`})[st];
 const fullBar=v=>`<div class="bar"><i><b style="width:${v}%;background:${v>=90?'var(--good)':v>=75?'var(--warn)':'var(--bad)'}"></b></i><span>${v}%</span></div>`;
-const ctas=n=>`<span class="ctas c${n}">${['I','II','III','IV','V'][n-1]}</span>`;
+const ctas=n=>n?`<span class="ctas c${n}">${['I','II','III','IV','V'][n-1]}</span>`:'<span class="ctas c5" style="opacity:.45">—</span>';
 const tyPill=ty=>`<span class="pill ${ty==='M'?'p-bad':ty==='SA'?'p-vio':ty==='C'?'p-warn':'p-mute'}">${t('ty_'+ty)}</span>`;
 /* ---------- views ---------- */
 function vReports(){const all=REPORTS.length,done=REPORTS.filter(r=>r.st==='done').length,dr=REPORTS.filter(r=>r.st==='draft').length,am=REPORTS.filter(r=>r.st==='amend').length;
   let L=REPORTS.filter(r=>(S.flt==='all'||r.st===S.flt||(S.flt==='err'&&r.err.length))&&(!S.rule||r.err.includes(S.rule)));
-  if(S.q){const q=S.q.toLowerCase();L=L.filter(r=>r.id.toLowerCase().includes(q)||r.city[1].join(' ').toLowerCase().includes(q)||CMP[r.c][0].join(' ').toLowerCase().includes(q))}
+  if(S.q){const q=S.q.toLowerCase();L=L.filter(r=>r.id.toLowerCase().includes(q)||r.city[1].join(' ').toLowerCase().includes(q)||(r.c&&CMP[r.c][0].join(' ').toLowerCase().includes(q)))}
   if(S.sort==='low')L=[...L].sort((a,b)=>a.full-b.full);if(S.sort==='err')L=[...L].sort((a,b)=>b.err.length-a.err.length||a.full-b.full);
   const per=12,pages=Math.max(1,Math.ceil(L.length/per));S.page=Math.min(S.page,pages);const rows=L.slice((S.page-1)*per,S.page*per);
   const k=(f,lab,sub,n,cls)=>`<button class="k ${cls} ${S.flt===f?'on':''}" data-act="flt" data-v="${f}"><small>${t(lab)}</small><b>${N(n)}</b><span>${t(sub)}</span></button>`;
   const pb=[];const p0=Math.max(1,Math.min(S.page-2,pages-4));for(let p=p0;p<=Math.min(pages,p0+4);p++)pb.push(`<button class="chip ${p===S.page?'on':''}" data-act="page" data-v="${p}">${p}</button>`);
   return `<div class="kp">${k('all','k_all','k_all_s',all,'')}${k('done','k_done','k_done_s',done,'good')}${k('draft','k_draft','k_draft_s',dr,'warn')}${k('amend','k_amend','k_amend_s',am,'vio')}</div>
   <div class="card fade"><div class="hd"><div><h2>${t('t_list')}</h2><p class="sub">${t('t_list_s')}</p></div>
-  <div class="chips"><label class="search">${I('search')}<input id="q" value="${esc(S.q)}" placeholder="${t('ph_search')}" aria-label="${t('ph_search')}"></label></div></div>
+  <div class="chips"><label class="search">${I('search')}<input id="q" value="${esc(S.q)}" placeholder="${t('ph_search')}" aria-label="${t('ph_search')}"></label><button class="btn pri" data-act="newReport">${I('plus')}${t('newReport')}</button></div></div>
   <div class="hd" style="margin-top:-4px"><div class="chips"><button class="chip ${S.flt==='all'?'on':''}" data-act="flt" data-v="all">${t('f_all')}</button><button class="chip ${S.flt==='err'?'on':''}" data-act="flt" data-v="err">${t('f_err')} · ${N(errCount())}</button>
   ${S.rule?`<span class="pill p-bad">${t('filtered')}: <span class="mono">${RB[S.rule].el}</span> <button class="chip" style="padding:2px 8px" data-act="clearRule">${t('clear')}</button></span>`:''}</div>
   <div class="chips">${['new','low','err'].map(s=>`<button class="chip ${S.sort===s?'on':''}" data-act="sort" data-v="${s}">${t('sort_'+s)}</button>`).join('')}</div></div>
-  <div class="tw"><table><thead><tr><th>${t('c_id')}</th><th>${t('c_date')}</th><th>${t('c_city')}</th><th>${t('c_comp')}</th><th>${t('c_ctas')}</th><th>${t('c_full')}</th><th>${t('c_err')}</th><th>${t('c_status')}</th></tr></thead><tbody>
-  ${rows.map(r=>`<tr class="click" data-act="open" data-v="${r.id}" tabindex="0"><td><span class="id">${r.id}</span></td><td class="mono">${fmtD(r.ts)}</td><td>${tx(r.city[1])}</td><td>${tx(CMP[r.c][0])}</td><td>${ctas(r.ctas)}</td><td>${fullBar(r.full)}</td>
-  <td>${r.err.length?`<span class="errn">${r.err.length}</span>`:`<span class="err0">${t('none')}</span>`}</td><td>${statusPill(r.st)}</td></tr>`).join('')}</tbody></table>
+  <div class="tw"><table><thead><tr><th>${t('c_id')}</th><th>${t('c_date')}</th><th>${t('c_city')}</th><th>${t('c_comp')}</th><th>${t('c_ctas')}</th><th>${t('c_full')}</th><th>${t('c_err')}</th><th>${t('c_status')}</th><th>${t('c_act')}</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr class="click" data-act="open" data-v="${r.id}" tabindex="0"><td><span class="id">${r.id}</span></td><td class="mono">${fmtD(r.ts)}</td><td>${tx(r.city[1])}</td><td>${cmpL(r.c)}</td><td>${ctas(r.ctas)}</td><td>${fullBar(r.full)}</td>
+  <td>${r.err.length?`<span class="errn">${r.err.length}</span>`:`<span class="err0">${t('none')}</span>`}</td><td>${statusPill(r.st)}</td><td><div class="acts" style="flex-wrap:nowrap"><button class="ib" data-act="editReport" data-v="${r.id}" aria-label="${t('editForm')} ${r.id}" title="${t('editForm')}">${I('pen')}</button>${r.st==='draft'?`<button class="ib bad" data-act="delReport" data-v="${r.id}" aria-label="${t('delete')} ${r.id}" title="${t('delete')}">${I('trash')}</button>`:''}</div></td></tr>`).join('')}</tbody></table>
   ${rows.length?'':`<div class="empty">${t('noRes')}</div>`}</div>
   <div class="pg"><span>${t('showing')} ${L.length?N((S.page-1)*per+1):0}–${N(Math.min(S.page*per,L.length))} ${t('of')} ${N(L.length)}</span><div class="chips">
   <button class="chip" data-act="page" data-v="${Math.max(1,S.page-1)}" aria-label="prev">${I(LANG==='ar'?'fwd':'back','width="14" height="14"')}</button>${pb.join('')}<button class="chip" data-act="page" data-v="${Math.min(pages,S.page+1)}" aria-label="next">${I(LANG==='ar'?'back':'fwd','width="14" height="14"')}</button></div></div></div>`}
-function vReport(){const r=REPORTS.find(x=>x.id===S.rid);const d=detail(r);const secs=sectionsFor(r);
-  const field=f=>{const opt=f.kind==='ctas'?`<select data-fld="${f.el}"><option value="">—</option>${['I','II','III','IV','V'].map(x=>`<option>${x}</option>`).join('')}</select>`:`<input data-fld="${f.el}" type="${f.kind==='time'?'time':'text'}" placeholder="${t('fillPh')}" aria-label="${tx(f.lab)}">`;
-    const rule=r.err.map(e=>RB[e]).find(x=>x.el===f.el);
-    return f.miss?`<div class="fld miss"><small>${tx(f.lab)}<em>${f.el}</em></small><div class="why">${I('alert')}<span>${rule?tx([rule.ar,rule.en]):t('missing')}</span></div>${r.st!=='done'?`<div class="fill">${opt}<button class="btn pri" data-act="fill" data-v="${f.el}">${t('save')}</button></div>`:''}</div>`
-     :`<div class="fld"><small>${tx(f.lab)}<em>${f.el}</em></small><b>${esc(f.val)}</b></div>`};
-  const missBlock=(el)=>{const rule=r.err.map(e=>RB[e]).find(x=>x.el===el);const isU=el==='eMedications.06';return `<div class="fld miss" style="margin-top:10px"><small>${rule?tx([rule.ar,rule.en]):''}<em>${el}</em></small>${r.st!=='done'?`<div class="fill">${isU?`<select data-fld="${el}"><option value="">—</option><option>mg</option><option>mcg</option><option>mL</option></select>`:`<input data-fld="${el}" placeholder="${t('fillPh')}">`}<button class="btn pri" data-act="fill" data-v="${el}">${t('save')}</button></div>`:''}</div>`};
-  const body=s=>{if(s.f)return `<div class="fields">${s.f.map(field).join('')}</div>`;
-    if(s.vit){const keys=[['hr',['النبض','HR'],'eVitals.10'],['sbp',['الانقباضي','SBP'],'eVitals.06'],['dbp',['الانبساطي','DBP'],'eVitals.07'],['rr',['التنفس','RR'],'eVitals.14'],['spo',['SpO₂','SpO₂'],'eVitals.12'],['gcs',['GCS','GCS'],'eVitals.23']];
-      return `<div class="tw"><table><thead><tr><th>${t('vitTime')}</th>${keys.map(k=>`<th>${tx(k[1])} <span class="mono" style="color:var(--mute)">${k[2]}</span></th>`).join('')}</tr></thead><tbody>${d.vt.map((tm,i)=>`<tr><td class="mono">${fmtT(tm)}</td>${keys.map(k=>`<td class="mono">${k[0]==='hr'&&s.missHR?'<span class="errn">—</span>':(d.v(k[0])[i]??'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${s.missHR?missBlock('eVitals.10'):''}`}
-    if(s.meds)return d.meds.length?`<div class="tw"><table><thead><tr><th>${tx(['الدواء','Medication'])} <span class="mono">eMedications.03</span></th><th>${tx(['الجرعة','Dose'])}</th><th>${tx(['الوحدة','Unit'])} <span class="mono">eMedications.06</span></th><th>${tx(['الطريقة','Route'])}</th></tr></thead><tbody>${d.meds.map((m,i)=>`<tr><td>${m[0]}</td><td class="mono">${m[1]}</td><td class="mono">${s.missU&&i===0?'<span class="errn">—</span>':(i===0&&FILLED[r.id+'eMedications.06'])||m[2]}</td><td class="mono">${m[3]}</td></tr>`).join('')}</tbody></table></div>${s.missU?missBlock('eMedications.06'):''}`:`<div class="note">${t('medsNone')}</div>`;
-    if(s.procs)return d.procs.length?`<div class="fields">${d.procs.map((p,i)=>`<div class="fld ${s.missP&&i===0?'miss':''}"><small>${p[0]}<em>eProcedures.03</em></small><b class="mono">${s.missP&&i===0?'—':'SNOMED '+p[1]}</b></div>`).join('')}</div>${s.missP?missBlock('eProcedures.03'):''}`:`<div class="note">${t('procNone')}</div>`;
-    if(s.narr)return s.missN?missBlock('eNarrative.01'):`<div class="narr">${esc(FILLED[r.id+'eNarrative.01']||tx(d.narr))}</div>`};
-  const totF=secs.reduce((a,s)=>a+s.total,0),bad=r.err.length;
+function inlineInput(el){
+  if(el.startsWith('eTimes')||el==='SA.eArrest.01')return `<input data-fld="${el}" type="time" aria-label="${el}">`;
+  const sel=(opts)=>`<select data-fld="${el}" aria-label="${el}"><option value="">—</option>${opts.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('')}</select>`;
+  if(el==='SA.eSituation.01')return sel(ROMAN.map((x,i)=>[i+1,x]));
+  if(el==='eArrest.11')return sel(Object.entries(RHY).map(([k,v])=>[k,tx(v)]));
+  if(el==='eMedications.06')return sel(UNITS.map(u=>[u,u]));
+  if(el==='eSituation.04')return sel(Object.keys(CMP).map(k=>[k,tx(CMP[k][0])]));
+  if(el==='SA.ePatient.01')return `<input data-fld="${el}" inputmode="numeric" maxlength="10" placeholder="1XXXXXXXXX" aria-label="${el}">`;
+  if(el==='eNarrative.01')return `<textarea data-fld="${el}" placeholder="${t('fillPh')}" aria-label="${el}"></textarea>`;
+  return `<input data-fld="${el}" placeholder="${t('fillPh')}" aria-label="${el}">`}
+function vReport(){const r=REPORTS.find(x=>x.id===S.rid);if(!r)return vReports();const m=model(r);const ro=r.st==='done';const bad=new Set(r.err.map(e=>RB[e].el));
+  const missF=(el,lab)=>{const rule=r.err.map(e=>RB[e]).find(x=>x.el===el);return `<div class="fld miss" data-miss="${el}"><small>${lab?tx(lab):tx([rule.ar,rule.en])}<em>${el}</em></small><div class="why">${I('alert')}<span>${tx([rule.ar,rule.en])}</span></div>${ro?'':`<div class="fill">${inlineInput(el)}<button class="btn pri" data-act="fill" data-v="${el}">${t('save')}</button></div>`}</div>`};
+  const fld=(el,lab,val)=>bad.has(el)?missF(el,lab):`<div class="fld"><small>${tx(lab)}<em>${el}</em></small><b>${esc(val===''||val==null?'—':val)}</b></div>`;
+  const tr=isTr(m),arr=m.sit.complaint==='arrest'&&m.arrest;
+  const secs=[
+   {k:'times',ic:'clock',t:['الأوقات','Times'],dom:'eTimes',html:`<div class="fields">${TIMES.map(([k,el,lab])=>fld(el,lab,(['t09','t11','t12'].includes(k)&&!tr)?'—':m.times[k])).join('')}</div>`},
+   {k:'patient',ic:'user',t:['المريض','Patient'],dom:'ePatient',html:`<div class="fields">${fld('ePatient.02',['الاسم','Name'],m.pat.name)}${fld('SA.ePatient.01',['رقم الهوية أو الإقامة','National ID / Iqama'],m.pat.idn)}${fld('ePatient.13',['الجنس','Gender'],m.pat.gender?tx(GEN[m.pat.gender]):'')}${fld('ePatient.15',['العمر','Age'],m.pat.age?`${m.pat.age} ${tx(['سنة','years'])}`:'')}${fld('SA.ePatient.02',['الجنسية','Nationality'],m.pat.nat?tx(NAT[m.pat.nat]):'')}${fld('ePatient.07',['المدينة','City'],cityL(m.pat.city))}</div>`},
+   {k:'situation',ic:'steth',t:['الحالة والفرز','Situation and triage'],dom:'eSituation',html:`<div class="fields">${fld('eSituation.04',['الشكوى الرئيسية','Chief complaint'],m.sit.complaint?cmpL(m.sit.complaint):'')}${fld('eSituation.01',['بدء الأعراض','Symptom onset'],m.sit.onset)}${fld('eSituation.11',['الانطباع الأولي (ICD-10)','Primary impression (ICD-10)'],m.sit.icd)}${fld('SA.eSituation.01',['مستوى CTAS','CTAS level'],m.sit.ctas?ROMAN[m.sit.ctas-1]:'')}</div>`},
+   {k:'vitals',ic:'pulse',t:['العلامات الحيوية','Vitals'],dom:'eVitals',html:`<div class="tw"><table><thead><tr>${VCOLS.map(c=>`<th>${tx(c[1])}${c[2]?` <span class="mono" style="color:var(--mute)">${c[2]}</span>`:''}</th>`).join('')}</tr></thead><tbody>${m.vitals.map(v=>`<tr>${VCOLS.map(c=>`<td class="mono">${c[0]==='hr'&&bad.has('eVitals.10')?'<span class="errn">—</span>':esc(v[c[0]]||'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${bad.has('eVitals.10')?`<div style="margin-top:10px">${missF('eVitals.10',['نبض القلب','Heart rate'])}</div>`:''}`},
+   arr?{k:'arrest',ic:'heart',t:['توقف القلب','Cardiac arrest'],dom:'eArrest',html:`<div class="fields">${fld('eArrest.01',['توقف القلب','Cardiac arrest'],tx(['نعم، قبل وصول الإسعاف','Yes, prior to EMS arrival']))}${fld('eArrest.04',['شاهد التوقف','Witnessed by'],m.arrest.witness?tx(WIT[m.arrest.witness]):'')}${fld('eArrest.03',['محاولة الإنعاش','Resuscitation attempted'],m.arrest.resus?tx(YN[m.arrest.resus]):'')}${fld('eArrest.07',['جهاز AED قبل الوصول','AED prior to EMS'],m.arrest.aed?tx(YN[m.arrest.aed]):'')}${fld('eArrest.11',['النظم الأول','First monitored rhythm'],m.arrest.rhythm?tx(RHY[m.arrest.rhythm]):'')}${fld('eArrest.12',['عودة النبض','Any ROSC'],m.arrest.rosc?tx(YN[m.arrest.rosc]):'')}${m.arrest.rosc==='yes'?fld('SA.eArrest.01',['وقت عودة النبض','ROSC time'],m.arrest.roscT):''}</div>`}:null,
+   {k:'meds',ic:'pill',t:['الأدوية','Medications'],dom:'eMedications',html:m.meds.length?`<div class="tw"><table><thead><tr><th>${tx(['الدواء','Medication'])} <span class="mono">eMedications.03</span></th><th>${tx(['الجرعة','Dose'])}</th><th>${tx(['الوحدة','Unit'])} <span class="mono">eMedications.06</span></th><th>${tx(['الطريقة','Route'])}</th></tr></thead><tbody>${m.meds.map(x=>`<tr><td>${esc(x.drug)}</td><td class="mono">${esc(x.dose||'—')}</td><td class="mono">${x.unit?esc(x.unit):'<span class="errn">—</span>'}</td><td class="mono">${esc(x.route||'—')}</td></tr>`).join('')}</tbody></table></div>${bad.has('eMedications.06')?`<div style="margin-top:10px">${missF('eMedications.06',['وحدة الجرعة','Dose unit'])}</div>`:''}`:`<div class="note">${t('medsNone')}</div>`},
+   {k:'procs',ic:'tool',t:['الإجراءات','Procedures'],dom:'eProcedures',html:m.procs.length?`<div class="fields">${m.procs.map(p=>`<div class="fld ${!p.code?'miss':''}"><small>${esc(p.name)}<em>eProcedures.03</em></small><b class="mono">${p.code?'SNOMED '+esc(p.code):'—'}</b></div>`).join('')}</div>${bad.has('eProcedures.03')?`<div style="margin-top:10px">${missF('eProcedures.03',['رمز الإجراء','Procedure code'])}</div>`:''}`:`<div class="note">${t('procNone')}</div>`},
+   {k:'disp',ic:'hosp',t:['المآل والتسليم','Disposition and handover'],dom:'eDisposition',html:`<div class="fields">${fld('eDisposition.12',['المآل','Disposition'],tx(OUT[m.disp.outcome]))}${fld('eDisposition.01',['الجهة المستقبلة','Destination'],tr?tx(HOSP[+m.disp.hosp]||HOSP[0]):'—')}${fld('SA.eDisposition.01',['المستلم في المستشفى','Receiving clinician'],tr?m.disp.recv:'—')}${fld('eDisposition.17',['طريقة النقل','Transport mode'],tr?tx(MODE[m.disp.mode]):'—')}</div>`},
+   {k:'narr',ic:'pen',t:['وصف الحالة','Narrative'],dom:'eNarrative',html:bad.has('eNarrative.01')?missF('eNarrative.01',['وصف الحالة','Narrative']):`<div class="narr">${esc(narrText(m))}</div>`}].filter(Boolean);
+  secs.forEach(s=>s.bad=(SECOF[s.k]||[]).some(el=>bad.has(el)));
+  const nF=8+6+4+m.vitals.length*6+(arr?7:0)+m.meds.length*4+m.procs.length+4+1;
+  const d=r.feat?detail(r):null;
   const ai=r.feat&&r.err.includes('R01')&&!S.aiHide?`<div class="ai"><div class="t">${I('spark')}${t('aiT')}</div><p>${LANG==='ar'?'الوصف يذكر: ':'The narrative says: '}<q>${LANG==='ar'?'عادت الدورة الدموية بعد الصدمة الثانية '+fmtT(d.rosc):'ROSC after the second shock at '+fmtT(d.rosc)}</q><br>${LANG==='ar'?'إضافة: ':'Add: '}<span class="mono">SA.eArrest.01 = ${fmtT(d.rosc)}</span></p><div class="acts"><button class="btn pri" data-act="aiOk">${t('aiAccept')}</button><button class="btn" data-act="aiNo">${t('aiIgnore')}</button></div><div class="note" style="margin-top:8px">${I('lock')}${t('aiNote')}</div></div>`:'';
-  const act=r.st==='done'?(S.amendOpen?`<div style="min-width:260px"><textarea id="reason" placeholder="${t('reasonPh')}"></textarea><div class="acts" style="margin-top:6px"><button class="btn pri" data-act="amendGo">${I('unlock')}${t('openAmend')}</button><button class="btn" data-act="amendX">${t('cancel')}</button></div></div>`:`<button class="btn" data-act="amend">${I('unlock')}${t('amend')}</button>`)
-    :`<button class="btn" data-act="ret">${I('ret')}${t('returnCrew')}</button><button class="btn pri" data-act="lock">${I('lock')}${t('lockSign')}</button>`;
+  const act=ro?(S.amendOpen?`<div style="min-width:260px"><textarea id="reason" placeholder="${t('reasonPh')}"></textarea><div class="acts" style="margin-top:6px"><button class="btn pri" data-act="amendGo">${I('unlock')}${t('openAmend')}</button><button class="btn" data-act="amendX">${t('cancel')}</button></div></div>`:`<button class="btn" data-act="amend">${I('unlock')}${t('amend')}</button>`)
+    :`<button class="btn" data-act="editReport" data-v="${r.id}">${I('pen')}${t('editForm')}</button><button class="btn" data-act="ret">${I('ret')}${t('returnCrew')}</button><button class="btn pri" data-act="lock">${I('lock')}${t('lockSign')}</button>`;
+  const resp=mins(m.times.t06)!=null&&mins(m.times.t01)!=null?mins(m.times.t06)-mins(m.times.t01):null;
   return `<div class="card fade"><div class="rh"><div><button class="btn" data-act="nav" data-v="reports" style="margin-bottom:10px">${I(LANG==='ar'?'fwd':'back')}${t('back')}</button><h2>${r.id}</h2>
-  <div class="meta">${statusPill(r.st)}${ctas(r.ctas)}<span>${tx(CMP[r.c][0])} · ${tx(r.city[1])} · <span class="mono">${fmtD(r.ts)}</span></span><span>· ${t('unit')} <span class="mono">${d.unit}</span> · ${t('crew')} <span class="mono">${d.crew.join(', ')}</span></span></div></div>
+  <div class="meta">${statusPill(r.st)}${ctas(r.ctas)}<span>${cmpL(r.c)} · ${tx(r.city[1])} · <span class="mono">${fmtD(r.ts)}</span></span><span>· ${t('unit')} <span class="mono">${esc(m.unit)}</span> · ${t('crew')} <span class="mono">${esc(m.crew)}</span></span></div></div>
   <div><div class="acts">${act}</div>${S.msg?`<div class="msg ${S.msg[1]}">${S.msg[0]}</div>`:''}</div></div>
-  <div class="kp" style="margin-top:14px"><div class="k ${r.full>=90?'good':r.full>=75?'warn':'bad'}"><small>${t('c_full')}</small><b>${r.full}%</b></div><div class="k ${bad?'bad':'good'}"><small>${t('c_err')}</small><b>${bad}</b></div><div class="k"><small>${tx(['الحقول في التقرير','Fields in report'])}</small><b>${totF}</b></div><div class="k"><small>${tx(['زمن الاستجابة','Response time'])}</small><b>${Math.round((d.tt[3]-d.tt[0])/60000)} <span style="font-size:14px">${tx(['دقيقة','min'])}</span></b></div></div></div>
+  <div class="kp" style="margin-top:14px"><div class="k ${r.full>=90?'good':r.full>=75?'warn':'bad'}"><small>${t('c_full')}</small><b>${r.full}%</b></div><div class="k ${r.err.length?'bad':'good'}"><small>${t('c_err')}</small><b>${r.err.length}</b></div><div class="k"><small>${tx(['الحقول في التقرير','Fields in report'])}</small><b>${nF}</b></div><div class="k"><small>${tx(['زمن الاستجابة','Response time'])}</small><b>${resp==null?'—':resp} <span style="font-size:14px">${tx(['دقيقة','min'])}</span></b></div></div></div>
   <div class="rgrid"><nav class="card toc" aria-label="${t('sections')}">${secs.map(s=>`<button data-act="jump" data-v="${s.k}" class="${s.bad?'badsec':''}"><span>${tx(s.t)}</span><span class="c">${s.bad?I('alert','width="14" height="14"'):`<span style="color:var(--good)">${I('check','width="14" height="14"')}</span>`}</span></button>`).join('')}</nav>
-  <div>${secs.map(s=>`<section class="card sec" id="sec-${s.k}"><div class="sech"><h3>${I(s.ic)}${tx(s.t)}</h3><span class="dom">${s.dom}</span></div>${body(s)}</section>`).join('')}</div>
+  <div>${secs.map(s=>`<section class="card sec" id="sec-${s.k}"><div class="sech"><h3>${I(s.ic)}${tx(s.t)}</h3><span class="dom">${s.dom}</span></div>${s.html}</section>`).join('')}</div>
   <aside class="card vcol" style="position:sticky;top:16px"><h2>${t('vthis')}</h2><p class="sub" style="margin-bottom:12px">NEMSIS v3.5 · ${tx(['الملف السعودي','Saudi profile'])}</p>
-  ${bad?`<div class="vrow">${r.err.map(e=>{const x=RB[e];return `<button class="vitem" data-act="jumpEl" data-v="${x.el}">${I('alert')}<div><em>${x.el} · ${t('ty_'+x.type)}</em><b>${tx([x.ar,x.en])}</b></div></button>`}).join('')}</div>`:`<div class="okbox">${I('check','width="18" height="18"')}${t('vok')}</div>`}${ai}</aside></div>`}
+  ${r.err.length?`<div class="vrow">${r.err.map(e=>{const x=RB[e];return `<button class="vitem" data-act="jumpEl" data-v="${x.el}">${I('alert')}<div><em>${x.el} · ${t('ty_'+x.type)}</em><b>${tx([x.ar,x.en])}</b></div></button>`}).join('')}</div>`:`<div class="okbox">${I('check','width="18" height="18"')}${t('vok')}</div>`}${ai}</aside></div>`}
+/* ---------- data entry ---------- */
+function formFrom(r){const m=clone(model(r));m.narr=narrText(m);return m}
+function vEntry(){if(!S.form)S.form=blankModel();const f=S.form,r=S.formId&&REPORTS.find(x=>x.id===S.formId),st=r?r.st:'new',lock=st==='done';
+  const inp=(p,lab,el,o={})=>{const v=getP(f,p)??'';const opts=o.opts?`<select data-p="${p}" ${o.re?'data-re="1"':''} aria-label="${esc(tx(lab))}"><option value="">—</option>${o.opts.map(([val,l])=>`<option value="${val}" ${String(v)===String(val)?'selected':''}>${esc(l)}</option>`).join('')}</select>`:null;
+    const ctrl=opts||(o.area?`<textarea data-p="${p}" rows="5" placeholder="${esc(o.ph||'')}" aria-label="${esc(tx(lab))}">${esc(v)}</textarea>`:`<input data-p="${p}" type="${o.type||'text'}" value="${esc(v)}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.list?`list="${o.list}"`:''} ${o.num?'inputmode="numeric"':''} ${o.max?`maxlength="${o.max}"`:''} aria-label="${esc(tx(lab))}">`);
+    return `<div class="in ${o.wide?'wide':''}"><label>${tx(lab)}${el?`<em>${el}</em>`:''}</label>${ctrl}</div>`};
+  const card=(ic,title,dom,body,extra='')=>`<section class="card"><div class="sech"><h3>${I(ic)}${tx(title)}</h3><span class="acts">${extra}${dom?`<span class="dom">${dom}</span>`:''}</span></div>${body}</section>`;
+  const addBtn=k=>`<button class="btn" data-act="addRow" data-v="${k}">${I('plus')}${t('addRow')}</button>`;
+  const delBtn=p=>`<button class="ib bad" data-act="delRow" data-v="${p}" aria-label="${t('delRow')}">${I('x')}</button>`;
+  const cell=(p,o={})=>{const v=getP(f,p)??'';return o.opts?`<select data-p="${p}" aria-label="${p}"><option value="">—</option>${o.opts.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`:`<input data-p="${p}" value="${esc(v)}" type="${o.type||'text'}" ${o.list?`list="${o.list}"`:''} ${o.num?'inputmode="numeric"':''} aria-label="${p}">`};
+  const tr=isTr(f),arr=f.sit.complaint==='arrest';
+  const head=`<div class="card fade"><div class="rh"><div><h2 style="font-family:var(--f)">${r?`${t('editing')} <span class="mono">${r.id}</span>`:t('newReport')}</h2><div class="meta">${r?statusPill(st):`<span class="pill p-mute">${t('notSaved')}</span>`}<span>${t('entryHint')}</span></div></div>
+   <div class="acts"><label class="search" style="min-width:230px">${I('search')}<input id="openId" list="ids" placeholder="${t('openPh')}" aria-label="${t('openPh')}"></label><button class="btn" data-act="openForm">${t('open')}</button><button class="btn pri" data-act="newReport">${I('plus')}${t('newReport')}</button></div></div>
+   <datalist id="ids">${REPORTS.slice(0,200).map(x=>`<option value="${x.id}">`).join('')}</datalist><datalist id="drugs">${DRUGS.map(x=>`<option value="${x}">`).join('')}</datalist><datalist id="procs">${Object.keys(PROCS).map(x=>`<option value="${x}">`).join('')}</datalist></div>`;
+  const lockBan=lock?`<div class="lockban">${I('lock','width="18" height="18"')}<div style="flex:1"><b>${t('lockedForm')}</b><div style="font-size:12.5px;margin:2px 0 8px">${t('lockedForm_s')}</div><textarea id="ureason" placeholder="${t('reasonPh')}"></textarea><div class="acts" style="margin-top:8px"><button class="btn pri" data-act="unlockForm">${I('unlock')}${t('openAmend')}</button></div>${S.emsg&&S.emsg[2]==='lock'?`<div class="msg ${S.emsg[1]}">${S.emsg[0]}</div>`:''}</div></div>`:'';
+  const body=`<fieldset ${lock?'disabled':''} class="estack">
+   ${card('doc',['بيانات البلاغ','Incident'],'eResponse',`<div class="frm">${inp('date',['تاريخ البلاغ','Incident date'],'',{type:'date'})}${inp('pat.city',['المدينة','City'],'ePatient.07',{opts:CITY.map(c=>[c[0],tx(c[1])])})}${inp('unit',['الوحدة','Unit'],'eResponse.13',{ph:'AMB-RUH-01'})}${inp('crew',['الطاقم','Crew'],'eCrew.01',{ph:'EMS-USER-214'})}</div>`)}
+   ${card('clock',['الأوقات','Times'],'eTimes',`<div class="frm">${TIMES.map(([k,el,lab])=>inp('times.'+k,lab,el,{type:'time'})).join('')}</div>`)}
+   ${card('user',['المريض','Patient'],'ePatient',`<div class="frm">${inp('pat.name',['الاسم','Name'],'ePatient.02')}${inp('pat.idn',['رقم الهوية أو الإقامة','National ID / Iqama'],'SA.ePatient.01',{ph:'1XXXXXXXXX',num:1,max:10})}${inp('pat.gender',['الجنس','Gender'],'ePatient.13',{opts:Object.entries(GEN).map(([k,v])=>[k,tx(v)])})}${inp('pat.age',['العمر (سنة)','Age (years)'],'ePatient.15',{type:'number'})}${inp('pat.nat',['الجنسية','Nationality'],'SA.ePatient.02',{opts:Object.entries(NAT).map(([k,v])=>[k,tx(v)])})}</div>`)}
+   ${card('steth',['الحالة والفرز','Situation and triage'],'eSituation',`<div class="frm">${inp('sit.complaint',['الشكوى الرئيسية','Chief complaint'],'eSituation.04',{opts:Object.keys(CMP).map(k=>[k,tx(CMP[k][0])]),re:1})}${inp('sit.onset',['بدء الأعراض','Symptom onset'],'eSituation.01',{type:'time'})}${inp('sit.icd',['الانطباع الأولي (ICD-10)','Primary impression (ICD-10)'],'eSituation.11',{ph:'I46.9'})}${inp('sit.ctas',['مستوى CTAS','CTAS level'],'SA.eSituation.01',{opts:ROMAN.map((x,i)=>[i+1,x])})}</div>`)}
+   ${card('pulse',['العلامات الحيوية','Vitals'],'eVitals',`<div class="tw"><table class="rt"><thead><tr>${VCOLS.map(c=>`<th>${tx(c[1])}</th>`).join('')}<th></th></tr></thead><tbody>${f.vitals.map((v,i)=>`<tr>${VCOLS.map(c=>`<td>${cell(`vitals.${i}.${c[0]}`,c[0]==='t'?{type:'time'}:{num:1})}</td>`).join('')}<td>${delBtn('vitals.'+i)}</td></tr>`).join('')}</tbody></table></div>`,addBtn('vitals'))}
+   ${arr?card('heart',['توقف القلب','Cardiac arrest'],'eArrest',`<div class="frm">${inp('arrest.witness',['شاهد التوقف','Witnessed by'],'eArrest.04',{opts:Object.entries(WIT).map(([k,v])=>[k,tx(v)])})}${inp('arrest.resus',['محاولة الإنعاش','Resuscitation attempted'],'eArrest.03',{opts:Object.entries(YN).map(([k,v])=>[k,tx(v)])})}${inp('arrest.aed',['جهاز AED قبل الوصول','AED prior to EMS'],'eArrest.07',{opts:Object.entries(YN).map(([k,v])=>[k,tx(v)])})}${inp('arrest.rhythm',['النظم الأول','First monitored rhythm'],'eArrest.11',{opts:Object.entries(RHY).map(([k,v])=>[k,tx(v)])})}${inp('arrest.rosc',['عودة النبض','Any ROSC'],'eArrest.12',{opts:Object.entries(YN).map(([k,v])=>[k,tx(v)]),re:1})}${f.arrest&&f.arrest.rosc==='yes'?inp('arrest.roscT',['وقت عودة النبض','ROSC time'],'SA.eArrest.01',{type:'time'}):''}</div>`):''}
+   ${card('pill',['الأدوية','Medications'],'eMedications',f.meds.length?`<div class="tw"><table class="rt"><thead><tr><th>${tx(['الدواء','Medication'])}</th><th>${tx(['الجرعة','Dose'])}</th><th>${tx(['الوحدة','Unit'])}</th><th>${tx(['الطريقة','Route'])}</th><th></th></tr></thead><tbody>${f.meds.map((x,i)=>`<tr><td>${cell(`meds.${i}.drug`,{list:'drugs'})}</td><td>${cell(`meds.${i}.dose`,{num:1})}</td><td>${cell(`meds.${i}.unit`,{opts:UNITS})}</td><td>${cell(`meds.${i}.route`,{opts:ROUTES})}</td><td>${delBtn('meds.'+i)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="note">${t('medsNone')}</div>`,addBtn('meds'))}
+   ${card('tool',['الإجراءات','Procedures'],'eProcedures',f.procs.length?`<div class="tw"><table class="rt"><thead><tr><th>${tx(['الإجراء','Procedure'])}</th><th>SNOMED CT</th><th></th></tr></thead><tbody>${f.procs.map((x,i)=>`<tr><td>${cell(`procs.${i}.name`,{list:'procs'})}</td><td>${cell(`procs.${i}.code`,{num:1})}</td><td>${delBtn('procs.'+i)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="note">${t('procNone')}</div>`,addBtn('procs'))}
+   ${card('hosp',['المآل والتسليم','Disposition and handover'],'eDisposition',`<div class="frm">${inp('disp.outcome',['المآل','Disposition'],'eDisposition.12',{opts:Object.entries(OUT).map(([k,v])=>[k,tx(v)]),re:1})}${tr?inp('disp.hosp',['الجهة المستقبلة','Destination'],'eDisposition.01',{opts:HOSP.map((h,i)=>[i,tx(h)])})+inp('disp.recv',['المستلم في المستشفى','Receiving clinician'],'SA.eDisposition.01')+inp('disp.mode',['طريقة النقل','Transport mode'],'eDisposition.17',{opts:Object.entries(MODE).map(([k,v])=>[k,tx(v)])}):''}</div>`)}
+   ${card('pen',['وصف الحالة','Narrative'],'eNarrative',`<div class="frm">${inp('narr',['ما حدث بالتفصيل','What happened, in detail'],'eNarrative.01',{area:1,wide:1,ph:t('narrPh')})}</div>`)}</fieldset>`;
+  return `${head}<div class="egrid"><div class="estack">${lockBan}${body}</div><aside class="card eside" id="eside">${sideHtml()}</aside></div>`}
+function sideHtml(){const f=S.form,errs=validate(f),r=S.formId&&REPORTS.find(x=>x.id===S.formId),st=r?r.st:'new',full=r&&!changedCount(formFrom(r),f)?r.full:completeness(errs);
+  const canDel=!r||st==='draft';
+  return `<h2>${t('liveCheck')}</h2><p class="sub">${t('liveCheck_s')}</p>
+  <div class="bar" style="margin:12px 0 4px"><i><b style="width:${full}%;background:${full>=90?'var(--good)':full>=75?'var(--warn)':'var(--bad)'}"></b></i><span>${full}%</span></div>
+  ${errs.length?`<div class="vrow" style="margin-top:8px">${errs.map(e=>{const x=RB[e];return `<button class="vitem" data-act="focusEl" data-v="${x.el}">${I('alert')}<div><em>${x.el} · ${t('ty_'+x.type)}</em><b>${tx([x.ar,x.en])}</b></div></button>`}).join('')}</div>`:`<div class="okbox" style="margin-top:8px">${I('check','width="18" height="18"')}${t('vok')}</div>`}
+  ${st==='done'?'':`<div class="acts" style="margin-top:14px"><button class="btn" data-act="saveDraft">${I('doc')}${st==='amend'?t('saveChanges'):t('saveDraft')}</button><button class="btn pri" data-act="saveLock">${I('lock')}${t('saveLock')}</button></div>`}
+  ${S.emsg&&S.emsg[2]!=='lock'?`<div class="msg ${S.emsg[1]}">${S.emsg[0]}</div>`:''}
+  ${S.delOpen?`<div class="confirm" style="margin-top:12px"><b>${t('delQ')}</b><div style="font-size:12.5px;margin:4px 0 8px">${r?`<span class="mono">${r.id}</span> · `:''}${t('delQ_s')}</div><textarea id="dreason" placeholder="${t('delReason')}"></textarea><div class="acts" style="margin-top:8px"><button class="btn good" style="background:var(--bad)" data-act="doDelete">${I('trash')}${t('delConfirm')}</button><button class="btn" data-act="cancelDelete">${t('cancel')}</button></div></div>`
+   :`<div class="acts" style="margin-top:10px">${canDel?`<button class="btn bad" data-act="askDelete">${I('trash')}${r?t('delete'):t('discard')}</button>`:`<span class="note">${I('lock')}${t('noDelete')}</span>`}${r?`<button class="btn" data-act="open" data-v="${r.id}">${I('doc')}${t('viewReport')}</button>`:''}</div>`}
+  <div class="note" style="margin-top:12px">${I('hist')}${t('savedLocal')} <button class="chip" style="padding:2px 8px" data-act="resetData">${t('resetData')}</button></div>`}
+function markInvalid(){const f=S.form,errs=validate(f),bad=new Set();
+  errs.forEach(e=>{const el=RB[e].el;if(EL2P[el])bad.add(EL2P[el]);if(e==='R08')f.vitals.forEach((v,i)=>bad.add(`vitals.${i}.hr`));if(e==='R04')f.meds.forEach((x,i)=>{if(x.drug&&!x.unit)bad.add(`meds.${i}.unit`)});if(e==='R12')f.procs.forEach((x,i)=>{if(x.name&&!x.code)bad.add(`procs.${i}.code`)})});
+  document.querySelectorAll('[data-p]').forEach(n=>n.classList.toggle('inv',bad.has(n.dataset.p)))}
+function renderSide(){const s=document.getElementById('eside');if(s)s.innerHTML=sideHtml();markInvalid()}
+function changedCount(a,b){let n=0;const walk=(x,y)=>{if(x&&typeof x==='object'||y&&typeof y==='object'){const ks=new Set([...Object.keys(x||{}),...Object.keys(y||{})]);ks.forEach(k=>walk((x||{})[k],(y||{})[k]))}else if(String(x??'')!==String(y??''))n++};walk(a,b);return n}
+function commitForm(lockIt){const f=clone(S.form),errs=validate(f);
+  if(lockIt&&errs.length){S.emsg=[`${t('needFix')} (${errs.length})`,'bad'];renderSide();return}
+  let r=S.formId&&REPORTS.find(x=>x.id===S.formId);
+  if(!r){const seq=Math.max(...REPORTS.map(x=>+x.id.slice(-6)))+1;const id=`PCR-${f.pat.city||'RUH'}-2026-${String(seq).padStart(6,'0')}`;
+    r={id,ts:0,seed:seq*7919,st:'draft',err:[],city:CITY[0],c:'',ctas:0,tr:true,created:true,data:f};REPORTS.unshift(r);audit('create',id)}
+  else{const n=changedCount(r.data?r.data:formFrom(r),f);r.data=f;if(n)audit('edit',r.id,{changed:n})}
+  if(!r.data)r.data=f;sync(r);r.touched=true;
+  if(lockIt){if(r.st!=='amend')r.st='done';audit('lock',r.id)}
+  REPORTS.sort((a,b)=>b.ts-a.ts);persist();S.formId=r.id;S.emsg=null;
+  toast(lockIt?t('locked'):t('savedDraft'));go('report',{rid:r.id})}
 function vValid(){const pass=REPORTS.length-errCount();const rows=RULES.map(x=>({...x,c:ruleCount(x.id)})).sort((a,b)=>b.c-a.c);const max=rows[0].c;
   const bt={};rows.forEach(x=>bt[x.type]=(bt[x.type]||0)+x.c);const bmax=Math.max(...Object.values(bt));
   return `<div class="kp"><div class="k good"><small>${t('v_k1')}</small><b>${N(pass)}</b><span>${(pass/REPORTS.length*100).toFixed(1)}% ${t('of')} ${N(REPORTS.length)}</span></div><div class="k bad"><small>${t('v_k2')}</small><b>${N(errCount())}</b><span>${t('k_draft')}: ${N(REPORTS.filter(r=>r.err.length&&r.st==='draft').length)}</span></div>
@@ -381,59 +517,79 @@ function vDict(){const L=DICT.filter(x=>(S.dsec==='all'||x[0].replace('SA.','').
   ${L.map(x=>`<tr><td><span class="mono" style="font-weight:700">${x[0]}</span></td><td>${tx(x[1])}</td><td>${x[2]==='S'?`<span class="pill p-vio">${tx(['سعودي','Saudi'])}</span>`:'<span class="pill p-mute">NEMSIS</span>'}</td><td>${tyPill(x[3])}</td>
   <td>${x[4]?`<span class="mono">${x[4]}</span>`:'<span class="errn">—</span>'}</td><td><span class="pill ${x[5]==='direct'?'p-good':x[5]==='derived'?'p-warn':'p-bad'}">${t('m_'+x[5])}</span></td><td style="color:var(--soft);font-size:12.5px">${x[6]?tx(x[6]):'—'}</td></tr>`).join('')}</tbody></table>${L.length?'':`<div class="empty">${t('noRes')}</div>`}</div>
   <div class="pg"><span>${t('d_note')} · ${L.length} ${t('of')} ${tot}</span></div></div>`}
-function vAudit(){const types=['all','create','edit','lock','amend','return','ai','export'];const L=AUDIT.filter(e=>S.af==='all'||e.type===S.af).sort((a,b)=>b.ts-a.ts);
-  const col={create:['p-mute','doc'],edit:['p-warn','pen'],lock:['p-good','lock'],amend:['p-vio','unlock'],return:['p-bad','ret'],ai:['p-vio','spark'],export:['p-good','up']};
+function vAudit(){const types=['all','create','edit','lock','amend','return','delete','ai','export'];const L=AUDIT.filter(e=>S.af==='all'||e.type===S.af).sort((a,b)=>b.ts-a.ts);
+  const col={delete:['p-bad','trash'],create:['p-mute','doc'],edit:['p-warn','pen'],lock:['p-good','lock'],amend:['p-vio','unlock'],return:['p-bad','ret'],ai:['p-vio','spark'],export:['p-good','up']};
   const am=AUDIT.filter(e=>e.type==='amend');
   return `<div class="kp"><div class="k"><small>${t('a_k1')}</small><b>${AUDIT.length}</b><span>${tx(['آخر 3 ساعات','Last 3 hours'])}</span></div><div class="k vio"><small>${t('a_k2')}</small><b>${am.length}</b><span>${tx(['كل تعديل بسبب مكتوب','Each with a written reason'])}</span></div>
   <div class="k good"><small>${t('a_k3')}</small><b>${am.length?Math.round(am.filter(e=>e.reason).length/am.length*100):100}%</b><span>${tx(['إلزامي عند فتح تقرير مقفل','Required to reopen a locked report'])}</span></div><div class="k"><small>${t('a_k4')}</small><b>${AUDIT.filter(e=>e.type==='ai').length}</b><span>${tx(['بموافقة المراجع','Approved by a reviewer'])}</span></div></div>
   <div class="card fade"><div class="hd"><div><h2>${t('a_t')}</h2><p class="sub">${t('a_s')}</p></div><div class="chips">${types.map(x=>`<button class="chip ${S.af===x?'on':''}" data-act="af" data-v="${x}">${t('a_'+x)}</button>`).join('')}</div></div>
   <div class="tl">${L.map(e=>`<div class="ev fade"><div class="when">${fmtD(e.ts)}</div><div class="dot pill ${col[e.type][0]}" style="padding:0">${I(col[e.type][1])}</div><div class="body"><div class="l1"><b>${t('a_'+e.type)}</b>${e.rid.startsWith('PCR')?`<button class="id" style="border:0;background:none;padding:0" data-act="open" data-v="${e.rid}">${e.rid}</button>`:`<span class="mono">${e.rid}</span>`}<span style="color:var(--mute)">·</span><span class="mono" style="color:var(--soft)">${e.user}</span></div>
   ${e.fld?`<div class="chg"><span class="mono" style="color:var(--soft)">${e.fld}</span>${e.from?`<s class="mono">${esc(e.from)}</s>`:`<s>${tx(['فارغ','empty'])}</s>`}<span>${I(LANG==='ar'?'back':'fwd','width="12" height="12"')}</span><ins class="mono">${esc(e.to)}</ins></div>`:''}
-  ${e.reason?`<div class="l2"><b>${t('a_reason')}:</b> ${tx(e.reason)}</div>`:''}${e.n?`<div class="l2">${N(e.n)} ${tx(['تقرير','reports'])}${e.prep?' · '+tx(['تجهيز الملف','File prepared']):' · NEMSIS v3.5 XML'}</div>`:''}</div></div>`).join('')}${L.length?'':`<div class="empty">${t('noRes')}</div>`}</div></div>`}
+  ${e.changed?`<div class="l2">${e.changed} ${t('changed')}</div>`:''}${e.reason?`<div class="l2"><b>${t('a_reason')}:</b> ${tx(e.reason)}</div>`:''}${e.n?`<div class="l2">${N(e.n)} ${tx(['تقرير','reports'])}${e.prep?' · '+tx(['تجهيز الملف','File prepared']):' · NEMSIS v3.5 XML'}</div>`:''}</div></div>`).join('')}${L.length?'':`<div class="empty">${t('noRes')}</div>`}</div></div>`}
 /* ---------- shell ---------- */
-const NAV=[['g_work',[['reports','list'],['report','doc']]],['g_comp',[['valid','shield'],['export','up'],['dict','book'],['audit','hist']]]];
-const TITLES={reports:['nav_reports',['كل تقارير رعاية المريض من Wave، بحالتها واكتمالها','Every patient care report from Wave, with status and completeness']],report:['nav_report',['تقرير ePCR مقسم حسب أقسام NEMSIS v3.5','An ePCR report organised by NEMSIS v3.5 sections']],valid:['nav_valid',['أين تفشل التقارير، ولماذا','Where reports fail, and why']],export:['nav_export',['إرسال التقارير المكتملة بصيغة NEMSIS v3.5','Sending completed reports in NEMSIS v3.5 format']],dict:['nav_dict',['ربط كل عنصر بمصدره في Wave','Mapping every element to its Wave source']],audit:['nav_audit',['من غيّر ماذا، ومتى، ولماذا','Who changed what, when and why']]};
+const NAV=[['g_work',[['reports','list'],['report','doc'],['entry','pen']]],['g_comp',[['valid','shield'],['export','up'],['dict','book'],['audit','hist']]]];
+const TITLES={entry:['nav_entry',['أدخل تقريراً جديداً أو عدّل تقريراً موجوداً','Create a new report or edit an existing one']],reports:['nav_reports',['كل تقارير رعاية المريض من Wave، بحالتها واكتمالها','Every patient care report from Wave, with status and completeness']],report:['nav_report',['تقرير ePCR مقسم حسب أقسام NEMSIS v3.5','An ePCR report organised by NEMSIS v3.5 sections']],valid:['nav_valid',['أين تفشل التقارير، ولماذا','Where reports fail, and why']],export:['nav_export',['إرسال التقارير المكتملة بصيغة NEMSIS v3.5','Sending completed reports in NEMSIS v3.5 format']],dict:['nav_dict',['ربط كل عنصر بمصدره في Wave','Mapping every element to its Wave source']],audit:['nav_audit',['من غيّر ماذا، ومتى، ولماذا','Who changed what, when and why']]};
 function render(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';document.documentElement.classList.toggle('dark',THEME==='dark');
   const dr=REPORTS.filter(r=>r.st==='draft'&&r.err.length).length;
-  const view={reports:vReports,report:vReport,valid:vValid,export:vExport,dict:vDict,audit:vAudit}[S.view]();
+  const view={entry:vEntry,reports:vReports,report:vReport,valid:vValid,export:vExport,dict:vDict,audit:vAudit}[S.view]();
   document.getElementById('app').innerHTML=`<aside class="side"><a class="brand" href="../" aria-label="WaveTech EMS"><img src="img/wtmark.png" alt=""><span><b>WaveTech</b><small>ePCR · NEMSIS</small></span></a>
   <div class="navs">${NAV.map(g=>`<div class="navh">${t(g[0])}</div>${g[1].map(([k,ic])=>`<button class="nav ${S.view===k?'on':''}" data-act="nav" data-v="${k}">${I(ic)}<span>${t('nav_'+k)}</span>${k==='reports'?`<span class="cnt">${dr}</span>`:''}${k==='valid'?`<span class="cnt">${N(errCount())}</span>`:''}</button>`).join('')}`).join('')}</div>
   <div class="sidefoot"><div class="tg" role="group" aria-label="language"><button class="${LANG==='ar'?'on':''}" data-act="lang" data-v="ar">عربي</button><button class="${LANG==='en'?'on':''}" data-act="lang" data-v="en">English</button></div>
   <div class="tg" role="group" aria-label="theme"><button class="${THEME==='light'?'on':''}" data-act="theme" data-v="light">${tx(['فاتح','Light'])}</button><button class="${THEME==='dark'?'on':''}" data-act="theme" data-v="dark">${tx(['داكن','Dark'])}</button></div><div class="src"><i></i>${t('src')}</div></div></aside>
   <main class="main"><div class="top"><div><h1>${t(TITLES[S.view][0])}</h1><p>${tx(TITLES[S.view][1])} · ${t('sub')}</p></div></div>${view}<div class="foot">${t('foot')}</div></main>`;
-  document.title=`WaveTech · ${t(TITLES[S.view][0])}`}
+  document.title=`WaveTech · ${t(TITLES[S.view][0])}`;if(S.view==='entry')markInvalid()}
 function audit(type,rid,extra){AUDIT.push(Object.assign({ts:Date.UTC(2026,10,18,5,31)+AUDIT.filter(e=>e.live).length*60000,type,user:'QA-USER-07',rid,live:true},extra||{}))}
-function fixField(r,el,val){const rule=r.err.find(e=>RB[e].el===el);FILLED[r.id+el]=val;if(rule){r.err=r.err.filter(e=>e!==rule)}setFull(r)}
+function fixField(r,el,val){const m=r.data?r.data:clone(model(r));SET[el](m,val);r.data=m;sync(r);r.touched=true;persist()}
+function keepScroll(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;const r=REPORTS.find(x=>x.id===S.rid);
-  switch(a){case'nav':go(v);break;case'open':go('report',{rid:v,aiHide:false});break;case'flt':S.flt=v;S.page=1;render();break;case'sort':S.sort=v;S.page=1;render();break;case'page':S.page=+v;render();break;
+  switch(a){case'nav':if(v==='entry'&&!S.form){S.form=blankModel();S.formId=null}go(v);break;case'open':go('report',{rid:v,aiHide:false});break;case'flt':S.flt=v;S.page=1;render();break;case'sort':S.sort=v;S.page=1;render();break;case'page':S.page=+v;render();break;
   case'clearRule':S.rule=null;render();break;case'byRuleAll':go('reports',{rule:null,flt:'err',page:1,q:'',sort:'err'});break;case'byRule':go('reports',{rule:v,flt:'all',page:1,q:'',sort:'new'});break;
   case'lang':LANG=v;try{localStorage.setItem('epcr-lang',v)}catch(x){}render();break;case'theme':THEME=v;try{localStorage.setItem('epcr-theme',v)}catch(x){}render();break;
   case'jump':document.getElementById('sec-'+v)?.scrollIntoView({behavior:'smooth',block:'start'});break;
-  case'jumpEl':{const f=document.querySelector(`[data-fld="${v}"]`);if(f){f.closest('.card').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>f.focus({preventScroll:true}),400)}break}
-  case'fill':{const inp=document.querySelector(`[data-fld="${v}"]`);const val=inp&&inp.value.trim();if(!val){S.msg=[t('fillPh'),'bad'];inp&&inp.focus();render();break}fixField(r,v,val);audit('edit',r.id,{fld:v,from:'',to:val});S.msg=[t('saved'),'good'];render();toast(t('saved'));break}
-  case'aiOk':{const d=detail(r);fixField(r,'SA.eArrest.01',fmtT(d.rosc));audit('ai',r.id,{fld:'SA.eArrest.01',from:'',to:fmtT(d.rosc)});S.msg=[t('aiDone'),'good'];render();toast(t('aiDone'));break}
+  case'jumpEl':{const f=document.querySelector(`[data-fld="${v}"]`)||document.querySelector(`[data-miss="${v}"]`);if(f){(f.closest('.card')||f).scrollIntoView({behavior:'smooth',block:'center'});if(f.focus)setTimeout(()=>f.focus({preventScroll:true}),400)}break}
+  case'fill':{const inp=document.querySelector(`[data-fld="${v}"]`);const val=inp&&inp.value.trim();if(!val){S.msg=[t('fillPh'),'bad'];render();document.querySelector(`[data-fld="${v}"]`)?.focus();break}
+    const before=r.err.length;fixField(r,v,val);audit('edit',r.id,{fld:v,from:'',to:val});persist();S.msg=r.err.length<before?[t('saved'),'good']:[t('stillBad'),'bad'];keepScroll(render);toast(S.msg[0]);break}
+  case'aiOk':{const d=detail(r);fixField(r,'SA.eArrest.01',fmtT(d.rosc));audit('ai',r.id,{fld:'SA.eArrest.01',from:'',to:fmtT(d.rosc)});persist();S.msg=[t('aiDone'),'good'];keepScroll(render);toast(t('aiDone'));break}
   case'aiNo':S.aiHide=true;render();break;
-  case'lock':if(r.err.length){S.msg=[`${t('needFix')} (${r.err.length})`,'bad'];render()}else{r.st='done';setFull(r);audit('lock',r.id);S.msg=[t('locked'),'good'];render();toast(t('locked'))}break;
-  case'ret':audit('return',r.id,{reason:[r.err.length?r.err.map(e=>RB[e].ar).join('، '):'مراجعة','‎'+(r.err.length?r.err.map(e=>RB[e].en).join(', '):'Review')]});S.msg=[t('returned'),'good'];render();toast(t('returned'));break;
+  case'lock':if(r.err.length){S.msg=[`${t('needFix')} (${r.err.length})`,'bad'];render()}else{if(r.st!=='amend')r.st='done';r.touched=true;audit('lock',r.id);persist();S.msg=[t('locked'),'good'];render();toast(t('locked'))}break;
+  case'ret':audit('return',r.id,{reason:[r.err.length?r.err.map(e=>RB[e].ar).join('، '):'مراجعة',r.err.length?r.err.map(e=>RB[e].en).join(', '):'Review']});persist();S.msg=[t('returned'),'good'];render();toast(t('returned'));break;
   case'amend':S.amendOpen=true;S.msg=null;render();document.getElementById('reason')?.focus();break;case'amendX':S.amendOpen=false;S.msg=null;render();break;
-  case'amendGo':{const rs=document.getElementById('reason').value.trim();if(!rs){S.msg=[t('reasonReq'),'bad'];render();S.amendOpen=true;break}r.st='amend';S.amendOpen=false;audit('amend',r.id,{reason:[rs,rs]});S.msg=[t('amendOpen'),'good'];render();toast(t('amendOpen'));break}
-  case'newBatch':{if(BATCHES.some(b=>b.st==='prep'||b.st==='ready'))break;const b={id:'EXP-2026-11-W4',per:['19–25 نوفمبر','Nov 19–25'],n:Math.max(0,REPORTS.length-errCount()-1862),ok:null,rej:null,st:'prep'};BATCHES.push(b);audit('export',b.id,{n:b.n,prep:1});render();setTimeout(()=>{b.st='ready';if(S.view==='export')render();toast(t('newDone'))},1400);break}
-  case'sendB':{const b=BATCHES.find(x=>x.id===v);b.st='sent';audit('export',b.id,{n:b.n});render();toast(t('sentDone'));break}
+  case'amendGo':{const rs=document.getElementById('reason').value.trim();if(!rs){S.msg=[t('reasonReq'),'bad'];S.amendOpen=true;render();break}r.st='amend';r.touched=true;S.amendOpen=false;audit('amend',r.id,{reason:[rs,rs]});persist();S.msg=[t('amendOpen'),'good'];render();toast(t('amendOpen'));break}
+  case'newReport':S.form=blankModel();S.formId=null;S.emsg=null;S.delOpen=false;go('entry');break;
+  case'editReport':{const x=REPORTS.find(y=>y.id===v);S.form=formFrom(x);S.formId=v;S.emsg=null;S.delOpen=false;go('entry');break}
+  case'delReport':{const x=REPORTS.find(y=>y.id===v);S.form=formFrom(x);S.formId=v;S.emsg=null;S.delOpen=true;go('entry');break}
+  case'openForm':{const id=document.getElementById('openId').value.trim().toUpperCase();const x=REPORTS.find(y=>y.id===id);if(!x){S.emsg=[t('notFound'),'bad'];renderSide();break}S.form=formFrom(x);S.formId=id;S.emsg=null;S.delOpen=false;go('entry');break}
+  case'addRow':S.form[v].push(v==='vitals'?{t:'',hr:'',sbp:'',dbp:'',rr:'',spo:'',gcs:''}:v==='meds'?{drug:'',dose:'',unit:'',route:''}:{name:'',code:''});keepScroll(render);break;
+  case'delRow':{const [k,i]=v.split('.');S.form[k].splice(+i,1);keepScroll(render);break}
+  case'focusEl':{const el=v;let p=EL2P[el];if(el==='eVitals.10')p='vitals.0.hr';if(el==='eMedications.06'){const i=S.form.meds.findIndex(x=>x.drug&&!x.unit);p=`meds.${i}.unit`}if(el==='eProcedures.03'){const i=S.form.procs.findIndex(x=>x.name&&!x.code);p=`procs.${i}.code`}
+    const n=p&&document.querySelector(`[data-p="${p}"]`);if(n){n.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>n.focus({preventScroll:true}),350)}break}
+  case'saveDraft':commitForm(false);break;case'saveLock':commitForm(true);break;
+  case'askDelete':if(!S.formId){S.form=null;go('reports');break}S.delOpen=true;S.emsg=null;renderSide();document.getElementById('dreason')?.focus();break;case'cancelDelete':S.delOpen=false;renderSide();break;
+  case'doDelete':{const rs=(document.getElementById('dreason')?.value||'').trim();if(!rs){S.emsg=[t('delReasonReq'),'bad'];renderSide();break}const x=REPORTS.find(y=>y.id===S.formId);if(!x||x.st!=='draft'){S.emsg=[t('noDelete'),'bad'];renderSide();break}
+    REPORTS.splice(REPORTS.indexOf(x),1);if(!x.created)DELETED.push(x.id);audit('delete',x.id,{reason:[rs,rs]});persist();S.form=null;S.formId=null;S.delOpen=false;toast(t('deleted'));go('reports');break}
+  case'unlockForm':{const rs=(document.getElementById('ureason')?.value||'').trim();const x=REPORTS.find(y=>y.id===S.formId);if(!rs){S.emsg=[t('reasonReq'),'bad','lock'];render();break}x.st='amend';x.touched=true;audit('amend',x.id,{reason:[rs,rs]});persist();S.emsg=null;render();toast(t('amendOpen'));break}
+  case'resetData':try{localStorage.removeItem(STORE_KEY)}catch(x){}location.hash='#reports';location.reload();break;
+  case'newBatch':{if(BATCHES.some(b=>b.st==='prep'||b.st==='ready'))break;const bt={id:'EXP-2026-11-W4',per:['19–25 نوفمبر','Nov 19–25'],n:Math.max(0,REPORTS.length-errCount()-1862),ok:null,rej:null,st:'prep'};BATCHES.push(bt);audit('export',bt.id,{n:bt.n,prep:1});persist();render();setTimeout(()=>{bt.st='ready';if(S.view==='export')render();toast(t('newDone'))},1400);break}
+  case'sendB':{const bt=BATCHES.find(x=>x.id===v);bt.st='sent';audit('export',bt.id,{n:bt.n});persist();render();toast(t('sentDone'));break}
   case'xml':downloadXml(v);break;case'dsec':S.dsec=v;render();break;case'dmap':S.dmap=v;render();break;case'af':S.af=v;render();break}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-act]'))e.target.click();if(e.key==='Enter'&&e.target.matches('[data-fld]'))document.querySelector(`[data-act="fill"][data-v="${e.target.dataset.fld}"]`)?.click()});
-let qT;document.addEventListener('input',e=>{if(e.target.id==='q'||e.target.id==='dq'){const id=e.target.id,pos=e.target.selectionStart;clearTimeout(qT);qT=setTimeout(()=>{if(id==='q'){S.q=e.target.value;S.page=1}else S.dq=e.target.value;render();const el=document.getElementById(id);if(el){el.focus();el.setSelectionRange(pos,pos)}},220)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-act]'))e.target.click();if(e.key==='Enter'&&e.target.matches('input[data-fld]'))document.querySelector(`[data-act="fill"][data-v="${e.target.dataset.fld}"]`)?.click();if(e.key==='Enter'&&e.target.id==='openId')document.querySelector('[data-act="openForm"]')?.click()});
+let qT;document.addEventListener('input',e=>{const n=e.target;
+  if(n.dataset&&n.dataset.p&&S.view==='entry'&&S.form){setP(S.form,n.dataset.p,n.value);
+    const m=n.dataset.p.match(/^procs\.(\d+)\.name$/);if(m&&PROCS[n.value]&&!S.form.procs[+m[1]].code){S.form.procs[+m[1]].code=PROCS[n.value];const c=document.querySelector(`[data-p="procs.${m[1]}.code"]`);if(c)c.value=PROCS[n.value]}
+    if(n.dataset.re){if(n.dataset.p==='sit.complaint'&&n.value==='arrest'&&!S.form.arrest)S.form.arrest={witness:'',resus:'yes',aed:'no',rhythm:'',rosc:'no',roscT:''};keepScroll(render)}else renderSide();return}
+  if(n.id==='q'||n.id==='dq'){const id=n.id,pos=n.selectionStart;clearTimeout(qT);qT=setTimeout(()=>{if(id==='q'){S.q=n.value;S.page=1}else S.dq=n.value;render();const el=document.getElementById(id);if(el){el.focus();el.setSelectionRange(pos,pos)}},220)}});
 function downloadXml(bid){const sample=REPORTS.filter(r=>!r.err.length).slice(0,3);const x=s=>esc(s);
-  const pcr=r=>{const d=detail(r);const iso=ms=>new Date(ms).toISOString().replace('.000Z','+03:00');return `    <PatientCareReport UUID="${r.id}">
+  const pcr=r=>{const m=model(r);const iso=k=>`${m.date}T${m.times[k]||'00:00'}:00+03:00`;return `    <PatientCareReport UUID="${r.id}">
       <eRecord><eRecord.01>${r.id}</eRecord.01></eRecord>
-      <eTimes><eTimes.01>${iso(d.tt[0])}</eTimes.01><eTimes.03>${iso(d.tt[1])}</eTimes.03><eTimes.05>${iso(d.tt[2])}</eTimes.05><eTimes.06>${iso(d.tt[3])}</eTimes.06><eTimes.07>${iso(d.tt[4])}</eTimes.07></eTimes>
-      <ePatient><ePatient.13>${d.male?'9906003':'9906001'}</ePatient.13><ePatient.15>${d.age}</ePatient.15><ePatient.16>2516009</ePatient.16></ePatient>
-      <eSituation><eSituation.04>${x(CMP[r.c][0][1])}</eSituation.04><eSituation.11>${CMP[r.c][3]}</eSituation.11></eSituation>
-      <SA.eSituation><SA.eSituation.01>${r.ctas}</SA.eSituation.01></SA.eSituation>
+      <eTimes><eTimes.01>${iso('t01')}</eTimes.01><eTimes.03>${iso('t03')}</eTimes.03><eTimes.05>${iso('t05')}</eTimes.05><eTimes.06>${iso('t06')}</eTimes.06><eTimes.07>${iso('t07')}</eTimes.07></eTimes>
+      <ePatient><ePatient.13>${m.pat.gender==='M'?'9906003':'9906001'}</ePatient.13><ePatient.15>${x(m.pat.age)}</ePatient.15><ePatient.16>2516009</ePatient.16></ePatient>
+      <eSituation><eSituation.04>${x(CMP[m.sit.complaint][0][1])}</eSituation.04><eSituation.11>${x(m.sit.icd)}</eSituation.11></eSituation>
+      <SA.eSituation><SA.eSituation.01>${x(m.sit.ctas)}</SA.eSituation.01></SA.eSituation>
     </PatientCareReport>`};
   const xml=`<?xml version="1.0" encoding="UTF-8"?>\n<!-- WaveTech · ${bid} · sample of 3 reports · synthetic data -->\n<EMSDataSet xmlns="http://www.nemsis.org" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">\n  <Header>\n${sample.map(pcr).join('\n')}\n  </Header>\n</EMSDataSet>\n`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'application/xml'}));a.download=`${bid}-sample.xml`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 window.addEventListener('hashchange',()=>{fromHash();render()});
-fromHash();render();
+loadStore();fromHash();render();
 </script>
 </body>
 </html>
