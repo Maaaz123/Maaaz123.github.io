@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WaveTech · ePCR و NEMSIS</title>
-<meta name="description" content="WaveTech ePCR: تقارير رعاية المريض والتحقق والتصدير لـ NEMSIS v3.5 والملف السعودي.">
+<title>WaveTech Care</title>
+<meta name="description" content="WaveTech Care: تقارير رعاية المريض والتحقق و NEMSIS v3.5 والجودة السريرية.">
 <meta name="theme-color" content="#340006">
 <link rel="icon" href="img/wtmark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +25,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .nav svg{width:18px;height:18px;flex:none}.nav .cnt{margin-inline-start:auto;font:700 11px/1 var(--n);background:var(--pink);color:#fff;border-radius:99px;padding:4px 7px}
 .nav.on .cnt{background:var(--badbg);color:var(--bad)}
 .sidefoot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.appsw{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;transition:background .2s}.appsw:hover{background:rgba(249,20,149,.35)}.appsw svg{width:17px;height:17px;flex:none;color:#FF9BCF}.appsw span{flex:1;min-width:0}.appsw b{display:block;font-size:12px}.appsw small{display:block;font-size:10.5px;color:#D9B4C0}
+@media (max-width:980px){.appsw{display:none}}
 .tg{display:flex;background:rgba(255,255,255,.08);border-radius:12px;padding:3px}
 .tg button{flex:1;border:0;background:transparent;color:#F3DDE4;border-radius:9px;padding:7px 0;font-size:12.5px;font-weight:600}
 .tg button.on{background:#fff;color:var(--wine)}
@@ -209,7 +211,7 @@ m_direct:['مباشر','Direct'],m_derived:['مشتق','Derived'],m_missing:['غ
 a_t:['سجل التدقيق','Audit log'],a_s:['كل إنشاء وتعديل وقفل وتصدير، بمن ومتى ولماذا','Every create, edit, lock and export: who, when and why'],
 a_all:['الكل','All'],a_create:['إنشاء','Create'],a_edit:['تعديل','Edit'],a_lock:['قفل','Lock'],a_amend:['فتح بعد القفل','Amend'],a_return:['إرجاع للطاقم','Return'],a_ai:['اقتراح ويف','Wave suggestion'],a_export:['تصدير','Export'],
 a_reason:['السبب','Reason'],a_k1:['أحداث اليوم','Events today'],a_k2:['تعديلات بعد القفل','Edits after lock'],a_k3:['بسبب مسجّل','With a logged reason'],a_k4:['اقتراحات معتمدة','Accepted suggestions'],
-yes:['نعم','Yes'],no:['لا','No'],foot:['نموذج تصميمي ببيانات اصطناعية · WaveTech · طبقة فوق Wave','Design prototype with synthetic data · WaveTech · a layer on top of Wave'],
+yes:['نعم','Yes'],no:['لا','No'],foot:['WaveTech Care · نموذج تصميمي ببيانات اصطناعية','WaveTech Care · design prototype with synthetic data'],
 pass:['يجتاز','Passes'],g_md:['الجودة السريرية','Clinical quality'],nav_md:['لوحة المدير الطبي','Medical director'],nav_measure:['بطاقة المؤشر','Measure card'],nav_run:['Run Chart','Run chart'],nav_query:['استخراج البيانات','Data extraction'],nav_entry:['إدخال وتعديل','Data entry'],newReport:['تقرير جديد','New report'],editing:['تعديل','Editing'],notSaved:['غير محفوظ','Not saved'],entryHint:['التحقق يشتغل وأنت تكتب','Validated as you type'],openPh:['رقم تقرير للتعديل','Report number to edit'],open:['افتح','Open'],notFound:['ما لقينا تقرير بهذا الرقم','No report with that number'],addRow:['أضف','Add'],delRow:['احذف السطر','Remove row'],narrPh:['اكتب ما حدث من وصول الفريق حتى التسليم','Describe what happened from arrival to handover'],liveCheck:['التحقق المباشر','Live validation'],liveCheck_s:['قواعد NEMSIS v3.5 والملف السعودي','NEMSIS v3.5 and Saudi profile rules'],saveDraft:['احفظ كمسودة','Save as draft'],saveChanges:['احفظ التعديلات','Save changes'],saveLock:['احفظ واعتمد','Save and approve'],savedDraft:['حُفظ التقرير','Report saved'],delete:['احذف التقرير','Delete report'],discard:['إلغاء التقرير','Discard'],delQ:['متأكد من حذف التقرير؟','Delete this report?'],delQ_s:['الحذف نهائي ويُسجّل في سجل التدقيق مع السبب','Deletion is permanent and logged in the audit trail with the reason'],delReason:['سبب الحذف (إلزامي)','Reason for deletion (required)'],delReasonReq:['اكتب سبب الحذف','Enter the reason for deletion'],delConfirm:['احذف نهائياً','Delete permanently'],deleted:['حُذف التقرير وسُجّل السبب','Report deleted, reason logged'],noDelete:['المسودات فقط تنحذف، والتقرير المقفل يُعدّل بسبب','Only drafts can be deleted; locked reports are amended with a reason'],viewReport:['عرض التقرير','View report'],lockedForm:['التقرير مقفل وموقّع','This report is locked and signed'],lockedForm_s:['للتعديل افتحه بسبب مكتوب، ويبقى السبب في سجل التدقيق','To edit, open it with a written reason; the reason stays in the audit log'],savedLocal:['التعديلات محفوظة في هذا المتصفح','Changes are saved in this browser'],resetData:['رجّع البيانات الأصلية','Restore original data'],stillBad:['حُفظ، لكن القيمة ما تجتاز القاعدة','Saved, but the value still fails the rule'],editForm:['تعديل','Edit'],a_delete:['حذف','Delete'],changed:['حقول تغيّرت','fields changed'],c_act:['إجراءات','Actions'],lang:['English','عربي']};
 let LANG='ar',THEME='light';
 try{LANG=localStorage.getItem('epcr-lang')||'ar';THEME=localStorage.getItem('epcr-theme')||'light'}catch(e){}
@@ -720,12 +722,12 @@ const TITLES={md:['nav_md',['جودة الرعاية السريرية ومؤشر
 function render(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';document.documentElement.classList.toggle('dark',THEME==='dark');
   const dr=REPORTS.filter(r=>r.st==='draft'&&r.err.length).length;
   const view={md:vMD,measure:vMeasure,run:vRun,query:vQuery,entry:vEntry,reports:vReports,report:vReport,valid:vValid,export:vExport,dict:vDict,audit:vAudit}[S.view]();
-  document.getElementById('app').innerHTML=`<aside class="side"><a class="brand" href="../" aria-label="WaveTech EMS"><img src="img/wtmark.png" alt=""><span><b>WaveTech</b><small>ePCR · NEMSIS</small></span></a>
+  document.getElementById('app').innerHTML=`<aside class="side"><a class="brand" href="../" aria-label="WaveTech EMS"><img src="img/wtmark.png" alt=""><span><b>WaveTech</b><small>CARE · ePCR</small></span></a>
   <div class="navs">${NAV.map(g=>`<div class="navh">${t(g[0])}</div>${g[1].map(([k,ic])=>`<button class="nav ${S.view===k?'on':''}" data-act="nav" data-v="${k}">${I(ic)}<span>${t('nav_'+k)}</span>${k==='reports'?`<span class="cnt">${dr}</span>`:''}${k==='valid'?`<span class="cnt">${N(errCount())}</span>`:''}</button>`).join('')}`).join('')}</div>
-  <div class="sidefoot"><div class="tg" role="group" aria-label="language"><button class="${LANG==='ar'?'on':''}" data-act="lang" data-v="ar">عربي</button><button class="${LANG==='en'?'on':''}" data-act="lang" data-v="en">English</button></div>
+  <div class="sidefoot"><a class="appsw" href="../">${I('pulse')}<span><b>WaveTech EMS Intelligence</b><small>${tx(['الطبقة الذكية · مركز القيادة','Intelligence layer · command centre'])}</small></span>${I(LANG==='ar'?'back':'fwd')}</a><div class="tg" role="group" aria-label="language"><button class="${LANG==='ar'?'on':''}" data-act="lang" data-v="ar">عربي</button><button class="${LANG==='en'?'on':''}" data-act="lang" data-v="en">English</button></div>
   <div class="tg" role="group" aria-label="theme"><button class="${THEME==='light'?'on':''}" data-act="theme" data-v="light">${tx(['فاتح','Light'])}</button><button class="${THEME==='dark'?'on':''}" data-act="theme" data-v="dark">${tx(['داكن','Dark'])}</button></div><div class="src"><i></i>${t('src')}</div></div></aside>
   <main class="main"><div class="top"><div><h1>${t(TITLES[S.view][0])}</h1><p>${tx(TITLES[S.view][1])} · ${t('sub')}</p></div></div>${view}<div class="foot">${t('foot')}</div></main>`;
-  document.title=`WaveTech · ${t(TITLES[S.view][0])}`;if(S.view==='entry')markInvalid()}
+  document.title=`WaveTech Care · ${t(TITLES[S.view][0])}`;if(S.view==='entry')markInvalid()}
 function audit(type,rid,extra){AUDIT.push(Object.assign({ts:Date.UTC(2026,10,18,5,31)+AUDIT.filter(e=>e.live).length*60000,type,user:'QA-USER-07',rid,live:true},extra||{}))}
 function fixField(r,el,val){const m=r.data?r.data:clone(model(r));SET[el](m,val);r.data=m;sync(r);r.touched=true;persist()}
 function keepScroll(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
