@@ -198,7 +198,7 @@ mark.r{background:rgba(255,90,95,.28)}
 .tip.pin .acts{display:flex}
 .tip .hint2{color:var(--muted);font-size:11px;margin-top:8px}
 .tip.pin .hint2{display:none}
-.lvl{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:2px 9px;font-size:11.5px;font-weight:700;color:var(--lv);background:color-mix(in srgb,var(--lv) 18%,transparent);white-space:nowrap}
+.lvl{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:2px 9px;font-size:11.5px;font-weight:700;color:var(--lv);white-space:nowrap}
 .lvl.critical-anim{animation:pulse 1.4s ease-in-out infinite}
 .rank{display:flex;flex-direction:column;gap:6px}
 .ri{border-radius:10px;background:var(--card2)}
@@ -327,6 +327,38 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .steps div.on:not(.ok)::before{content:"";display:inline-block;width:9px;height:9px;margin-inline-end:7px;border-radius:50%;border:2px solid var(--blue);border-top-color:transparent;animation:spin .7s linear infinite;vertical-align:-1px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .steps div.ok{color:var(--ink)}
+/* ---------- my dashboards ---------- */
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dcard{background:var(--card2);border-radius:14px;padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:transform .15s,background .15s;position:relative}
+.dcard:hover{transform:translateY(-2px);background:var(--hover)}
+.dcard.hotc{background:linear-gradient(160deg,rgba(255,90,95,.16),var(--card2) 55%)}
+.dct{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tpc{font-size:11.5px;color:var(--muted);font-weight:600}
+.dn{font-size:15px;line-height:1.4}
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mk small{display:block;color:var(--muted);font-size:10.5px;line-height:1.3;min-height:28px}
+.mk b{font-size:18px;font-variant-numeric:tabular-nums}
+.spark{display:flex;align-items:flex-end;gap:4px;height:44px}
+.spark i{flex:1;background:var(--blue);border-radius:3px 3px 0 0;opacity:.85;animation:sparkUp .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
+.spark i.r{background:var(--red)}
+@keyframes sparkUp{from{transform:scaleY(0)}}
+.dhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.dtitle h2{font-size:19px}
+.dacts2{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+ul.dl{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px}
+ul.dl li{display:flex;gap:7px}
+ul.dl li .b{flex:none;width:7px;height:7px;border-radius:50%;margin-top:7px;background:var(--red)}
+ul.dl li.s .b{background:var(--teal)}
+ul.dl li small{display:block;color:var(--teal);font-size:11.5px}
+.rich .ex button.go{background:var(--blue);color:#fff}
+.nav .badge.n{background:var(--hover);color:var(--ink)}
+.nav.on .badge.n{background:#fff;color:var(--blue)}
+@media (max-width:1100px){.dgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.dgrid{grid-template-columns:1fr}}
+
+.lvl.lv-critical{background:rgba(255,90,95,.18)}.lvl.lv-high{background:rgba(255,138,61,.18)}.lvl.lv-medium{background:rgba(242,180,72,.18)}.lvl.lv-low{background:rgba(47,196,178,.18)}
+
+.dcard.sug{cursor:default}.dcard.sug .btn{align-self:flex-start;margin-top:auto}
 
 </style>
 </head>
@@ -462,11 +494,11 @@ function agg(){
 const ICON={
  over:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',find:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',eol:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',
  ed:'<path d="M4 20V9l8-5 8 5v11"/><path d="M12 10v6M9 13h6"/>',ref:'<path d="M3 7h13l-3-3M21 17H8l3 3"/>',code:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',
- map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',dec:'<path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z"/><path d="M9 22h6"/>'};
-const SCREENS=["over","map","dec","find","eol","ed","ref","code"];
+ map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',dec:'<path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z"/><path d="M9 22h6"/>',my:'<rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/>'};
+const SCREENS=["over","map","dec","my","find","eol","ed","ref","code"];
 function renderNav(){
   const a=agg();
-  nav.innerHTML=SCREENS.map(s=>`<button class="nav ${s==screen?'on':''}" onclick="go('${s}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[s]}</svg><span>${t('s_'+s)}</span>${s=='find'?`<span class="badge">${fmt(a.unreferred)}</span>`:''}</button>`).join("");
+  nav.innerHTML=SCREENS.map(s=>`<button class="nav ${s==screen?'on':''}" onclick="openDash=null;go('${s}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[s]}</svg><span>${t('s_'+s)}</span>${s=='find'?`<span class="badge">${fmt(a.unreferred)}</span>`:''}${s=='my'?`<span class="badge n">${DASH.length}</span>`:''}</button>`).join("");
 }
 function go(s){screen=s;side.classList.remove('open');render();window.scrollTo(0,0)}
 function setCluster(v){cluster=v;render()}
@@ -612,7 +644,7 @@ function S_code(){
   </div>
   <div class="card"><div class="row-head"><div><h3>${t('c_sig')}</h3><div class="hint">${t('c_sig_h')}</div></div></div><div class="flow" style="grid-template-columns:repeat(6,1fr)">${t('sig').map((x,i)=>`<div><b style="font-size:24px;font-variant-numeric:tabular-nums">${fmt(Math.round(a.uncoded*[.62,.48,.41,.33,.29,.18][i]))}</b><p>${x}</p></div>`).join('')}</div></div>`;
 }
-const RENDER={over:S_over,map:S_map,dec:S_dec,find:S_find,eol:S_eol,ed:S_ed,ref:S_ref,code:S_code};
+const RENDER={over:S_over,map:S_map,dec:S_dec,my:S_my,find:S_find,eol:S_eol,ed:S_ed,ref:S_ref,code:S_code};
 function render(){
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   langBtn.textContent=lang=="ar"?"English":"عربي";
@@ -864,9 +896,9 @@ function ansHTML(A,i){return `<h4>${A.title}</h4>${A.kp?`<div class="kp">${A.kp.
   <h5>${t('an')}</h5><p>${A.analysis}</p>${miniChart(A.chart)}
   <h5>${t('reasons')}</h5><ul>${A.reasons.map(r=>`<li><span class="b"></span><span>${r}</span></li>`).join("")}</ul>
   <h5>${t('solutions')}</h5><ul>${A.solutions.map(f=>`<li class="s"><span class="b"></span><span>${f[0]}<small>${f[1]}</small></span></li>`).join("")}</ul>
-  ${i!=null?`<div class="ex"><button onclick="exportPDF(${i})">⬇ ${t('pdf')}</button><button onclick="exportPPT(${i})">⬇ ${t('ppt')}</button><button onclick="emailOpen(${i})">✉ ${t('email')}</button></div>`:''}`}
+  ${i!=null?`<div class="ex"><button onclick="exportPDF(${i})">⬇ ${t('pdf')}</button><button onclick="exportPPT(${i})">⬇ ${t('ppt')}</button><button onclick="emailOpen(${i})">✉ ${t('email')}</button><button onclick="answerDash(null,${i})">▦ ${t('makeDash')}</button></div>`:''}`}
 function chatInit(){msgs.innerHTML="";sugs.style.display='';typeMsg(t('hello'));
-  const s=lang=="ar"?["وين أخطر منطقة؟ وليش؟","وش أهم القرارات اللي لازم نتخذها؟","ليش الوفيات في العناية المركزة عالية؟","لخّص لي الوضع الوطني"]:["Which region is most at risk, and why?","What decisions should we take now?","Why are ICU deaths high?","Summarize the national picture"];
+  const s=lang=="ar"?["ابني لي لوحة عن مخاطر المنطقة الشرقية","وين أخطر منطقة؟ وليش؟","وش أهم القرارات اللي لازم نتخذها؟","ليش الوفيات في العناية المركزة عالية؟","لخّص لي الوضع الوطني"]:["Build me a dashboard on Eastern Province risk","Which region is most at risk, and why?","What decisions should we take now?","Why are ICU deaths high?","Summarize the national picture"];
   sugs.innerHTML=s.map(x=>`<button onclick="answer(this.textContent)">${x}</button>`).join("")}
 /* reveal an answer piece by piece: headings and blocks slide in, the analysis appears word by word, numbers count up, bars grow */
 function reveal(el){let t0=0;const step=(n,ms)=>{n.classList.add('rv');n.style.animationDelay=t0+'ms';t0+=ms};
@@ -883,7 +915,7 @@ function countUp(b,delay){const raw=b.textContent,m=raw.match(/^([^0-9]*)([0-9][
     b.textContent=m[1]+(dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US'))+m[3];if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},delay)}
 function typeMsg(txt){const d=document.createElement('div');d.className='m a';msgs.appendChild(d);const words=txt.split(' ');
   d.innerHTML=words.map((w,i)=>`<span class="w" style="animation-delay:${i*35}ms">${w}</span>`).join(' ');msgs.scrollTop=1e6}
-function answer(q){sugs.style.display='none';addMsg('u',q);
+function answer(q){if(WANTS_DASH.test(q))return answerDash(q);sugs.style.display='none';addMsg('u',q);
   const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=1e6;
   setTimeout(()=>{ty.remove();const st=document.createElement('div');st.className='steps';st.innerHTML=t('thinking').map(x=>`<div>${x}</div>`).join("");msgs.appendChild(st);msgs.scrollTop=1e6;
    const ds=[...st.children];ds.forEach((d,i)=>{setTimeout(()=>{d.classList.add('on');if(i)ds[i-1].classList.add('ok')},i*420)});
@@ -937,6 +969,146 @@ function emailOpen(i){EM=i;const A=ANS[i],m=document.getElementById('emodal');m.
 async function emailSend(){const A=ANS[EM],to=document.getElementById('emTo').value.trim();const pdf=await makePDF(A);if(pdf)pdf.save(fname(A,'pdf'));
   const url=`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(document.getElementById('emSub').value)}&body=${encodeURIComponent(document.getElementById('emBody').value)}`;
   document.getElementById('emodal').classList.remove('open');setTimeout(()=>{location.href=url},400)}
+
+
+/* ===================== dashboards built by the assistant + "My dashboards" screen ===================== */
+Object.assign(T.ar,{s_my:"لوحاتي",q_my:"لوحات بناها لك المساعد من أسئلتك — تتحدث تلقائياً مع البيانات",
+ my_k1:"لوحات محفوظة",my_k2:"آخر لوحة",my_k3:"مؤشرات في كل اللوحات",my_k4:"لوحات فيها خطر حرج",
+ my_list:"كل اللوحات",my_list_h:"اضغط على لوحة لفتحها · اطلب من المساعد لوحة جديدة بأي سؤال",my_new:"لوحة جديدة بالمساعد",
+ open:"فتح",back:"كل اللوحات",del:"حذف",rename:"إعادة تسمية",askDash:"اسأل عن هذه اللوحة",scope:"النطاق",national:"كل المملكة",builtBy:"بناها المساعد",
+ widgets:"عناصر",dashSaved:"تم حفظ اللوحة في لوحاتي",openDash:"افتح اللوحة",makeDash:"اعمل منها لوحة",dashDeleted:"تم حذف اللوحة",confirmDel:"حذف هذه اللوحة؟",newName:"اسم اللوحة",
+ buildSteps:["فهم الطلب","تحديد النطاق والموضوع","اختيار المؤشرات والرسوم","تصميم اللوحة"],
+ w_rank:"الترتيب حسب",w_trend:"المرضى الجدد مقابل الاحتياج المقدّر، شهرياً",w_tab:"المستشفيات",w_ins:"قراءة المساعد",w_pat:"أهم المرضى",
+ t_hosp:"المستشفى",t_top:"أكبر مشكلة",created:"أُنشئت",
+ tp_risk:"المخاطر",tp_unref:"المرضى غير المحوّلين",tp_eol:"جودة آخر أيام الحياة",tp_ed:"الرجوع للطوارئ",tp_wait:"التحويلات والأسرّة",tp_code:"الترميز",tp_sum:"ملخص شامل",
+ d_dash:"لوحة",sug_t:"لوحات يقترحها المساعد",sh_unref:"مرضى بدون تحويلة",sh_late_ref:"تحويل متأخر",sh_icu_death:"وفيات العناية المركزة",sh_ed_return:"الرجوع للطوارئ",sh_wait_days:"انتظار التحويلة",sh_home_death:"قلة الوفاة في المنزل",sug_h:"مبنية على أكبر المشاكل في البيانات الآن · اضغط ليبنيها لك",buildIt:"ابنِها"});
+Object.assign(T.en,{s_my:"My dashboards",q_my:"Dashboards the assistant built from your questions — always up to date with the data",
+ my_k1:"Saved dashboards",my_k2:"Latest dashboard",my_k3:"Indicators across dashboards",my_k4:"Dashboards with critical risk",
+ my_list:"All dashboards",my_list_h:"Click a dashboard to open it · ask the assistant for a new one with any question",my_new:"New dashboard with the assistant",
+ open:"Open",back:"All dashboards",del:"Delete",rename:"Rename",askDash:"Ask about this dashboard",scope:"Scope",national:"Whole Kingdom",builtBy:"Built by the assistant",
+ widgets:"items",dashSaved:"Dashboard saved to My dashboards",openDash:"Open dashboard",makeDash:"Make it a dashboard",dashDeleted:"Dashboard deleted",confirmDel:"Delete this dashboard?",newName:"Dashboard name",
+ buildSteps:["Understanding the request","Finding the scope and topic","Choosing indicators and charts","Designing the dashboard"],
+ w_rank:"Ranked by",w_trend:"New patients vs estimated need, by month",w_tab:"Hospitals",w_ins:"Assistant's reading",w_pat:"Top patients",
+ t_hosp:"Hospital",t_top:"Biggest problem",created:"Created",
+ tp_risk:"Risk",tp_unref:"Unreferred patients",tp_eol:"Last-month-of-life quality",tp_ed:"ED returns",tp_wait:"Referrals and beds",tp_code:"Coding",tp_sum:"Full summary",
+ d_dash:"dashboard",sug_t:"Dashboards the assistant suggests",sh_unref:"Unreferred patients",sh_late_ref:"Late referral",sh_icu_death:"ICU deaths",sh_ed_return:"ED returns",sh_wait_days:"Referral wait",sh_home_death:"Few home deaths",sug_h:"Based on the biggest problems in the data right now · click to have it built",buildIt:"Build it"});
+
+/* -- one aggregation used for every scope: national, region, cluster or hospital -- */
+const IND=["late_ref","icu_death","ed_last30","chemo14","home_death","ed_return","wait_days","alos","occupancy"];
+function scopeHospitals(sc){if(!sc||sc.type=='n')return D.hospitals;if(sc.type=='r')return D.hospitals.filter(h=>h.region==sc.id);if(sc.type=='c')return D.hospitals.filter(h=>h.cluster==sc.id);return D.hospitals.filter(h=>h.id==sc.id)}
+function riskOf(o){const comp={unref:o.unref_pct/15,late_ref:o.late_ref/15,icu_death:o.icu_death/15,ed_return:o.ed_return/15,wait_days:o.wait_days/3,home_death:25/Math.max(o.home_death,1)};
+  const raw=Object.values(comp).reduce((a,v)=>a+Math.min(v,3),0)/6;o.risk=Math.max(3,Math.min(99,Math.round((raw-0.9)/1.3*100)));
+  o.drivers=Object.entries(comp).sort((a,b)=>b[1]-a[1]).filter(e=>e[1]>1).slice(0,3).map(e=>e[0]);if(!o.drivers.length)o.drivers=[Object.entries(comp).sort((a,b)=>b[1]-a[1])[0][0]];return o}
+function aggH(hs){const sv=hs.reduce((a,h)=>a+h.served,0),o={served:sv,unreferred:hs.reduce((a,h)=>a+h.unreferred,0),beds:hs.reduce((a,h)=>a+h.beds,0),uncoded:hs.reduce((a,h)=>a+h.uncoded,0),r52_only:hs.reduce((a,h)=>a+h.r52_only,0)};
+  IND.forEach(k=>o[k]=+(hs.reduce((a,h)=>a+h[k]*h.served,0)/sv).toFixed(1));o.unref_pct=+(100*o.unreferred/(o.served+o.unreferred)).toFixed(1);o.coverage=+(100-o.unref_pct).toFixed(1);return riskOf(o)}
+function scopeName(sc){if(!sc||sc.type=='n')return t('national');return nm(sc.type=='r'?RG[sc.id]:sc.type=='c'?CL[sc.id]:HS[sc.id])}
+function scopeChildren(sc){const hs=scopeHospitals(sc);if(!sc||sc.type=='n')return D.regions.map(r=>({label:nm(r),o:r}));
+  if(sc.type=='h'){const h=HS[sc.id];return D.hospitals.filter(x=>x.region==h.region).map(x=>({label:nm(x),o:x,me:x.id==h.id}))}
+  return hs.map(h=>({label:nm(h),o:h}))}
+function scopeMonthly(sc){const hs=scopeHospitals(sc),out={n:D.months.map(()=>0),d:D.months.map(()=>0)};
+  hs.forEach(h=>{const c=CL[h.cluster],share=h.served/c.served;D.months.forEach((_,i)=>{out.n[i]+=c.m_new[i]*share;out.d[i]+=c.m_need[i]*share})});
+  out.n=out.n.map(Math.round);out.d=out.d.map(Math.round);return out}
+/* -- topics: which indicators, ranking and table each dashboard shows -- */
+const TOPICS={
+ risk:{kpis:[["riskScore","risk",""],["k_unref","unreferred",""],["k_icu","icu_death","%"],["ed_rate","ed_return","%"]],rank:["riskScore","risk","",50],trend:false,table:"risk"},
+ unref:{kpis:[["k_served","served",""],["k_unref","unreferred",""],["k_cov","coverage","%"],["k_late","late_ref","%"]],rank:["k_unref","unreferred","",null],trend:true,table:"find"},
+ eol:{kpis:[["e_icu","icu_death","%"],["e_ed","ed_last30","%"],["e_chemo","chemo14","%"],["e_home","home_death","%"]],rank:["e_icu","icu_death","%",15],trend:false,table:"eol"},
+ ed:{kpis:[["ed_rate","ed_return","%"],["e_ed","ed_last30","%"],["k_served","served",""],["k_late","late_ref","%"]],rank:["ed_rate","ed_return","%",15],trend:false,table:"edr"},
+ wait:{kpis:[["r_wait","wait_days"," "],["r_beds","beds",""],["r_occ","occupancy","%"],["r_alos","alos"," "]],rank:["r_wait","wait_days","",3],trend:false,table:"risk"},
+ code:{kpis:[["c_unc","uncoded",""],["c_r52","r52_only",""],["k_served","served",""],["k_unref","unreferred",""]],rank:["c_unc","uncoded","",null],trend:false,table:"risk"},
+ sum:{kpis:[["k_served","served",""],["k_unref","unreferred",""],["k_late","late_ref","%"],["k_icu","icu_death","%"]],rank:["riskScore","risk","",50],trend:true,table:"risk"}};
+const BAD={risk:o=>o.risk>=65,unreferred:o=>o.unref_pct>15,coverage:o=>o.coverage<85,late_ref:o=>o.late_ref>15,icu_death:o=>o.icu_death>15,ed_return:o=>o.ed_return>15,ed_last30:o=>o.ed_last30>40,chemo14:o=>o.chemo14>10,home_death:o=>o.home_death<25,wait_days:o=>o.wait_days>3,occupancy:o=>o.occupancy>85,uncoded:()=>true};
+const TGT_TXT={coverage:"≥ 85%",late_ref:"≤ 15%",icu_death:"≤ 15%",ed_return:"≤ 15%",ed_last30:"≤ 40%",chemo14:"≤ 10%",home_death:"≥ 25%",wait_days:"≤ 3",occupancy:"≤ 85%"};
+function topicOf(q){const s=q.toLowerCase();
+  if(/طوارئ|\bed\b|emergency|رجوع/.test(s))return'ed';if(/عناية|icu|آخر أيام|اخر ايام|نهاية الحياة|end of life|last month/.test(s))return'eol';
+  if(/انتظار|سرير|أسرة|اسرة|bed|wait/.test(s))return'wait';if(/ترميز|رمز|cod/.test(s))return'code';
+  if(/بدون تحويل|غير محول|غير المحو|unrefer|فجوة|gap|تغطية|coverage/.test(s))return'unref';if(/خطر|اخطر|أخطر|risk/.test(s))return'risk';return'sum'}
+function makeSpec(q){const e=findEntity(q),sc=e?{type:e[0],id:e[1].id||e[1].code}:{type:'n'},topic=topicOf(q);
+  return {id:'d'+Date.now(),topic,scope:sc,q,created:Date.now(),name:null}}
+function dashTitle(sp){return sp.name||`${t('tp_'+sp.topic)} — ${scopeName(sp.scope)}`}
+/* -- storage: kept in this browser only -- */
+let DASH=[];
+function dashLoad(){try{DASH=JSON.parse(localStorage.getItem('pc_dashboards')||'null')||[]}catch(e){DASH=[]}
+  if(!DASH.length){const east=[...D.regions].sort((a,b)=>b.risk-a.risk)[0];
+    DASH=[{id:'seed1',topic:'risk',scope:{type:'r',id:east.code},q:'',created:Date.parse('2026-12-07T09:00:00'),name:null},{id:'seed2',topic:'ed',scope:{type:'n'},q:'',created:Date.parse('2026-12-08T08:30:00'),name:null},{id:'seed3',topic:'unref',scope:{type:'c',id:'J1'},q:'',created:Date.parse('2026-12-08T13:10:00'),name:null}]}}
+function dashSave(){try{localStorage.setItem('pc_dashboards',JSON.stringify(DASH))}catch(e){}}
+dashLoad();
+let openDash=null;
+/* -- rendering -- */
+function dbars(items,key,unit,target,id){const open=expanded[id];let list=open?items:items.slice(0,8);const me=items.find(i=>i.me);if(me&&!list.includes(me))list=[...list.slice(0,7),me];const mx=Math.max(...items.map(i=>i.o[key]),target||0)*1.08||1;
+  return `<div class="bars">${list.map(i=>`<div class="bar ${i.me?'sel':''}" style="grid-template-columns:150px 1fr 60px;cursor:default"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i.label}</span><div class="t"><div class="f ${target!=null&&i.o[key]>target?'red':''}" style="width:${100*i.o[key]/mx}%"></div>${target!=null?`<div class="tmark" style="inset-inline-start:${100*target/mx}%"></div>`:''}</div><span class="n">${fmt(i.o[key])}${unit}</span></div>`).join("")}</div>${items.length>8?`<button class="more" onclick="expanded['${id}']=!expanded['${id}'];render()">${open?t('less'):t('more')} (${items.length})</button>`:''}`}
+function dashBody(sp,mini){const tp=TOPICS[sp.topic],o=aggH(scopeHospitals(sp.scope)),kids=scopeChildren(sp.scope);
+  const val=(k,u)=>`${fmt(o[k])}${u=='%'?'<small>%</small>':u==' '?`<small> ${t('days')}</small>`:''}`;
+  const kp=tp.kpis.map(([l,k,u])=>{const bad=BAD[k]&&BAD[k](o);return kpi(t(l),val(k,u),TGT_TXT[k]?`${t('vsTarget')} <b class="${bad?'bad':'good'}"><bdi dir="ltr">${TGT_TXT[k]}${k=='wait_days'?' '+t('days'):''}</bdi></b>`:(k=='risk'?lvBadge(o.risk).replace(/ · \d+/,''):scopeName(sp.scope)),bad?'risk':'')}).join("");
+  if(mini)return o;
+  const [rl,rk,ru,rt]=tp.rank;let pool=kids,cmp=false;
+  if(kids.length<5&&sp.scope&&sp.scope.type!='n'){const myR=sp.scope.type=='r'?sp.scope.id:sp.scope.type=='c'?CL[sp.scope.id].region:HS[sp.scope.id].region;pool=D.regions.map(r=>({label:nm(r),o:r,me:r.code==myR}));cmp=true}
+  const ranked=[...pool].sort((a,b)=>b.o[rk]-a.o[rk]);
+  const p=profile(Object.assign({},o,{en:scopeName(sp.scope),ar:scopeName(sp.scope),region:'RD',code:'X'}),'r');
+  let second="";
+  if(tp.trend){const m=scopeMonthly(sp.scope);second=`<div class="card"><div class="row-head"><div><h3>${t('w_trend')}</h3><div class="hint">${t('ch_trend_h')}</div></div></div>${lineChart([{v:m.d,c:'var(--red)'},{v:m.n,c:'var(--teal)'}],MON[lang],{h:220})}<div class="legend">${leg('var(--red)',t('line_need'))}${leg('var(--teal)',t('line_new'))}</div></div>`}
+  else{second=`<div class="card ai"><div class="who"><div class="dot"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17.5" rx="2.5"/><path d="M9 3.5h6v3H9z"/><path d="M8 13h2l1.2-2.5 1.8 5 1.3-2.5H16"/></svg></div><div><h3>${t('w_ins')}</h3><div class="hint">${scopeName(sp.scope)} · ${lvBadge(o.risk)}</div></div></div>
+    <h5 style="font-size:12px;color:var(--muted);margin:4px 0 6px">${t('why')}</h5><ul class="dl">${p.reasons.map(r=>`<li><span class="b"></span><span>${r}</span></li>`).join("")}</ul>
+    <h5 style="font-size:12px;color:var(--muted);margin:10px 0 6px">${t('fix')}</h5><ul class="dl">${p.fixes.map(f=>`<li class="s"><span class="b"></span><span>${f[0]}<small>${f[1]}</small></span></li>`).join("")}</ul></div>`}
+  let table="";
+  if(tp.table=='find'||tp.table=='edr'){const hs=new Set(scopeHospitals(sp.scope).map(h=>h.id)),cls=new Set(scopeHospitals(sp.scope).map(h=>h.cluster));
+    let list=(tp.table=='find'?D.find:D.edr).filter(x=>x.hospital?hs.has(x.hospital):cls.has(x.cluster));if(!list.length)list=(tp.table=='find'?D.find:D.edr).filter(x=>cls.has(x.cluster));
+    table=`<div class="card"><div class="row-head"><div><h3>${t('w_pat')}</h3><div class="hint">${tp.table=='find'?t('q_find'):t('q_ed')}</div></div></div>${list.length?patients(list.slice(0,10),tp.table=='find'?'find':'ed'):'—'}</div>`}
+  else{const rows=[...kids].sort((a,b)=>b.o.risk-a.o.risk),open=expanded['dt'+sp.id],rl2=open?rows:rows.slice(0,6);
+    table=`<div class="card"><div class="row-head"><div><h3>${!sp.scope||sp.scope.type=='n'?(lang=="ar"?"المناطق":"Regions"):t('w_tab')}</h3><div class="hint">${lang=="ar"?"مرتبة من الأخطر":"Sorted by risk"}</div></div></div><div class="tw"><table><thead><tr><th>${!sp.scope||sp.scope.type=='n'?t('region'):t('t_hosp')}</th><th>${t('riskScore')}</th><th>${t('sh_unref')}</th><th>${t('sh_icu_death')}</th><th>${t('sh_ed_return')}</th><th>${t('sh_wait_days')}</th><th>${t('t_top')}</th></tr></thead><tbody>
+    ${rl2.map(r=>`<tr class="lv-${LVL(r.o.risk)}"><td class="pname" style="white-space:nowrap">${r.label}</td><td>${lvBadge(r.o.risk)}</td><td>${fmt(r.o.unreferred)}</td><td class="${r.o.icu_death>15?'hot':''}">${r.o.icu_death}%</td><td class="${r.o.ed_return>15?'hot':''}">${r.o.ed_return}%</td><td class="${r.o.wait_days>3?'hot':''}">${r.o.wait_days}</td><td class="psub" style="white-space:nowrap">${t('sh_'+r.o.drivers[0])}</td></tr>`).join("")}</tbody></table></div>${rows.length>6?`<button class="more" onclick="expanded['dt${sp.id}']=!expanded['dt${sp.id}'];render()">${open?t('less'):t('more')} (${rows.length})</button>`:''}</div>`}
+  return `<div class="kpis k4">${kp}</div>
+   <div class="g2e"><div class="card"><div class="row-head"><div><h3>${t('w_rank')}: ${t(rl)}</h3><div class="hint">${!sp.scope||sp.scope.type=='n'?(lang=="ar"?"كل المناطق":"All regions"):cmp?(lang=="ar"?"مقارنة بكل المناطق · المنطقة المختارة مظللة":"Compared with all regions · selected region highlighted"):(lang=="ar"?"مستشفيات النطاق":"Hospitals in scope")}${rt!=null?` · ${lang=="ar"?"الخط = المستهدف":"line = target"}`:''}</div></div></div>${dbars(ranked,rk,ru,rt,'db'+sp.id)}</div>${second}</div>
+   ${table}`}
+function dateTxt(ms){return new Date(ms).toLocaleDateString(lang=="ar"?"ar-SA-u-nu-latn-ca-gregory":"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+function S_my(){
+  if(openDash){const sp=DASH.find(d=>d.id==openDash);if(sp)return `<div class="dhead"><button class="btn ghost" onclick="openDash=null;render()">${lang=="ar"?"→":"←"} ${t('back')}</button>
+     <div class="dtitle"><h2>${dashTitle(sp)}</h2><div class="hint">${t('scope')}: ${scopeName(sp.scope)} · ${t('builtBy')} · ${t('created')} ${dateTxt(sp.created)}${sp.q?` · “${sp.q}”`:''}</div></div>
+     <div class="dacts2"><button class="btn ghost" onclick="dashAsk('${sp.id}')">${t('askDash')}</button><button class="btn ghost" onclick="dashPDF('${sp.id}')">⬇ PDF</button><button class="btn ghost" onclick="dashRename('${sp.id}')">${t('rename')}</button><button class="btn red" onclick="dashDelete('${sp.id}')">${t('del')}</button></div></div>
+     <div id="dashview" class="screen on">${dashBody(sp)}</div>`;openDash=null}
+  const crit=DASH.filter(sp=>aggH(scopeHospitals(sp.scope)).risk>=65).length,last=[...DASH].sort((a,b)=>b.created-a.created)[0];
+  const cards=[...DASH].sort((a,b)=>b.created-a.created).map(sp=>{const o=aggH(scopeHospitals(sp.scope)),tp=TOPICS[sp.topic];
+    return `<div class="dcard lv-${LVL(o.risk)} ${o.risk>=65?'hotc':''}" onclick="openDash='${sp.id}';render();window.scrollTo(0,0)">
+     <div class="dct"><span class="tpc">${t('tp_'+sp.topic)}</span>${lvBadge(o.risk)}</div>
+     <b class="dn">${dashTitle(sp)}</b>
+     <div class="mk">${tp.kpis.slice(0,3).map(([l,k,u])=>`<div><small>${t(l)}</small><b class="${BAD[k]&&BAD[k](o)?'bad':''}">${fmt(o[k])}${u=='%'?'%':''}</b></div>`).join("")}</div>
+     <div class="spark">${scopeChildren(sp.scope).sort((a,b)=>b.o[tp.rank[1]]-a.o[tp.rank[1]]).slice(0,8).map(c=>{const mx=Math.max(...scopeChildren(sp.scope).map(x=>x.o[tp.rank[1]]))||1;return `<i style="height:${Math.max(8,100*c.o[tp.rank[1]]/mx)}%" class="${tp.rank[3]!=null&&c.o[tp.rank[1]]>tp.rank[3]?'r':''}"></i>`}).join("")}</div>
+     <div class="psub">${scopeName(sp.scope)} · ${dateTxt(sp.created)}</div></div>`}).join("");
+  return `<div class="kpis k4">
+   ${kpi(t('my_k1'),fmt(DASH.length),lang=="ar"?"محفوظة في هذا المتصفح":"Saved in this browser")}
+   ${kpi(t('my_k2'),`<span style="font-size:16px;white-space:normal;line-height:1.35;display:block">${last?dashTitle(last):'—'}</span>`,last?dateTxt(last.created):'')}
+   ${kpi(t('my_k3'),fmt(DASH.reduce((a,sp)=>a+TOPICS[sp.topic].kpis.length,0)),lang=="ar"?"تتحدث تلقائياً":"Updated automatically")}
+   ${kpi(t('my_k4'),fmt(crit),lang=="ar"?"تحتاج متابعة":"Need attention",crit?'risk':'')}
+  </div>
+  <div class="card"><div class="row-head"><div><h3>${t('my_list')}</h3><div class="hint">${t('my_list_h')}</div></div><div class="r"><button class="btn" onclick="openChat();qin.value=lang=='ar'?'ابني لي لوحة عن ':'Build me a dashboard about ';qin.focus()">+ ${t('my_new')}</button></div></div>
+   <div class="dgrid">${cards}</div></div>
+  <div class="card"><div class="row-head"><div><h3>${t('sug_t')}</h3><div class="hint">${t('sug_h')}</div></div></div><div class="dgrid">${dashSuggestions().map(g=>`<div class="dcard sug"><div class="dct"><span class="tpc">${t('tp_'+g.topic)}</span>${lvBadge(g.risk)}</div><b class="dn">${g.title}</b><div class="psub">${g.why}</div><button class="btn" onclick='openChat();answer(${JSON.stringify(g.q)})'>▦ ${t('buildIt')}</button></div>`).join("")}</div></div>`}
+function dashSuggestions(){const ar=lang=="ar",have=new Set(DASH.map(d=>d.topic+(d.scope.id||'')));const out=[];
+  const icu=[...D.regions].sort((a,b)=>b.icu_death-a.icu_death)[0],wait=[...D.regions].sort((a,b)=>b.wait_days-a.wait_days)[0],code=[...D.regions].sort((a,b)=>b.uncoded-a.uncoded)[0],unref=[...D.regions].sort((a,b)=>b.unreferred-a.unreferred)[0];
+  [['eol',icu,ar?`${icu.icu_death}% من الوفيات في العناية المركزة — الأعلى في المملكة`:`${icu.icu_death}% of deaths in the ICU — the highest in the Kingdom`,ar?`ابني لي لوحة عن جودة آخر أيام الحياة في ${nm(icu)}`:`Build me a dashboard on last-month-of-life quality in ${nm(icu)}`],
+   ['wait',wait,ar?`${wait.wait_days} يوم انتظار لقبول التحويلة — الأطول`:`${wait.wait_days} days waiting for referral acceptance — the longest`,ar?`ابني لي لوحة عن انتظار التحويلات والأسرّة في ${nm(wait)}`:`Build me a dashboard on referral waits and beds in ${nm(wait)}`],
+   ['unref',unref,ar?`${fmt(unref.unreferred)} مريض بدون تحويلة — أكبر عدد`:`${fmt(unref.unreferred)} patients with no referral — the most`,ar?`ابني لي لوحة عن المرضى غير المحوّلين في ${nm(unref)}`:`Build me a dashboard on unreferred patients in ${nm(unref)}`],
+   ['code',code,ar?`${fmt(code.uncoded)} حالة تلطيفية بدون رمز Z51.5`:`${fmt(code.uncoded)} palliative cases without Z51.5`,ar?`ابني لي لوحة عن الترميز في ${nm(code)}`:`Build me a dashboard on coding in ${nm(code)}`]]
+  .forEach(([topic,r,why,q])=>{if(!have.has(topic+r.code)&&out.length<3)out.push({topic,risk:r.risk,title:`${t('tp_'+topic)} — ${nm(r)}`,why,q})});return out}
+function dashAsk(id){const sp=DASH.find(d=>d.id==id);openChat();answer(lang=="ar"?`حلل لي ${t('tp_'+sp.topic)} في ${scopeName(sp.scope)}`:`Analyse ${t('tp_'+sp.topic).toLowerCase()} in ${scopeName(sp.scope)}`)}
+function dashRename(id){const sp=DASH.find(d=>d.id==id),n=prompt(t('newName'),dashTitle(sp));if(n&&n.trim()){sp.name=n.trim();dashSave();openDash=id;render()}}
+function dashDelete(id){if(!confirm(t('confirmDel')))return;DASH=DASH.filter(d=>d.id!=id);dashSave();toast(t('dashDeleted'));render()}
+async function dashPDF(id){if(!libsReady(['html2canvas','jspdf']))return;const sp=DASH.find(d=>d.id==id),el=document.getElementById('content');toast(t('genFile'));
+  const cv=await html2canvas(el,{scale:1.5,backgroundColor:getComputedStyle(document.body).backgroundColor});const pdf=new jspdf.jsPDF({unit:"pt",format:"a4",orientation:"landscape"}),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
+  const ih=cv.height*pw/cv.width,img=cv.toDataURL("image/jpeg",0.9);let y=0;while(y<ih){if(y>0)pdf.addPage();pdf.addImage(img,"JPEG",0,-y,pw,ih);y+=ph}
+  pdf.save(`${dashTitle(sp).replace(/[^\p{L}\p{N} ]/gu,'').trim()}.pdf`);toast(t('fileReady'));openDash=id}
+/* -- the assistant builds a dashboard when asked -- */
+const WANTS_DASH=/داشبورد|داش بورد|لوحة|لوحه|dashboard|\bboard\b/i;
+function buildDashboard(q,fromIdx){const sp=fromIdx!=null?Object.assign(makeSpec(ANS[fromIdx].q),{q:ANS[fromIdx].q}):makeSpec(q);DASH.push(sp);dashSave();renderNav();if(screen=='my')render();return sp}
+function dashChatCard(sp){const o=aggH(scopeHospitals(sp.scope)),tp=TOPICS[sp.topic];let pool=scopeChildren(sp.scope);if(pool.length<5&&sp.scope.type!='n'){const myR=sp.scope.type=='r'?sp.scope.id:sp.scope.type=='c'?CL[sp.scope.id].region:HS[sp.scope.id].region;pool=D.regions.map(r=>({label:nm(r),o:r}))}const kids=pool.sort((a,b)=>b.o[tp.rank[1]]-a.o[tp.rank[1]]).slice(0,5);
+  return `<h4>${dashTitle(sp)}</h4><p>${lang=="ar"?`بنيت لك لوحة عن ${t('tp_'+sp.topic)} في ${scopeName(sp.scope)}: 4 مؤشرات، ترتيب ${!sp.scope||sp.scope.type=='n'?'المناطق':'المستشفيات'}، ${tp.trend?'رسم شهري':'قراءة بالأسباب والحلول'}، وجدول تفصيلي. حفظتها في لوحاتي وتتحدث مع البيانات تلقائياً.`:`I built a ${t('tp_'+sp.topic).toLowerCase()} dashboard for ${scopeName(sp.scope)}: 4 indicators, a ${!sp.scope||sp.scope.type=='n'?'region':'hospital'} ranking, ${tp.trend?'a monthly chart':'causes and solutions'}, and a detail table. It is saved in My dashboards and stays up to date with the data.`}</p>
+   <div class="kp">${tp.kpis.slice(0,3).map(([l,k,u])=>`<div>${t(l)}<b><bdi>${fmt(o[k])}${u=='%'?'%':''}</bdi></b></div>`).join("")}</div>
+   ${miniChart({labels:kids.map(k=>k.label),values:kids.map(k=>k.o[tp.rank[1]]),unit:tp.rank[2]=='%'?'%':'',target:tp.rank[3]})}
+   <div class="ex"><button class="go" onclick="chat.classList.remove('open');openDash='${sp.id}';go('my')">${t('openDash')} ${lang=="ar"?"←":"→"}</button></div>`}
+function answerDash(q,fromIdx){if(fromIdx==null){sugs.style.display='none';addMsg('u',q)}
+  const st=document.createElement('div');st.className='steps';st.innerHTML=t('buildSteps').map(x=>`<div>${x}</div>`).join("");msgs.appendChild(st);msgs.scrollTop=1e6;
+  const ds=[...st.children];ds.forEach((d,i)=>setTimeout(()=>{d.classList.add('on');if(i)ds[i-1].classList.add('ok')},i*420));
+  setTimeout(()=>{ds.at(-1).classList.add('ok');const sp=buildDashboard(q,fromIdx);setTimeout(()=>{st.remove();const d=document.createElement('div');d.className='m a rich';d.innerHTML=dashChatCard(sp);msgs.appendChild(d);reveal(d);toast(t('dashSaved'))},300)},ds.length*420+150)}
 
 
 logo.src=LOGO_W;render();
