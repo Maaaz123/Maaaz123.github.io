@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maaz Majid — Data &amp; AI Lead</title>
-<meta name="description" content="Maaz Majid, Data & AI Lead and enterprise data platform architect. 10+ years building governed data platforms for healthcare, government and finance.">
+<meta name="description" content="Maaz Majid, Data &amp; AI Lead and enterprise data platform architect in Toronto. 10+ years building governed data and AI platforms for healthcare, government, finance and consumer businesses. Building STRAVIQ and DataVital AI.">
 <meta name="theme-color" content="#0A1428">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1428'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%23EBDDC3'%3EMM%3C/text%3E%3Ccircle cx='51' cy='15' r='5' fill='%23FF8A3D'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -233,6 +233,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .lnk{display:inline-block;margin-top:26px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--ember);padding-bottom:3px}
 .lnk:hover{color:var(--ember)}
 .pipe{width:100%;height:auto;direction:ltr}
+.now2{padding-top:0}
+.tag i.blue{background:var(--cobalt);animation:none}
+.doms{list-style:none;counter-reset:d;border-top:1px solid var(--rule)}
+.doms li{display:flex;align-items:baseline;gap:18px;padding:20px 0;border-bottom:1px solid var(--rule);font-size:clamp(20px,2.2vw,28px);font-weight:500;transition:color .3s,padding .3s}
+.doms li::before{counter-increment:d;content:counter(d,decimal-leading-zero);font-size:14px;color:var(--cobalt);font-variant-numeric:tabular-nums;min-width:26px}
+.doms li:hover{color:var(--ember);padding-inline-start:10px}
+.expertise{margin-top:9vh;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,60px);border-top:1px solid var(--rule);padding-top:34px}
+.expertise h3{font-size:15px;font-weight:500;color:var(--ember);margin-bottom:10px}
+.expertise p{color:var(--dim);font-size:16.5px;max-width:42ch}
+@media(max-width:860px){.expertise{grid-template-columns:1fr}}
 .pipe .node rect{fill:var(--night2);stroke:rgba(235,221,195,.22)}
 .pipe .node text{fill:var(--sand);font:500 15px var(--f)}
 .pipe .node .sub{fill:var(--dim);font-size:11.5px;font-weight:300}
@@ -296,10 +306,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 @media(max-width:760px){.row-h{grid-template-columns:1fr 24px}.row-h .yr{grid-column:1/-1;order:-1}.row-h .og{grid-column:1}.row-b ul{margin-inline-start:0}}
 
 /* SKILLS + EDU */
-.kit{padding:10vh clamp(20px,4vw,48px);max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.kit{padding:10vh clamp(20px,4vw,48px);max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:36px}
 .kit h3{font-size:15px;font-weight:500;color:var(--ember);margin-bottom:16px}
 .kit ul{list-style:none}
-.kit li{font-size:clamp(17px,1.4vw,20px);padding:3px 0;color:var(--sand)}
+.kit li{font-size:clamp(15.5px,1.2vw,18px);padding:3px 0;color:var(--sand)}
 @media(max-width:900px){.kit{grid-template-columns:1fr 1fr}}
 .edu{padding:6vh clamp(20px,4vw,48px) 14vh;max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid var(--rule)}
 .edu div{padding-top:30px}
@@ -391,28 +401,45 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
     </div>
   </section>
 
-  <section class="statement" id="about"><p id="stmt"></p></section>
+  <section class="statement" id="about"><p id="stmt"></p>
+    <div class="expertise">
+      <div class="rv"><h3 data-t="f_arch"></h3><p data-t="f_arch_t"></p></div>
+      <div class="rv"><h3 data-t="f_ai"></h3><p data-t="f_ai_t"></p></div>
+      <div class="rv"><h3 data-t="f_lead"></h3><p data-t="f_lead_t"></p></div>
+    </div>
+  </section>
 
   <section class="now" id="now">
     <div class="rv">
       <span class="tag"><i></i><span data-t="v_now"></span></span>
-      <h2>DataVital AI</h2>
-      <p class="lede" data-t="dv_kicker"></p>
-      <ul id="dv-list"></ul>
-      <p class="note" data-t="dv_note"></p>
-      <a class="lnk" href="https://demo.datavital.io" target="_blank" rel="noopener" data-t="dv_demo"></a>
+      <h2>STRAVIQ</h2>
+      <p class="lede" data-t="sq_kicker"></p>
+      <ul id="sq-list"></ul>
+      <p class="note" data-t="sq_note"></p>
+      <a class="lnk" href="https://straviq.io" target="_blank" rel="noopener" data-t="sq_link"></a>
     </div>
-    <svg class="pipe rv" id="pipe" viewBox="0 0 460 330" role="img" aria-label="DataVital AI architecture">
+    <svg class="pipe rv" id="pipe" viewBox="0 0 460 330" role="img" aria-label="STRAVIQ architecture">
       <path class="edge" id="e1" d="M200 50 H270"/><path class="edge" id="e2" d="M355 74 V144"/>
       <path class="edge" id="e3" d="M200 168 H270"/><path class="edge" id="e4" d="M355 192 V227 H120 V262"/>
       <path class="edge" id="e5" d="M200 286 H270"/>
-      <g class="node"><rect x="40" y="26" width="160" height="48" rx="3"/><text x="58" y="50">Amazon S3</text><text class="sub" x="58" y="66" data-t="n_store"></text></g>
-      <g class="node core"><rect x="270" y="26" width="170" height="48" rx="3"/><text x="288" y="50">PostgreSQL</text><text class="sub" x="288" y="66" data-t="n_wh"></text></g>
+      <g class="node"><rect x="40" y="26" width="160" height="48" rx="3"/><text x="58" y="50">POS · ERP</text><text class="sub" x="58" y="66" data-t="n_src"></text></g>
+      <g class="node core"><rect x="270" y="26" width="170" height="48" rx="3"/><text x="288" y="50">Snowflake</text><text class="sub" x="288" y="66" data-t="n_wh"></text></g>
       <g class="node"><rect x="40" y="144" width="160" height="48" rx="3"/><text x="58" y="168">Airflow</text><text class="sub" x="58" y="184" data-t="n_orch"></text></g>
       <g class="node"><rect x="270" y="144" width="170" height="48" rx="3"/><text x="288" y="168">dbt</text><text class="sub" x="288" y="184" data-t="n_dbx"></text></g>
       <g class="node"><rect x="40" y="262" width="160" height="48" rx="3"/><text x="58" y="286" data-t="n_ai"></text><text class="sub" x="58" y="302" data-t="n_api"></text></g>
-      <g class="node"><rect x="270" y="262" width="170" height="48" rx="3"/><text x="288" y="286">React</text><text class="sub" x="288" y="302" data-t="n_app"></text></g>
+      <g class="node"><rect x="270" y="262" width="170" height="48" rx="3"/><text x="288" y="286">React · WhatsApp</text><text class="sub" x="288" y="302" data-t="n_app"></text></g>
     </svg>
+  </section>
+
+  <section class="now now2" id="datavital">
+    <div class="rv">
+      <span class="tag"><i class="blue"></i><span data-t="dv_tag"></span></span>
+      <h2>DataVital AI</h2>
+      <p class="lede" data-t="dv_kicker"></p>
+      <ul id="dv-list"></ul>
+      <a class="lnk" id="dv-link" href="/datavital/story/" target="_blank" rel="noopener" data-t="dv_demo"></a>
+    </div>
+    <ol class="doms rv" id="dv-doms"></ol>
   </section>
 
   <section class="hz" id="projects">
@@ -445,7 +472,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
         <li><button class="ct-row" data-copy="maaaz.majid@gmail.com"><span class="lb" data-t="l_email"></span><span class="vl" dir="ltr">maaaz.majid@gmail.com</span><span class="hint" data-t="l_copy"></span></button></li>
         <li><a class="ct-row" href="https://www.linkedin.com/in/maaz-majid-33100a135/" target="_blank" rel="noopener"><span class="lb">LinkedIn</span><span class="vl" dir="ltr">in/maaz-majid</span><span class="hint" data-t="l_open"></span></a></li>
         <li><a class="ct-row" href="https://github.com/Maaaz123" target="_blank" rel="noopener"><span class="lb">GitHub</span><span class="vl" dir="ltr">Maaaz123</span><span class="hint" data-t="l_open"></span></a></li>
-        <li><a class="ct-row" href="https://demo.datavital.io" target="_blank" rel="noopener"><span class="lb" data-t="l_demo"></span><span class="vl" dir="ltr">demo.datavital.io</span><span class="hint" data-t="l_open"></span></a></li>
+        <li><a class="ct-row" href="https://straviq.io" target="_blank" rel="noopener"><span class="lb">STRAVIQ</span><span class="vl" dir="ltr">straviq.io</span><span class="hint" data-t="l_open"></span></a></li>
+        <li><a class="ct-row" href="/datavital/story/" target="_blank" rel="noopener"><span class="lb" data-t="l_demo"></span><span class="vl" dir="ltr">maazmajid.com/datavital</span><span class="hint" data-t="l_open"></span></a></li>
       </ul>
     </div>
     <div class="c-foot"><span>© <span id="yr"></span> <span data-t="foot"></span></span><span data-t="where"></span></div>
@@ -455,43 +483,53 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 
 <script>
 const S={
-en:{nav_about:"About",nav_dv:"DataVital AI",nav_prj:"Projects",nav_exp:"Experience",nav_skills:"Skills",nav_contact:"Contact",lang:"عربي",
-where:"Halifax, Nova Scotia, Canada",first:"Maaz",last:"Majid",
-role:"<b>Data &amp; AI Lead</b> and enterprise data platform architect, building governed data foundations for healthcare, government and finance.",
+en:{nav_about:"About",nav_dv:"Products",nav_prj:"Projects",nav_exp:"Experience",nav_skills:"Skills",nav_contact:"Contact",lang:"عربي",
+where:"Toronto, Ontario, Canada",first:"Maaz",last:"Majid",
+role:"<b>Data &amp; AI Lead</b> and enterprise data platform architect, building governed data and AI platforms for healthcare, government, finance and consumer businesses.",
 cta_work:"See my projects",cta_contact:"Get in touch",v_years:"Years in data",v_now:"Building now",
-h_about:"About",about:"Data & AI leader with 10+ years of experience architecting and delivering enterprise data platforms across national healthcare, government, financial services and consumer data. I turn fragmented enterprise data into governed, reusable products.",
-f_arch:"Architecture",f_arch_t:"Lakehouse and data warehousing, data integration, customer data platforms, data governance, AI-ready data products.",
-f_lead:"Leadership",f_lead_t:"Technical architecture, engineering team leadership, delivery planning, stakeholder alignment, CI/CD and platform handover.",
-h_dv:"What I'm building",dv_kicker:"Intelligent hospital data & AI platform",
-dv:["Leading architecture and product development of an AI-enabled platform that unifies hospital clinical, administrative and operational data for decision support.","A lean AWS stack: raw files land in S3, Airflow orchestrates, a single PostgreSQL instance on RDS is the warehouse, and dbt models it.","Hospital-facing React interfaces for patient flow, emergency department, capacity and resource optimization.","An AI layer that explains what the numbers mean, the heart of the product."],
-dv_note:"Product under development. No production hospital rollout yet.",dv_demo:"Open the live demo",
-n_store:"raw files",n_wh:"warehouse on RDS",n_orch:"orchestration",n_dbx:"modelling",n_api:"explains the numbers",n_app:"hospital apps",n_ai:"AI layer",skip:"Skip the story",cv:"Download CV",worked:"Worked with",
-h_prj:"Enterprise projects",h_exp:"Experience",h_skills:"Technical toolkit",h_edu:"Education & languages",
+h_about:"About",about:"Data & AI leader with 10+ years of experience architecting and delivering enterprise data platforms for national healthcare, government, financial services and consumer organizations. I lead engineering teams from discovery and architecture through implementation, testing and handover, turning fragmented data into governed, reusable data products.",
+f_arch:"Architecture",f_arch_t:"Lakehouse and data warehousing, data integration, customer data platforms, multi-tenant SaaS data platforms, semantic layers, data governance and quality.",
+f_ai:"Applied AI",f_ai_t:"Natural-language analytics over semantic views, AI agents with grounded answers, LLM-assisted source mapping, conversational analytics on WhatsApp.",
+f_lead:"Leadership",f_lead_t:"Technical architecture, engineering team leadership, product ownership, delivery planning, stakeholder alignment, CI/CD and GitOps, platform handover.",
+h_dv:"What I'm building",
+sq_kicker:"AI analytics platform for businesses with many branches. Saudi Arabia, since Nov 2026.",
+sq:["Reconciles a business's POS, ERP, delivery-app and bank data and tells managers every day where each branch makes or loses money.","Multi-tenant SaaS on AWS and Snowflake: a database per customer with Bronze, Silver, Gold and semantic layers, and 273 dbt models with contracts and tests.","Ask STRAVIQ, an AI analyst on Snowflake Cortex that answers in Arabic or English with every figure grounded in the data, also on WhatsApp.","Strictly incremental connectors for Odoo, Foodics, SAP Business One, Zid, Salla, Qoyod and more. AI reads a new system and proposes its mapping, so a new POS or ERP is added in days."],
+sq_note:"First customer's history loaded: 40M+ ERP and 7M+ POS records across 70+ ERP models.",sq_link:"Visit straviq.io",
+dv_tag:"Also building",dv_kicker:"NextGen USA's hospital data and AI platform for the Saudi market.",
+dv:["Patient flow and beds across the emergency department, inpatient wards, ICU and outpatient clinics, plus revenue leakage.","An AI assistant and an AI agent for each hospital domain.","Everything as code and built to run on any cloud, live on AWS: PostgreSQL, a dbt star schema and semantic layer with data-quality rules, Airflow and React."],
+dv_demo:"Read the DataVital story",dv_doms:["Emergency department","Inpatient wards and beds","Intensive care","Outpatient clinics","Revenue leakage"],
+n_src:"Odoo, Foodics, SAP B1",n_wh:"Bronze → Gold",n_orch:"incremental loads",n_dbx:"273 models",n_ai:"Ask STRAVIQ",n_api:"Snowflake Cortex",n_app:"40+ screens",skip:"Skip the story",cv:"Download CV",worked:"Worked with",
+h_prj:"Enterprise projects at NextGen USA",h_exp:"Experience",h_skills:"Technical toolkit",h_edu:"Education & languages",
 ed1:"MSc, Data Science",ed2:"BSc, Information Technology",ed2_s:"National Ribat University",lang_h:"Languages",lang1:"Arabic, native",lang2:"English, professional working proficiency",
-h_contact:"Let's build something with data",c_text:"Open to conversations about data platforms, healthcare analytics and applied AI.",copied:"Copied",foot:"Maaz Majid",l_email:"Email",l_copy:"Copy",l_open:"Open",l_demo:"Live demo",present:"Present",
-sk:[["Data & AI","Snowflake,Snowflake Cortex,Databricks,BigQuery,SQL Server,PostgreSQL,Cloudera CDP"],["Engineering","Python,SQL,Airbyte,OpenLake,dbt,Lakeflow Declarative Pipelines,Apache Airflow,Dagster,Spark,Kafka,Flink"],["Cloud & DevOps","Azure,ADLS Gen2,GCP,AWS,Kubernetes / GKE,Terraform,Azure DevOps,GitLab,Argo CD,Databricks Asset Bundles"],["Applications & BI","React,FastAPI,Streamlit,Power BI,OpenMetadata,Data governance,Data quality"]]},
-ar:{nav_about:"نبذة",nav_dv:"DataVital AI",nav_prj:"المشاريع",nav_exp:"الخبرات",nav_skills:"المهارات",nav_contact:"تواصل",lang:"English",
-where:"هاليفاكس، نوفا سكوشا، كندا",first:"معاذ",last:"ماجد",
-role:"<b>قائد البيانات والذكاء الاصطناعي</b> ومعماري منصات بيانات مؤسسية، أبني أسس بيانات موثوقة ومحوكمة للقطاع الصحي والحكومي والمالي.",
+h_contact:"Let's build something with data",c_text:"Open to conversations about data platforms, healthcare analytics and applied AI.",copied:"Copied",foot:"Maaz Majid",l_email:"Email",l_copy:"Copy",l_open:"Open",l_demo:"DataVital AI",present:"Present",
+sk:[["Data & AI","Snowflake,Snowflake Cortex Analyst,Snowflake semantic views,Databricks,BigQuery,SQL Server,PostgreSQL,Oracle,Cloudera CDP"],["Engineering","Python,SQL,dbt,Airbyte,Dagster,Apache Airflow,Astronomer Cosmos,Spark,Kafka,Flink"],["Cloud & DevOps","GCP,AWS,Azure,Docker,Kubernetes (GKE),Terraform,Snowflake DCM,Argo CD,GitHub Actions,GitLab CI/CD"],["Apps, BI & governance","React,Vite,FastAPI,Streamlit,Power BI,OpenMetadata,Data quality"],["Business systems & APIs","Odoo,SAP Business One,Foodics,Zid,Salla,Qoyod,Daftra,Zoho Books,WhatsApp Business API,Google Places API"]]},
+ar:{nav_about:"نبذة",nav_dv:"منتجاتي",nav_prj:"المشاريع",nav_exp:"الخبرات",nav_skills:"المهارات",nav_contact:"تواصل",lang:"English",
+where:"تورنتو، أونتاريو، كندا",first:"معاذ",last:"ماجد",
+role:"<b>قائد البيانات والذكاء الاصطناعي</b> ومعماري منصات بيانات مؤسسية، أبني منصات بيانات وذكاء اصطناعي محوكمة للقطاع الصحي والحكومي والمالي وقطاع الأعمال.",
 cta_work:"شاهد مشاريعي",cta_contact:"تواصل معي",v_years:"سنوات في البيانات",v_now:"أعمل عليه الآن",
-h_about:"نبذة",about:"قائد في مجال البيانات والذكاء الاصطناعي بخبرة تتجاوز 10 سنوات في تصميم وتنفيذ منصات البيانات المؤسسية في الرعاية الصحية الوطنية والقطاع الحكومي والخدمات المالية وبيانات العملاء. أحوّل البيانات المتفرقة في المؤسسات إلى منتجات بيانات محوكمة وقابلة لإعادة الاستخدام.",
-f_arch:"المعمارية",f_arch_t:"بحيرات ومستودعات البيانات، تكامل البيانات، منصات بيانات العملاء، حوكمة البيانات، ومنتجات بيانات جاهزة للذكاء الاصطناعي.",
-f_lead:"القيادة",f_lead_t:"المعمارية التقنية، قيادة فرق الهندسة، تخطيط التسليم، مواءمة أصحاب المصلحة، CI/CD وتسليم المنصات.",
-h_dv:"ما أبنيه الآن",dv_kicker:"منصة ذكية لبيانات المستشفيات والذكاء الاصطناعي",
-dv:["أقود معمارية وتطوير منصة مدعومة بالذكاء الاصطناعي توحّد البيانات السريرية والإدارية والتشغيلية في المستشفيات لدعم القرار.","بنية خفيفة على AWS: الملفات الخام في S3، و Airflow للجدولة، و PostgreSQL واحد على RDS كمستودع بيانات، و dbt للنمذجة.","واجهات React لفرق المستشفى: تدفق المرضى، الطوارئ، السعة السريرية، وتحسين استخدام الموارد.","طبقة ذكاء اصطناعي تشرح معنى الأرقام، وهي قلب المنتج."],
-dv_note:"المنتج قيد التطوير، ولم يُطلق بعد في مستشفى بشكل فعلي.",dv_demo:"افتح النسخة التجريبية",
-n_store:"ملفات خام",n_wh:"مستودع على RDS",n_orch:"جدولة",n_dbx:"نمذجة",n_api:"تشرح الأرقام",n_app:"تطبيقات المستشفى",n_ai:"طبقة الذكاء",skip:"تخطّى القصة",cv:"حمّل السيرة الذاتية",worked:"عملت مع",
-h_prj:"مشاريع مؤسسية",h_exp:"الخبرات",h_skills:"الأدوات التقنية",h_edu:"التعليم واللغات",
+h_about:"نبذة",about:"قائد في مجال البيانات والذكاء الاصطناعي بخبرة تتجاوز 10 سنوات في تصميم وتنفيذ منصات البيانات المؤسسية للرعاية الصحية الوطنية والجهات الحكومية والخدمات المالية وقطاع الأعمال. أقود فرق الهندسة من الاكتشاف والمعمارية إلى التنفيذ والاختبار والتسليم، وأحوّل البيانات المتفرقة إلى منتجات بيانات محوكمة وقابلة لإعادة الاستخدام.",
+f_arch:"المعمارية",f_arch_t:"بحيرات ومستودعات البيانات، تكامل البيانات، منصات بيانات العملاء، منصات SaaS متعددة العملاء، الطبقات الدلالية، حوكمة البيانات وجودتها.",
+f_ai:"الذكاء الاصطناعي التطبيقي",f_ai_t:"تحليلات باللغة الطبيعية فوق الطبقة الدلالية، وكلاء ذكاء اصطناعي بإجابات مسنودة بالبيانات، ربط المصادر بمساعدة النماذج اللغوية، وتحليلات محادثة على واتساب.",
+f_lead:"القيادة",f_lead_t:"المعمارية التقنية، قيادة فرق الهندسة، ملكية المنتج، تخطيط التسليم، مواءمة أصحاب المصلحة، CI/CD و GitOps، وتسليم المنصات.",
+h_dv:"ما أبنيه الآن",
+sq_kicker:"منصة تحليلات بالذكاء الاصطناعي للشركات متعددة الفروع. السعودية، منذ نوفمبر 2026.",
+sq:["تطابق بيانات نقاط البيع والـ ERP وتطبيقات التوصيل والبنك، وتقول للمدير كل يوم وين كل فرع يربح ووين يخسر.","منصة SaaS متعددة العملاء على AWS و Snowflake: قاعدة بيانات لكل عميل بطبقات Bronze و Silver و Gold والطبقة الدلالية، و273 نموذج dbt مع العقود والاختبارات.","Ask STRAVIQ: محلل ذكي على Snowflake Cortex يجاوب بالعربي أو الإنجليزي، وكل رقم مسنود بالبيانات، ومتاح على واتساب كمان.","موصلات تحميل تزايدي لـ Odoo و Foodics و SAP Business One و Zid و Salla و قيود وغيرها. الذكاء الاصطناعي يقرأ النظام الجديد ويقترح الربط، فأي نظام نقاط بيع أو ERP جديد ينضاف في أيام."],
+sq_note:"أول عميل: تحميل أكثر من 40 مليون سجل ERP و7 ملايين سجل نقاط بيع عبر أكثر من 70 نموذج ERP.",sq_link:"زر straviq.io",
+dv_tag:"وأعمل كذلك على",dv_kicker:"منصة NextGen USA لبيانات المستشفيات والذكاء الاصطناعي للسوق السعودي.",
+dv:["تدفق المرضى والأسرّة في الطوارئ والتنويم والعناية المركزة والعيادات الخارجية، وتسرّب الإيرادات.","مساعد ذكي، ووكيل ذكاء اصطناعي لكل قسم في المستشفى.","كل شي ككود، ومصممة تشتغل على أي سحابة، وتشتغل حالياً على AWS: PostgreSQL، ونموذج نجمي وطبقة دلالية في dbt مع قواعد جودة البيانات، و Airflow و React."],
+dv_demo:"اقرأ قصة DataVital",dv_doms:["الطوارئ","التنويم والأسرّة","العناية المركزة","العيادات الخارجية","تسرّب الإيرادات"],
+n_src:"Odoo، Foodics، SAP B1",n_wh:"Bronze → Gold",n_orch:"تحميل تزايدي",n_dbx:"273 نموذج",n_ai:"Ask STRAVIQ",n_api:"Snowflake Cortex",n_app:"أكثر من 40 شاشة",skip:"تخطّى القصة",cv:"حمّل السيرة الذاتية",worked:"عملت مع",
+h_prj:"مشاريع مؤسسية في NextGen USA",h_exp:"الخبرات",h_skills:"الأدوات التقنية",h_edu:"التعليم واللغات",
 ed1:"ماجستير علم البيانات",ed2:"بكالوريوس تقنية المعلومات",ed2_s:"جامعة الرباط الوطني",lang_h:"اللغات",lang1:"العربية، اللغة الأم",lang2:"الإنجليزية، كفاءة مهنية",
-h_contact:"خلنا نبني شي بالبيانات",c_text:"مفتوح للتواصل حول منصات البيانات وتحليلات الرعاية الصحية والذكاء الاصطناعي التطبيقي.",copied:"تم النسخ",foot:"معاذ ماجد",l_email:"الإيميل",l_copy:"نسخ",l_open:"فتح",l_demo:"النسخة التجريبية",present:"حالياً",
-sk:[["البيانات والذكاء الاصطناعي","Snowflake,Snowflake Cortex,Databricks,BigQuery,SQL Server,PostgreSQL,Cloudera CDP"],["الهندسة","Python,SQL,Airbyte,OpenLake,dbt,Lakeflow Declarative Pipelines,Apache Airflow,Dagster,Spark,Kafka,Flink"],["السحابة و DevOps","Azure,ADLS Gen2,GCP,AWS,Kubernetes / GKE,Terraform,Azure DevOps,GitLab,Argo CD,Databricks Asset Bundles"],["التطبيقات وذكاء الأعمال","React,FastAPI,Streamlit,Power BI,OpenMetadata,حوكمة البيانات,جودة البيانات"]]}
+h_contact:"خلنا نبني شي بالبيانات",c_text:"مفتوح للتواصل حول منصات البيانات وتحليلات الرعاية الصحية والذكاء الاصطناعي التطبيقي.",copied:"تم النسخ",foot:"معاذ ماجد",l_email:"الإيميل",l_copy:"نسخ",l_open:"فتح",l_demo:"DataVital AI",present:"حالياً",
+sk:[["البيانات والذكاء الاصطناعي","Snowflake,Snowflake Cortex Analyst,Snowflake semantic views,Databricks,BigQuery,SQL Server,PostgreSQL,Oracle,Cloudera CDP"],["الهندسة","Python,SQL,dbt,Airbyte,Dagster,Apache Airflow,Astronomer Cosmos,Spark,Kafka,Flink"],["السحابة و DevOps","GCP,AWS,Azure,Docker,Kubernetes (GKE),Terraform,Snowflake DCM,Argo CD,GitHub Actions,GitLab CI/CD"],["التطبيقات وذكاء الأعمال والحوكمة","React,Vite,FastAPI,Streamlit,Power BI,OpenMetadata,جودة البيانات"],["أنظمة الأعمال والـ APIs","Odoo,SAP Business One,Foodics,Zid,Salla,قيود,دفترة,Zoho Books,WhatsApp Business API,Google Places API"]]}
 };
 
 const PROJECTS=[
 {org:{en:"Health Holding Company (HHC)",ar:"الشركة القابضة للصحة"},name:{en:"National healthcare data platform",ar:"منصة بيانات الرعاية الصحية الوطنية"},loc:{en:"Saudi Arabia",ar:"السعودية"},
- figs:[["117",{en:"Airbyte streams",ar:"مسار Airbyte"}],["392",{en:"passing dbt checks",ar:"فحص dbt ناجح"}],["313",{en:"passing tests",ar:"اختبار ناجح"}]],
- b:{en:["Led data platform architecture across a national healthcare landscape of 315+ hospitals and 2,000+ care centers, with multiple HIS platforms and heterogeneous databases.","Designed a Snowflake analytical foundation on GCP/GKE with Airbyte ingestion, Dagster orchestration, dbt transformations and Argo CD GitOps.","Aligned data domains across ED, outpatient, inpatient, ICU, pharmacy, labs, radiology and surgery for reliable cross-system reporting.","Institution counts describe the healthcare landscape, not verified live integrations."],
-    ar:["قدت معمارية منصة البيانات في منظومة صحية وطنية تضم أكثر من 315 مستشفى و2,000 مركز رعاية، مع أنظمة معلومات صحية متعددة وقواعد بيانات متنوعة.","صممت أساساً تحليلياً على Snowflake فوق GCP/GKE مع Airbyte للاستيعاب و Dagster للجدولة و dbt للتحويل و Argo CD للنشر.","وحّدت نطاقات البيانات للطوارئ والعيادات الخارجية والتنويم والعناية المركزة والصيدلية والمختبرات والأشعة والعمليات.","أعداد المنشآت تصف المنظومة الصحية، وليست تكاملات مباشرة تم التحقق منها."]},
+ figs:[["117",{en:"ingestion streams",ar:"مسار استيعاب"}],["700+",{en:"automated tests and dbt checks",ar:"اختبار آلي وفحص dbt"}],["315+",{en:"hospitals in the network",ar:"مستشفى في الشبكة"}]],
+ b:{en:["Architected the analytical data platform for a national provider network of 315+ hospitals and 2,000+ care centers, across multiple HIS platforms, clinical applications and databases.","Built a Snowflake foundation on GCP/GKE with Airbyte ingestion, Dagster orchestration, dbt modeling and Argo CD GitOps deployment.","Unified clinical domains (ED, outpatient, inpatient, ICU, pharmacy, labs, radiology, surgery) for consistent cross-system reporting: 117 ingestion streams validated by 700+ automated tests and dbt checks."],
+    ar:["صممت المنصة التحليلية لشبكة صحية وطنية تضم أكثر من 315 مستشفى و2,000 مركز رعاية، عبر أنظمة معلومات صحية وتطبيقات سريرية وقواعد بيانات متعددة.","بنيت أساساً على Snowflake فوق GCP/GKE مع Airbyte للاستيعاب و Dagster للجدولة و dbt للنمذجة و Argo CD للنشر بـ GitOps.","وحّدت النطاقات السريرية (الطوارئ، العيادات الخارجية، التنويم، العناية المركزة، الصيدلية، المختبرات، الأشعة، العمليات) لتقارير متسقة بين الأنظمة: 117 مسار استيعاب تم التحقق منها بأكثر من 700 اختبار آلي وفحص dbt."]},
  t:"Snowflake,GCP,GKE,Airbyte,Dagster,dbt,Argo CD,Terraform,OpenMetadata,Power BI"},
 {org:{en:"Samsung",ar:"سامسونج"},name:{en:"Customer data platform",ar:"منصة بيانات العملاء (CDP)"},loc:{en:"Saudi Arabia · Data engineering team lead",ar:"السعودية · قائد فريق هندسة البيانات"},
  figs:[],
@@ -516,29 +554,28 @@ const PROJECTS=[
 ];
 
 const JOBS=[
-{r:{en:"Data & AI Lead",ar:"قائد البيانات والذكاء الاصطناعي"},o:"NextGen Labs",d:["Jun 2025",null],
- b:{en:["Lead data platform strategy and architecture for healthcare, government and commercial projects.","Coordinate delivery across ingestion, transformation, governance, testing and handover.","Drive product architecture and development for DataVital AI."],ar:["أقود استراتيجية ومعمارية منصات البيانات لمشاريع صحية وحكومية وتجارية.","أنسق التسليم عبر الاستيعاب والتحويل والحوكمة والاختبار والتسليم النهائي.","أقود معمارية وتطوير منتج DataVital AI."]}},
-{r:{en:"Modern Data Architecture Leader",ar:"قائد معمارية البيانات الحديثة"},o:"Takamol Holding",d:["Aug 2023","Jun 2025"],
- b:{en:["Directed hybrid and cloud architecture modernization on GCP, focused on reliability, security and governed analytics.","Set data engineering approaches and moved reporting workloads to scalable platforms."],ar:["أدرت تحديث المعمارية الهجينة والسحابية على GCP مع التركيز على الموثوقية والأمان والتحليلات المحوكمة.","وضعت منهجيات هندسة البيانات ونقلت أحمال التقارير إلى منصات قابلة للتوسع."]}},
-{r:{en:"Data Engineering Leader",ar:"قائد هندسة البيانات"},o:{en:"Ministry of Communications & IT",ar:"وزارة الاتصالات وتقنية المعلومات"},d:["Jan 2023","Aug 2023"],
- b:{en:["Led modernization of SSIS/SQL Server integrations and data modeling for national data initiatives.","Coordinated data delivery and reporting standards."],ar:["قدت تحديث تكاملات SSIS و SQL Server ونمذجة البيانات لمبادرات البيانات الوطنية.","نسقت تسليم البيانات ومعايير التقارير."]}},
-{r:{en:"Big Data Engineer",ar:"مهندس بيانات ضخمة"},o:{en:"Elm Company",ar:"شركة علم"},d:["Dec 2022","Jan 2023"],
- b:{en:["Developed enterprise ETL and dimensional reporting with SQL Server, Alteryx and Power BI."],ar:["طورت عمليات ETL وتقارير بعدية باستخدام SQL Server و Alteryx و Power BI."]}},
-{r:{en:"Data Architect",ar:"معماري بيانات"},o:{en:"Salam Company",ar:"شركة سلام"},d:["Jul 2022","Dec 2022"],
- b:{en:["Designed Cloudera CDP event-streaming solutions with Kafka, Spark and Flink, including fraud-detection proofs of concept."],ar:["صممت حلول بث الأحداث على Cloudera CDP باستخدام Kafka و Spark و Flink، منها نماذج أولية لكشف الاحتيال."]}},
-{r:{en:"BI & Data Engineering Leader",ar:"قائد ذكاء الأعمال وهندسة البيانات"},o:"TETCO",d:["Jan 2022","Jul 2022"],
- b:{en:["Led SQL Server, SSIS, SSAS and Power BI architecture, modeling and reporting performance."],ar:["قدت معمارية SQL Server و SSIS و SSAS و Power BI والنمذجة وتحسين أداء التقارير."]}},
-{r:{en:"Senior Data Engineer",ar:"مهندس بيانات أول"},o:{en:"Al Rajhi Bank",ar:"مصرف الراجحي"},d:["Aug 2020","Jan 2022"],
- b:{en:["Built governed banking ETL pipelines, data warehouse structures, semantic models and BI reporting."],ar:["بنيت مسارات ETL مصرفية محوكمة وهياكل مستودع البيانات والنماذج الدلالية وتقارير ذكاء الأعمال."]}},
-{r:{en:"Senior ETL & BI Developer",ar:"مطور ETL وذكاء أعمال أول"},o:{en:"Ministry of Health",ar:"وزارة الصحة"},d:["Sep 2018","Aug 2020"],
- b:{en:["Delivered healthcare data marts, SSIS workflows, SSAS semantic models and operational dashboards."],ar:["سلّمت مستودعات بيانات صحية ومسارات SSIS ونماذج SSAS ولوحات تشغيلية."]}},
-{r:{en:"BI Developer",ar:"مطور ذكاء أعمال"},o:{en:"Corporate Communication Company",ar:"شركة الاتصالات المؤسسية"},d:["Jan 2016","Sep 2018"],
- b:{en:["Developed self-service BI and data integration with SQL Server, OBIEE and Qlik."],ar:["طورت حلول ذكاء أعمال ذاتية الخدمة وتكامل بيانات باستخدام SQL Server و OBIEE و Qlik."]}}
+{r:{en:"Data & AI Lead and Architect",ar:"قائد ومعماري البيانات والذكاء الاصطناعي"},o:"STRAVIQ",d:["Nov 2026",null],
+ b:{en:["Lead the data, AI and architecture of STRAVIQ, an AI platform that tells managers daily where each branch makes or loses money.","Architected the multi-tenant SaaS end to end on AWS and Snowflake, with 273 dbt models, one semantic view per screen and row-level security by region and branch.","Built the ingestion framework on Airflow, Ask STRAVIQ on Snowflake Cortex, a 40+ screen bilingual React app, and CI/CD with 400+ Python tests."],
+    ar:["أقود البيانات والذكاء الاصطناعي والمعمارية في STRAVIQ، منصة ذكاء اصطناعي تقول للمدير كل يوم وين كل فرع يربح ووين يخسر.","صممت منصة SaaS متعددة العملاء من البداية للنهاية على AWS و Snowflake، فيها 273 نموذج dbt وطبقة دلالية لكل شاشة وصلاحيات على مستوى المنطقة والفرع.","بنيت إطار الاستيعاب على Airflow، و Ask STRAVIQ على Snowflake Cortex، وتطبيق React بلغتين فيه أكثر من 40 شاشة، و CI/CD مع أكثر من 400 اختبار Python."]}},
+{r:{en:"Data & AI Lead",ar:"قائد البيانات والذكاء الاصطناعي"},o:"NextGen USA",d:["Jun 2025",null],
+ b:{en:["Lead data platform strategy, architecture and delivery for enterprise clients in healthcare, government, consumer electronics and holding companies.","Own end-to-end engineering delivery across ingestion, transformation, governance and testing, and act as lead technical contact for client stakeholders.","Lead the data, AI and architecture of DataVital AI, NextGen's hospital data and AI platform."],
+    ar:["أقود استراتيجية ومعمارية وتسليم منصات البيانات لعملاء مؤسسيين في الرعاية الصحية والقطاع الحكومي والإلكترونيات الاستهلاكية والشركات القابضة.","مسؤول عن التسليم الهندسي كامل عبر الاستيعاب والتحويل والحوكمة والاختبار، والمرجع التقني الأول لأصحاب المصلحة عند العميل.","أقود البيانات والذكاء الاصطناعي والمعمارية في DataVital AI، منصة NextGen لبيانات المستشفيات."]}},
+{r:{en:"Modern Data Architecture Leader",ar:"قائد معمارية البيانات الحديثة"},o:{en:"Takamol Holding",ar:"تكامل القابضة"},d:["Aug 2023","Jun 2025"],
+ b:{en:["Directed hybrid and cloud data architecture modernization on GCP, focused on reliability, security, reusable integration patterns and governed analytics.","Defined data engineering standards and aligned stakeholders to migrate reporting workloads to scalable cloud platforms."],
+    ar:["أدرت تحديث معمارية البيانات الهجينة والسحابية على GCP مع التركيز على الموثوقية والأمان وأنماط التكامل القابلة لإعادة الاستخدام والتحليلات المحوكمة.","وضعت معايير هندسة البيانات ووحّدت أصحاب المصلحة لنقل أحمال التقارير إلى منصات سحابية قابلة للتوسع."]}},
+{r:{en:"Data Architect",ar:"معماري بيانات"},o:{en:"Salam Company",ar:"شركة سلام"},d:["Dec 2021","Jul 2023"],
+ b:{en:["Cloudera CDP event streaming with Kafka, Spark and Flink, including fraud-detection patterns."],ar:["بث الأحداث على Cloudera CDP باستخدام Kafka و Spark و Flink، ومنها أنماط لكشف الاحتيال."]}},
+{r:{en:"Senior Data Engineer",ar:"مهندس بيانات أول"},o:{en:"Al Rajhi Bank",ar:"مصرف الراجحي"},d:["Aug 2020","Nov 2021"],
+ b:{en:["Governed banking ETL, data warehouse, semantic models and BI."],ar:["عمليات ETL مصرفية محوكمة، ومستودع بيانات، ونماذج دلالية، وذكاء أعمال."]}},
+{r:{en:"Senior ETL & BI Developer",ar:"مطور ETL وذكاء أعمال أول"},o:{en:"Ministry of Health",ar:"وزارة الصحة"},d:["Jul 2018","Jul 2020"],
+ b:{en:["Healthcare data marts, SSIS, SSAS and dashboards."],ar:["مستودعات بيانات صحية، و SSIS و SSAS، ولوحات معلومات."]}},
+{r:{en:"BI Developer",ar:"مطور ذكاء أعمال"},o:{en:"Corporate Communication Company",ar:"شركة الاتصالات المؤسسية"},d:["2016","2018"],
+ b:{en:["Self-service BI with SQL Server, OBIEE and Qlik."],ar:["ذكاء أعمال ذاتي الخدمة باستخدام SQL Server و OBIEE و Qlik."]}}
 ];
 
 
 const BIG=[
- {n:"117",l:{en:"Airbyte streams delivered",ar:"مسار Airbyte تم تسليمه"}},
+ {n:"117",l:{en:"ingestion streams, 700+ tests",ar:"مسار استيعاب، و700+ اختبار"}},
  {n:"CDP",l:{en:"Led the data engineering team",ar:"قيادة فريق هندسة البيانات"}},
  {n:"202",l:{en:"tests passed in validation",ar:"اختبار ناجح في التحقق"}},
  {n:"965",l:{en:"passing quality checks",ar:"فحص جودة ناجح"}},
@@ -551,7 +588,7 @@ let lang="en";
 try{lang=localStorage.getItem("cv-lang")||"en"}catch(e){}
 if(location.hash==="#ar")lang="ar";
 const s=S[lang],L=lang;
-const dt=d=>!d?s.present:(L==="ar"?d.replace(/^(\w+)/,m=>AR_MONTH[m]):d.replace(/^(\w+) (\d+)/,"$1 $2"));
+const dt=d=>!d?s.present:(L==="ar"?d.replace(/^([A-Za-z]+)/,m=>AR_MONTH[m]||m):d);
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
@@ -563,7 +600,7 @@ document.getElementById("lang").onclick=()=>{try{localStorage.setItem("cv-lang",
 document.getElementById("yr").textContent=new Date().getFullYear();
 
 /* hero org strip + CV link */
-const ORGS={en:["Health Holding","Samsung","Ministry of Health","Al Rajhi Bank","Elm","Takamol","MCIT"],ar:["الصحة القابضة","سامسونج","وزارة الصحة","مصرف الراجحي","علم","تكامل","وزارة الاتصالات"]}[L];
+const ORGS={en:["Health Holding","Samsung","Ministry of Health","Ministry of Industry","Al Rajhi Bank","Takamol","Salam"],ar:["الصحة القابضة","سامسونج","وزارة الصحة","وزارة الصناعة","مصرف الراجحي","تكامل","سلام"]}[L];
 document.getElementById("orgs").innerHTML=ORGS.map(o=>`<b>${esc(o)}</b>`).join("");
 const CV_URL=""; /* paste a public link to the PDF here to show the Download CV button */
 if(CV_URL){const c=document.getElementById("cv-btn");c.href=CV_URL;c.style.display=""}
@@ -572,7 +609,10 @@ document.getElementById("stmt").innerHTML=s.about.split(" ").map(w=>`<span class
 const words=[...document.querySelectorAll("#stmt .w")];
 
 /* DataVital */
+document.getElementById("sq-list").innerHTML=s.sq.map(x=>`<li>${esc(x)}</li>`).join("");
 document.getElementById("dv-list").innerHTML=s.dv.map(x=>`<li>${esc(x)}</li>`).join("");
+document.getElementById("dv-doms").innerHTML=s.dv_doms.map(x=>`<li>${esc(x)}</li>`).join("");
+if(L==="ar")document.getElementById("dv-link").href="/datavital/story/ar/";
 
 /* projects panels */
 document.getElementById("track").innerHTML=PROJECTS.map((p,i)=>`
@@ -614,12 +654,16 @@ function sample(){
   DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
   const off=document.createElement("canvas"),o=off.getContext("2d");off.width=W;off.height=H;
   const lines=[s.first,s.last],mobile=W<700,wideHero=W>900,maxW=wideHero?W*0.56:W*0.9;
-  let fs=Math.min(W*0.3,H*0.28);
+  /* fit the two-line name between the top bar and the text block under it */
+  const foot=document.querySelector(".hero-foot"),cvTop=cv.getBoundingClientRect().top;
+  const footTop=foot?foot.getBoundingClientRect().top-cvTop:H*.7,topPad=mobile?86:96,gap=mobile?22:30;
+  const lhR=L==="ar"?1.15:0.95,span=2*lhR+(L==="ar"?.35:.25); /* two lines plus ascent/descent */
+  let fs=Math.min(W*0.3,H*0.28,Math.max(40,(footTop-topPad-gap)/span));
   o.font=`900 ${fs}px Alexandria, "Arial Black", sans-serif`;
   const widest=Math.max(...lines.map(t=>o.measureText(t).width));
   if(widest>maxW){fs*=maxW/widest;o.font=`900 ${fs}px Alexandria, "Arial Black", sans-serif`}
   o.fillStyle="#fff";o.textBaseline="middle";o.direction=L==="ar"?"rtl":"ltr";o.textAlign=L==="ar"?"right":"left";
-  const x0=L==="ar"?W-(mobile?20:W*0.04):(mobile?20:W*0.04),lh=fs*(L==="ar"?1.15:0.95),top=(wideHero?H*0.4:H*0.24)-lh/2;
+  const x0=L==="ar"?W-(mobile?20:W*0.04):(mobile?20:W*0.04),lh=fs*lhR,top=topPad+fs*(L==="ar"?.62:.55);
   lines.forEach((t,i)=>o.fillText(t,x0,top+i*lh));
   const d=o.getImageData(0,0,W,H).data,step=mobile?3:Math.max(4,Math.round(W/330));
   const old=P;P=[];
@@ -829,12 +873,12 @@ function set(k){if(k===cur)return;cur=k;cam(k);
   leader.classList.toggle("big",k===1);leader.classList.toggle("small",k>=2);
   chs.forEach((c,i)=>c.classList.toggle("on",i===k));dots.forEach((d,i)=>{d.classList.toggle("on",i===k);d.classList.toggle("done",i<k)});
   flows.forEach(f=>f[1].classList.toggle("on",k>=f[3]));
-  if(k>=3&&!counted){counted=true;const t0=performance.now();(function f(t){const q=Math.min(1,(t-t0)/1600);cntT.textContent="✓ "+Math.round(392*(1-Math.pow(1-q,3)))+" dbt "+LB.tests;if(q<1)requestAnimationFrame(f)})(t0)}
+  if(k>=3&&!counted){counted=true;const t0=performance.now();(function f(t){const q=Math.min(1,(t-t0)/1600);cntT.textContent="✓ "+Math.round(700*(1-Math.pow(1-q,3)))+(q>=1?"+":"")+" "+LB.tests;if(q<1)requestAnimationFrame(f)})(t0)}
 }
 function upd(){const r=story.getBoundingClientRect(),span=story.offsetHeight-innerHeight;const p=Math.max(0,Math.min(.9999,-r.top/span));set(Math.floor(p*7))}
 addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});
 if(reduce){set(6)}else upd();
-if(reduce)cntT.textContent="✓ 392 dbt "+LB.tests;
+if(reduce)cntT.textContent="✓ 700+ "+LB.tests;
 /* packets + live sparkline */
 const sp=[];for(let i=0;i<22;i++)sp.push(.5);
 let last=0;
