@@ -66,7 +66,16 @@ p { margin: 0; font-size: 28px; line-height: 1.6; color: var(--soft); }
 .cover-title { font-size: 220px; font-weight: 700; line-height: 1; color: var(--paper); margin-top: 96px; }
 .cover-sub { font-size: 52px; font-weight: 600; line-height: 1.35; color: var(--paper); margin-top: 36px; }
 .cover-sub span { color: var(--gold-light); }
-.cover-for { font-size: 28px; color: var(--mist); margin-top: auto; }
+.cover-for { font-size: 28px; color: var(--mist); }
+.cover-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 48px; }
+.partner-logo { height: 84px; width: auto; }
+
+/* thanks */
+#thanks { justify-content: center; align-items: center; text-align: center; }
+.thanks-title { position: relative; font-size: 220px; font-weight: 700; line-height: 1; color: var(--paper); }
+.thanks-sub { position: relative; font-size: 52px; font-weight: 600; color: var(--gold-light); margin-top: 44px; }
+.thanks-logos { position: absolute; left: 128px; right: 128px; bottom: 96px; display: flex; justify-content: space-between; align-items: center; }
+.thanks-kahf { height: 120px; width: auto; }
 
 /* the challenge: four of the foundation's own figures */
 .pains { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 24px; margin-top: 56px; flex: 1; }
@@ -140,7 +149,10 @@ p { margin: 0; font-size: 28px; line-height: 1.6; color: var(--soft); }
 .cover-logo { animation: rise 0.8s ease-out both; }
 .cover-title { animation: focus-in 1.3s cubic-bezier(.2,.8,.2,1) 0.3s both; }
 .cover-sub { animation: rise 0.8s ease-out 1.1s both; }
-.cover-for { animation: rise 0.8s ease-out 1.5s both; }
+.cover-foot { animation: rise 0.8s ease-out 1.5s both; }
+.thanks-title { animation: focus-in 1.3s cubic-bezier(.2,.8,.2,1) 0.2s both; }
+.thanks-sub { animation: rise 0.8s ease-out 1s both; }
+.thanks-logos { animation: rise 0.8s ease-out 1.5s both; }
 
 /* every heading arrives first, then its parts one after another */
 h2 { animation: rise 0.7s ease-out both; }
@@ -203,7 +215,7 @@ section#challenge .pains{margin-top:36px} section#challenge .pain{padding:26px 4
 <img class="cover-logo" src="logo-white.png" alt="شعار مؤسسة الملك عبدالله الإنسانية">
 <h1 class="cover-title">إلمام</h1>
 <p class="cover-sub">كل ما تحتاج معرفته عن المؤسسة،<br><span>قبل أن تسأل عنه.</span></p>
-<p class="cover-for">مقدَّم لقيادة مؤسسة الملك عبدالله الإنسانية · ديسمبر 2026</p>
+<div class="cover-foot"><p class="cover-for">مقدَّم من شارك لقيادة مؤسسة الملك عبدالله الإنسانية · ديسمبر 2026</p><img class="partner-logo" src="sharek-white.png" alt="شعار شارك"></div>
 </section>
 <section id="challenge" class="slide" lang="ar" style="padding:128px 128px 160px" data-transition="fade">
 <img class="brand" src="logo-blue.png" alt="شعار مؤسسة الملك عبدالله الإنسانية">
@@ -265,16 +277,12 @@ section#challenge .pains{margin-top:36px} section#challenge .pain{padding:26px 4
 <div class="why"><h3>يعمل الآن</h3><p>كل رقم رأيتموه اليوم من بيانات المؤسسة التجريبية، يقرؤها إلمام الآن</p></div>
 </div>
 </section>
-<section id="next" class="slide" lang="ar">
-<img class="brand" src="logo-blue.png" alt="شعار مؤسسة الملك عبدالله الإنسانية">
-<p class="eyebrow">الخطوة التالية</p>
-<h2>ثلاثون يوماً تكفي لتروا الفرق بأرقامكم</h2>
-<div class="phases">
-<div class="phase now"><p class="when">اليوم · جاهز</p><h3>إلمام يعمل على بيانات المؤسسة التجريبية</h3><p>الربط مع أنظمتكم، والشاشات، والقرارات، والمساعد، والتحديث شبه اللحظي</p></div>
-<div class="phase"><p class="when">أول 30 يوماً</p><h3>التشغيل مع القيادة والمديرين</h3><p>نفعّل الحسابات والبريد، ونقيس معكم كم طلباً اعتُمد، وكم دفعة رُوجعت، وكم قراراً حُسم</p></div>
-<div class="phase"><p class="when">بعدها</p><h3>التشغيل الكامل</h3><p>لكل الإدارات، مع التطوير حسب ما تحتاجه المؤسسة</p></div>
-</div>
-<div class="ask-band"><h3>كل ما نحتاجه اليوم: موافقتكم على البدء</h3></div>
+<section id="thanks" class="slide dark" lang="ar" data-transition="fade">
+<div class="aura a"></div>
+<div class="aura b"></div>
+<h1 class="thanks-title">شكراً</h1>
+<p class="thanks-sub">إلمام جاهز، متى ما كنتم جاهزين.</p>
+<div class="thanks-logos"><img class="thanks-kahf" src="logo-white.png" alt="شعار مؤسسة الملك عبدالله الإنسانية"><img class="partner-logo" src="sharek-white.png" alt="شعار شارك"></div>
 </section>
 </div></div>
 <div class="counter" id="counter" aria-live="polite"></div>
