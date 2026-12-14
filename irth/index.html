@@ -177,7 +177,8 @@ label.chk input{width:18px;height:18px;accent-color:var(--brand)}
 .steps span::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--sand2)}
 .steps span.on{color:var(--brandT)}.steps span.on::before{background:var(--brand2);box-shadow:0 0 0 4px var(--tint)}
 .steps span.done{color:var(--ok)}.steps span.done::before{background:var(--ok)}
-.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.kv{display:flex;flex-wrap:wrap;gap:10px}
+.kv>div{flex:1 1 200px}
 .kv div{background:var(--sand);border-radius:var(--rs);padding:10px 14px}
 .kv div>span{display:block;font-size:var(--f-xs);color:var(--body)}
 .kv b{font-weight:600}
@@ -235,7 +236,8 @@ body.menu .scrim{display:block;position:fixed;inset:0;background:var(--scrim);z-
 .org{height:34px}
 .tools{flex:1 1 100%;margin:0;justify-content:space-between;gap:8px}
 .gs{flex:1 1 100%}.gs input{width:100%;font-size:16px;height:42px}
-.ctl{height:40px}.ctl select{font-size:var(--f-md)}
+.ctl{height:40px;flex:1}.ctl select{font-size:var(--f-md)}
+.tools>span.ctl{display:none}
 .ph h1{font-size:var(--f-xl)}
 .card{padding:16px}
 .g2{grid-template-columns:1fr}
@@ -316,6 +318,23 @@ body.menu .scrim{display:block;position:fixed;inset:0;background:var(--scrim);z-
 .lang:hover{color:var(--ink)}
 .wl-tools .lang{background:var(--card);box-shadow:var(--sh)}
 :root[lang=en] body{font-family:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif}
+
+/* Dropdowns: every <select> gets the same drawn list, so it looks and works alike on Windows, Mac, phones and inside Claude.
+   The real <select> stays underneath, invisible, and keeps the value the code reads. */
+.cs-wrap{position:relative;display:flex;min-width:0}
+.cs-wrap>select{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.cs-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:42px;padding:0 12px;border-radius:var(--rs);background:var(--sand);color:var(--ink);font-size:var(--f-lg);text-align:start;cursor:pointer;transition:box-shadow .15s}
+.cs-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-btn svg{flex:none;color:var(--body);transition:transform .2s}
+.cs-btn[aria-expanded=true]{box-shadow:0 0 0 2px var(--brand2) inset}.cs-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.cs-btn:disabled{opacity:.5;cursor:not-allowed}
+.ctl .cs-btn,.wl-as .cs-btn{min-height:30px;height:30px;font-size:var(--f-sm);font-weight:600;background:var(--card);border-radius:7px;padding:0 10px}
+.wl-as .cs-btn{height:38px;min-height:38px;font-size:14px;box-shadow:var(--sh);border-radius:10px;min-width:160px}
+.cs-pop{position:fixed;z-index:60;background:var(--card);border-radius:12px;box-shadow:0 16px 40px rgba(16,24,40,.18);padding:6px;max-height:min(320px,60vh);overflow:auto;animation:rise .18s ease both}
+.cs-pop button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:38px;padding:0 12px;border-radius:8px;text-align:start;font-size:var(--f-md);color:var(--ink)}
+.cs-pop button:hover,.cs-pop button.hi{background:var(--sand)}
+.cs-pop button[aria-selected=true]{color:var(--brandT);font-weight:600;background:var(--tint)}
+.cs-pop button:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -812,6 +831,7 @@ const render=()=>{
  $('#per').textContent=S.period;
  const n=S.reqs.filter(r=>r.status==='pending').length;$('#nApp').textContent=n||'';$('#nApp').style.display=n?'':'none';
  $('#view').innerHTML=V[route]();$('#pop').hidden=true;
+ document.dispatchEvent(new Event('irth:render'));
 };
 const labelTables=()=>document.querySelectorAll('#view .tw table').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim());if(!hs.length)return;t.classList.add('st');t.querySelectorAll('tbody tr,tfoot tr').forEach(tr=>[...tr.children].forEach((td,i)=>{if(!td.dataset.l)td.dataset.l=hs[i]||''}))});
 new MutationObserver(labelTables).observe($('#view'),{childList:true,subtree:true});
@@ -979,12 +999,47 @@ const welcome=()=>{const w=$('#welcome'),now=new Date(),h=now.getHours(),d=now.g
  $('#wlMode').querySelectorAll('[data-theme-set]').forEach(x=>x.addEventListener('click',()=>{setTheme(x.dataset.themeSet);$('#wlMode').querySelectorAll('[data-theme-set]').forEach(y=>y.classList.toggle('on',y.dataset.themeSet===x.dataset.themeSet))}));
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  setTimeout(()=>w.querySelectorAll('[data-to]').forEach(e=>{const to=+e.dataset.to,dg=+e.dataset.d,t0=performance.now(),ms=1400,show=v=>e.textContent=v.toLocaleString('en-US',{minimumFractionDigits:dg,maximumFractionDigits:dg})+(e.dataset.p?'%':'');if(still)return show(to);const step=t=>{const p=Math.min(1,(t-t0)/ms);show(to*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),still?0:1300);
- let gone=false;const enter=()=>{if(gone)return;gone=true;const r=$('#wlRole').value;if(r!==role){role=r;$('#role').value=r;render()}w.classList.add('leaving');setTimeout(()=>{w.hidden=true;w.classList.remove('leaving')},still?0:520);document.removeEventListener('keydown',key)};
+ let gone=false;const enter=()=>{if(gone)return;gone=true;const r=$('#wlRole').value;if(r!==role){$('#role').value=r;$('#role').dispatchEvent(new Event('change',{bubbles:true}))}w.classList.add('leaving');setTimeout(()=>{w.hidden=true;w.classList.remove('leaving')},still?0:520);document.removeEventListener('keydown',key)};
  const key=e=>{if(e.key==='Enter'&&e.target.tagName!=='SELECT')enter()};
  $('#wlEnter').addEventListener('click',enter);document.addEventListener('keydown',key);
  window.addEventListener('hashchange',()=>{if(!w.hidden)enter()},{once:true});
  w.hidden=false};
 if(!location.hash)welcome();
+
+/* Dropdowns, one place for all: wraps each <select> with a drawn button and list; the select keeps the value and fires "change" as before. */
+const Dropdowns=(()=>{
+ const CHEV='<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg>';
+ let pop=null,owner=null,hi=-1;
+ const label=sel=>{const b=sel.__csBtn;if(!b)return;const o=sel.options[sel.selectedIndex];b.querySelector('span').textContent=o?o.text:'';b.disabled=sel.disabled};
+ const close=()=>{if(!pop)return;pop.remove();pop=null;if(owner){owner.__csBtn.setAttribute('aria-expanded','false');owner=null}};
+ const pick=(sel,i)=>{if(sel.selectedIndex!==i){sel.selectedIndex=i;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}label(sel);close();sel.__csBtn&&sel.__csBtn.focus()};
+ const mark=()=>pop.querySelectorAll('button').forEach((x,i)=>x.classList.toggle('hi',i===hi));
+ const open=sel=>{close();owner=sel;const b=sel.__csBtn,r=b.getBoundingClientRect();
+  pop=document.createElement('div');pop.className='cs-pop';pop.setAttribute('role','listbox');
+  [...sel.options].forEach((o,i)=>{const x=document.createElement('button');x.type='button';x.setAttribute('role','option');x.setAttribute('aria-selected',i===sel.selectedIndex);x.disabled=o.disabled;x.textContent=o.text;x.addEventListener('click',()=>pick(sel,i));pop.appendChild(x)});
+  document.body.appendChild(pop);const w=Math.max(r.width,180),below=innerHeight-r.bottom-8,ph=pop.offsetHeight;
+  pop.style.width=w+'px';pop.style.top=(below<ph&&r.top>below?Math.max(8,r.top-ph-6):r.bottom+6)+'px';
+  pop.style.left=Math.min(Math.max(8,document.dir==='rtl'?r.right-w:r.left),innerWidth-w-8)+'px';
+  hi=sel.selectedIndex;mark();pop.children[hi]?.scrollIntoView({block:'nearest'});b.setAttribute('aria-expanded','true')};
+ const wrap=sel=>{if(sel.__csBtn||sel.multiple)return;const w=document.createElement('div');w.className='cs-wrap';sel.parentNode.insertBefore(w,sel);w.appendChild(sel);
+  if(sel.style.flex){w.style.flex=sel.style.flex;sel.style.flex=''}
+  const b=document.createElement('button');b.type='button';b.className='cs-btn';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');
+  const lab=sel.getAttribute('aria-label')||sel.closest('label')?.firstChild?.textContent;if(lab)b.setAttribute('aria-label',lab.trim());
+  b.innerHTML='<span></span>'+CHEV;w.appendChild(b);sel.__csBtn=b;sel.tabIndex=-1;
+  b.addEventListener('click',e=>{e.preventDefault();owner===sel?close():open(sel)});
+  b.addEventListener('keydown',e=>{const n=sel.options.length;if(!pop&&['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){e.preventDefault();open(sel);return}if(!pop)return;
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+n)%n;mark();pop.children[hi].scrollIntoView({block:'nearest'})}
+   else if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(sel,hi)}else if(e.key==='Escape'||e.key==='Tab')close()});
+  sel.addEventListener('change',()=>label(sel));label(sel)};
+ const scan=root=>{(root.matches?.('select')?[root]:[]).concat([...(root.querySelectorAll?.('select')||[])]).forEach(wrap)};
+ new MutationObserver(rs=>{for(const r of rs){const t=r.target;const sel=t.closest?.('select')||(t.tagName==='OPTION'?t.parentElement:null);if(sel&&sel.__csBtn)label(sel);r.addedNodes.forEach(n=>n.nodeType===1&&scan(n))}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['disabled','selected']});
+ document.addEventListener('click',e=>{if(pop&&!e.target.closest('.cs-pop,.cs-btn'))close()},true);
+ addEventListener('resize',close);document.addEventListener('scroll',e=>{if(pop&&!pop.contains(e.target))close()},true);
+ // value set from code (sel.value=...) fires no event: keep labels honest after every render
+ document.addEventListener('irth:render',()=>{close();document.querySelectorAll('select').forEach(label)});
+ scan(document.body);return {close};
+})();
+
 /* Language. Arabic is written in the code; English is swapped in on screen from i18n/en.js, phrase by phrase, and the Arabic is kept on each node to switch back. One place does it for every screen, toast and dialog. */
 const I18N=(()=>{
  const PUN={'،':',','؛':';','؟':'?','«':'“','»':'”','←':'→','→':'←'},P=t=>t.replace(/[،؛؟«»←→]/g,c=>PUN[c]),EN={},AR='ء-يٮ-ۓ',ATTRS=['placeholder','title','aria-label','data-info','data-l','alt'];
