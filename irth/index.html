@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إرث النظام الأساسي</title>
+<meta name="claude:search" content="نموذج أولي يعمل لنظام إرث لإدارة الأصول الثابتة والمحافظ الاستثمارية باللغة العربية. يسجل المستخدم الأصول بحقول تختلف حسب الفئة ويعتمدها، ويشغّل الإهلاك الشهري، وينقل الأصول ويدير العهد والصيانة والجرد بسلسلة موافقات ومرفقات، مع مركز للتقارير الرقابية ومؤشر داخلي للجاهزية الرقابية. واجهة بقائمة جانبية خضراء داكنة ولمسات ذهبية.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* Colours and type follow the ILMAM identity (the foundation's royal blue, deep green and gold). Dark mode swaps them on <html data-theme="dark">. Red is for risk only. */
+:root,:root[data-theme=light]{--page:#EDF1F5;--card:#FFFFFF;--sand:#F2F5F9;--sand2:#E8EEF4;--tint:#E1EBF6;
+--ink:#0E2033;--ink2:#3A4B5E;--body:#66778A;--faint:#93A2B3;--brand:#0C4988;--brand2:#0C4988;--brandT:#0C4988;--on:#FFFFFF;
+--gold:#C29D5F;--goldT:#B07A2A;--goldBg:#F8EEDD;--deep:#0E3226;
+--ok:#1D7A55;--okBg:#E3F2EB;--warn:#B07A2A;--warnBg:#F8EEDD;--risk:#C0362C;--riskBg:#FBE8E6;--zebra:#F8FAFC;
+--sh:0 1px 3px rgba(14,32,51,.07);--sh2:0 12px 32px rgba(16,24,40,.16);--scrim:rgba(10,18,28,.45);color-scheme:light}
+:root[data-theme=dark]{--page:#0A121C;--card:#111C29;--sand:#182637;--sand2:#1C2B3D;--tint:#16324F;
+--ink:#E6ECF2;--ink2:#B6C2CF;--body:#8796A6;--faint:#5E6E80;--brand:#1E5FA8;--brand2:#6FA6E0;--brandT:#6FA6E0;--on:#FFFFFF;
+--gold:#D9B87E;--goldT:#E3AE5F;--goldBg:#33281A;--deep:#56C796;
+--ok:#56C796;--okBg:#133227;--warn:#E3AE5F;--warnBg:#33281A;--risk:#F0554A;--riskBg:#3A1D1A;--zebra:#142130;
+--sh:none;--sh2:0 12px 32px rgba(0,0,0,.5);--scrim:rgba(0,0,0,.55);color-scheme:dark}
+:root{--f-xs:12px;--f-sm:13px;--f-md:14px;--f-lg:16px;--f-xl:20px;--f-2xl:24px;--f-kpi:26px;--r:16px;--rs:10px;
+--kufi:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;--numf:'Manrope','IBM Plex Sans Arabic',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--ink);font:var(--f-md)/1.75 var(--kufi);-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+h1,h2,h3,h4{font-family:var(--kufi);margin:0;line-height:1.4;font-weight:700}
+p{margin:0}
+a{color:var(--brandT)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+.num{font-family:var(--numf);font-variant-numeric:tabular-nums;letter-spacing:-.01em;direction:ltr;unicode-bidi:isolate}
+@keyframes beat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* frame: floating side menu and header, as in ILMAM */
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);gap:14px;padding:14px;min-height:100%}
+.sb{position:sticky;top:14px;height:calc(100vh - 28px);overflow-y:auto;scrollbar-width:none;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px 12px;display:flex;flex-direction:column;gap:2px}
+.sb::-webkit-scrollbar{display:none}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 10px 16px;flex:none;text-decoration:none}
+.logo svg{flex:none}
+.logo span{display:flex;flex-direction:column;line-height:1.35}
+.logo b{font-size:var(--f-lg);color:var(--ink)}
+.logo small{font-size:var(--f-xs);color:var(--body)}
+.sb a{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 12px;border-radius:var(--rs);color:var(--body);text-decoration:none;font-size:var(--f-md);transition:background .2s,color .2s}
+.sb a:hover{background:var(--sand);color:var(--ink)}
+.sb a.on{background:var(--tint);color:var(--brand2);font-weight:600}
+.sb a.logo:hover{background:none}
+.sb a i{margin-inline-start:auto;font-style:normal;font-family:var(--numf);font-size:11px;font-weight:600;background:var(--risk);color:#fff;border-radius:99px;padding:0 8px;line-height:19px}
+.grp{display:flex;flex-direction:column;gap:2px}
+.gh{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:32px;margin-top:12px;padding:0 12px;border-radius:var(--rs);color:var(--faint);font-size:var(--f-xs);font-weight:600}
+.gh:hover{color:var(--ink)}
+.gh svg{transition:transform .2s}
+.grp.closed .gh svg{transform:rotate(-90deg)}
+.grp.closed .gb{display:none}
+.gb{display:flex;flex-direction:column;gap:2px}
+.sfoot{margin-top:auto;padding:16px 8px 2px;display:flex;align-items:center;gap:8px;font-size:var(--f-xs);color:var(--body)}
+.sfoot i{width:7px;height:7px;border-radius:99px;background:var(--ok);animation:blink 1.4s ease-in-out infinite;flex:none}
+.main{display:flex;flex-direction:column;gap:14px;min-height:calc(100vh - 28px)}
+.tb{position:sticky;top:14px;z-index:6;display:flex;align-items:center;gap:18px;min-height:64px;padding:8px 20px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh)}
+.org{display:block;height:44px;aspect-ratio:1693/612;flex:none;background:var(--brand2);-webkit-mask:url(brand/kahf-logo.svg) center/contain no-repeat;mask:url(brand/kahf-logo.svg) center/contain no-repeat}
+.tools{margin-inline-start:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:1250px){.gs kbd,.ctl>span{display:none}}
+.gs{position:relative}
+.gs input{width:clamp(180px,22vw,290px);height:38px;border:0;border-radius:var(--rs);background:var(--sand);padding-block:0;padding-inline:38px 40px;font-size:var(--f-md);color:var(--ink)}
+.gs input::placeholder{color:var(--body)}
+.gs input:focus{outline:0;box-shadow:0 0 0 2px var(--brand2) inset}
+.gs svg{position:absolute;inset-inline-start:12px;top:11px;color:var(--body);pointer-events:none}
+.gs kbd{position:absolute;inset-inline-end:10px;top:9px;font-family:var(--numf);font-size:11px;color:var(--body);background:var(--card);border-radius:5px;padding:0 6px;line-height:20px}
+#gres{position:absolute;top:46px;inset-inline-start:0;width:min(380px,90vw);background:var(--card);border-radius:14px;box-shadow:var(--sh2);padding:6px;z-index:9}
+#gres[hidden]{display:none}
+#gres a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:8px;text-decoration:none;font-size:var(--f-md);color:var(--ink)}
+#gres a:hover,#gres a.on{background:var(--sand)}
+#gres a span{color:var(--body);font-size:var(--f-xs)}
+.ctl{display:flex;align-items:center;gap:8px;height:38px;background:var(--sand);border-radius:var(--rs);padding:0 4px 0 12px;font-size:var(--f-sm);color:var(--body);white-space:nowrap}
+.ctl select{border:0;background:var(--card);border-radius:7px;height:30px;padding:0 8px;font-size:var(--f-sm);color:var(--ink);font-weight:600}
+.ctl b{color:var(--ink);padding-inline-end:8px}
+.mode{display:flex;gap:2px;padding:3px;border-radius:99px;background:var(--sand)}
+.mode button{width:32px;height:30px;border-radius:99px;display:grid;place-items:center;color:var(--body)}
+.mode button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh);cursor:default}
+.ph{display:flex;flex-direction:column;padding:6px 4px 0}
+.ph .crumb{font-size:var(--f-xs);color:var(--body)}
+.ph .crumb a{color:var(--body);text-decoration:none}.ph .crumb a:hover{color:var(--brandT)}
+.ph h1{font-size:var(--f-2xl)}
+#view{display:flex;flex-direction:column;gap:14px;flex:1;animation:rise .35s cubic-bezier(.16,.84,.3,1) both}
+.demo{font-size:var(--f-xs);color:var(--body);text-align:center;padding:4px 16px 8px}
+.demo button{color:var(--brandT);text-decoration:underline;font-size:var(--f-xs)}
+
+/* building blocks */
+.btn{min-height:38px;padding:0 18px;border-radius:var(--rs);background:var(--brand);color:var(--on);font-weight:600;font-size:var(--f-md);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:filter .15s,background .15s}
+.btn:hover{filter:brightness(1.1)}
+.btn.gold{background:var(--brand);color:var(--on)}
+.btn.soft{background:var(--sand);color:var(--ink)}
+.btn.soft:hover{background:var(--sand2);filter:none}
+.btn.red{background:var(--risk);color:#fff}
+.btn.sm{min-height:32px;padding:0 12px;font-size:var(--f-sm)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+a.btn{text-decoration:none}
+.back{align-self:flex-start;background:none!important;padding:0 4px!important;color:var(--body)!important;font-weight:500}
+.back:hover{color:var(--brandT)!important}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px;display:flex;flex-direction:column;gap:14px}
+.card h3{font-size:var(--f-lg)}
+.card.in{background:var(--sand);box-shadow:none}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kpi{position:relative;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.kpi>span{order:-1;font-size:var(--f-sm);color:var(--body);padding-inline-end:30px}
+.kpi b{font-family:var(--numf);font-size:var(--f-kpi);font-weight:700;line-height:1.25;unicode-bidi:plaintext;text-align:start;white-space:nowrap;letter-spacing:-.02em;color:var(--ink)}
+.kpi b small{font-family:var(--kufi);font-size:var(--f-sm);font-weight:500;color:var(--body);margin-inline-start:4px;letter-spacing:0}
+.kpi>.go{position:absolute;bottom:10px;inset-inline-end:16px;font-size:var(--f-xs);color:var(--brandT);opacity:0;transition:opacity .15s}
+.kpi .muted{order:3}
+.kpi[data-go],.kpi[data-fcat]{cursor:pointer;transition:box-shadow .15s,transform .15s}
+.kpi[data-go]:hover,.kpi[data-fcat]:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
+.kpi[data-go]:hover .go{opacity:1}
+.kpi.dk{background:var(--brand)}.kpi.dk b,.kpi.dk b span{color:#fff}.kpi.dk b small,.kpi.dk>span,.kpi.dk .muted{color:rgba(255,255,255,.78)}.kpi.dk>.go{color:#fff}
+.kpi.al{background:var(--riskBg)}.kpi.al b{color:var(--risk)}
+.kpi.al>span:first-of-type::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--risk);margin-inline-end:6px;vertical-align:middle;animation:beat 1.2s ease-in-out infinite}
+.kpi.on{background:var(--goldBg)}.kpi.on b{color:var(--goldT)}
+.g5 .kpi{padding:12px 14px}.g5 .kpi b{font-size:var(--f-xl)}
+.ib{position:absolute;top:10px;inset-inline-end:10px;width:30px;height:30px;border-radius:50%;color:var(--brandT);display:flex;align-items:center;justify-content:center;opacity:.7;transition:opacity .15s,background .15s}
+.ib:hover,.ibi:hover{opacity:1;background:var(--tint)}
+.kpi.dk .ib{color:#fff}.kpi.dk .ib:hover{background:rgba(255,255,255,.15)}.kpi.al .ib{color:var(--risk)}
+.ibi{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;color:var(--brandT);margin-inline-start:2px;vertical-align:middle;opacity:.7}
+#pop{position:fixed;z-index:12;max-width:300px;background:var(--ink);color:var(--card);border-radius:var(--rs);padding:10px 14px;font-size:var(--f-sm);line-height:1.8;box-shadow:var(--sh2)}
+#pop[hidden]{display:none}
+.tw{overflow-x:auto;border-radius:var(--rs)}
+table{width:100%;min-width:620px;border-collapse:collapse;font-size:var(--f-md)}
+th{text-align:start;font-weight:600;font-size:var(--f-xs);color:var(--body);padding:10px 12px;background:var(--sand);white-space:nowrap}
+th:first-child{border-start-start-radius:var(--rs);border-end-start-radius:var(--rs)}th:last-child{border-start-end-radius:var(--rs);border-end-end-radius:var(--rs)}
+td{padding:11px 12px;vertical-align:middle}
+tbody tr:nth-child(even){background:var(--zebra)}
+tbody tr.click{cursor:pointer;transition:background .12s}tbody tr.click:hover{background:var(--tint)}
+td a.num{color:var(--brandT);font-weight:600;text-decoration:none}
+td.n,th.n{text-align:end}
+.tag{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:1px 10px;font-size:var(--f-xs);font-weight:600;white-space:nowrap}
+.t-act{background:var(--okBg);color:var(--ok)}.t-pen{background:var(--warnBg);color:var(--warn)}.t-dis{background:var(--sand2);color:var(--body)}.t-rej{background:var(--riskBg);color:var(--risk)}
+.t-miss{background:var(--riskBg);color:var(--risk)}
+.t-miss::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--risk);animation:beat 1.2s ease-in-out infinite}
+.t-wq{background:var(--tint);color:var(--brandT)}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) 110px;gap:12px;align-items:center;font-size:var(--f-sm)}
+.bar em{display:block;height:8px;background:var(--sand2);border-radius:99px;overflow:hidden}
+.bar em i{display:block;height:100%;background:var(--brand2);border-radius:99px}
+.bar .num{text-align:end;color:var(--body)}
+.muted{color:var(--body);font-size:var(--f-sm)}
+.empty{padding:28px;text-align:center;color:var(--body)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:var(--f-sm);font-weight:600;color:var(--ink2)}
+label.f input,label.f select,label.f textarea,.inp{min-height:42px;border:0;border-radius:var(--rs);background:var(--sand);color:var(--ink);padding:0 12px;font-size:var(--f-lg);font-weight:400;transition:box-shadow .15s}
+label.f input[type=file]{padding:8px 12px;font-size:var(--f-sm)}
+label.f input[type=file]::file-selector-button{font:inherit;font-weight:600;border:0;border-radius:7px;background:var(--card);color:var(--ink);padding:6px 14px;margin-inline-end:10px;cursor:pointer}
+label.f textarea{padding:10px 12px;min-height:84px;line-height:1.7}
+label.f input:focus,label.f select:focus,label.f textarea:focus,.inp:focus{box-shadow:0 0 0 2px var(--brand2) inset;outline:0}
+.card>.row>.inp{min-width:150px}
+label.chk{display:flex;gap:10px;align-items:center;font-size:var(--f-md)}
+label.chk input{width:18px;height:18px;accent-color:var(--brand)}
+.note{background:var(--sand);border-radius:var(--rs);padding:10px 14px;font-size:var(--f-sm)}
+.note.wq{background:var(--tint);color:var(--brandT)}
+.note.red{background:var(--riskBg);color:var(--risk)}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.files span{display:inline-flex;gap:6px;align-items:center;background:var(--sand);border-radius:8px;padding:4px 10px;font-size:var(--f-xs)}
+.files span b{color:var(--brandT);font-weight:600}
+.tabs{display:inline-flex;gap:2px;flex-wrap:wrap;background:var(--card);box-shadow:var(--sh);padding:3px;border-radius:12px;align-self:flex-start}
+.tabs button,.tabs a{min-height:34px;padding:0 14px;border-radius:9px;font-size:var(--f-sm);display:inline-flex;align-items:center;color:var(--ink2);text-decoration:none}
+.tabs button:hover,.tabs a:hover{color:var(--ink)}
+.tabs .on{background:var(--tint);color:var(--brandT);font-weight:600}
+.card .tabs{background:var(--sand);box-shadow:none}.card .tabs .on{background:var(--card)}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{flex:1;min-width:120px;display:flex;align-items:center;gap:8px;font-size:var(--f-sm);font-weight:600;color:var(--body);padding:6px 0}
+.steps span::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--sand2)}
+.steps span.on{color:var(--brandT)}.steps span.on::before{background:var(--brand2);box-shadow:0 0 0 4px var(--tint)}
+.steps span.done{color:var(--ok)}.steps span.done::before{background:var(--ok)}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.kv div{background:var(--sand);border-radius:var(--rs);padding:10px 14px}
+.kv div>span{display:block;font-size:var(--f-xs);color:var(--body)}
+.kv b{font-weight:600}
+.task{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:var(--sand)}
+.task p{display:flex;align-items:center;gap:10px;font-size:var(--f-md)}
+.task p::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.task .btn.soft{background:var(--card)}
+.task.red{background:var(--riskBg);color:var(--risk)}.task.red p::before{background:var(--risk);animation:beat 1.2s ease-in-out infinite}
+.modal{position:fixed;inset:0;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);border-radius:20px;padding:22px 24px;width:min(560px,100%);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.4);animation:rise .3s cubic-bezier(.16,.84,.3,1) both}
+.mbox h3{font-size:var(--f-xl)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,8px);background:var(--brand);color:#fff;border-radius:99px;padding:10px 20px;font-size:var(--f-md);z-index:11;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:var(--sh2)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.label-tag{background:#fff;color:#0E2033;border-radius:var(--r);padding:18px;display:flex;gap:16px;align-items:center;box-shadow:var(--sh2)}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.score .big{font-size:30px;font-weight:700;line-height:1.4;margin:2px 0 4px}
+.met{display:flex;flex-direction:column;gap:6px;cursor:pointer;border-radius:var(--rs);padding:8px 10px}
+.met:hover{background:var(--sand)}
+.met div{display:flex;justify-content:space-between;font-size:var(--f-md)}
+.met em{display:block;height:8px;border-radius:99px;background:var(--sand2);overflow:hidden}
+.met em i{display:block;height:100%;border-radius:99px}
+.alerts p{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--sand);border-radius:var(--rs);padding:10px 14px;margin-bottom:8px;font-size:var(--f-md)}
+.rep{background:#fff;color:#0E2033;border-radius:var(--r);box-shadow:var(--sh);padding:28px;display:flex;flex-direction:column;gap:18px}
+.rep h2{font-size:var(--f-xl)}
+.rep .muted,.rep th{color:#66778A}.rep th{background:#F2F5F9}.rep tbody tr:nth-child(even){background:#F8FAFC}
+@media(max-width:1100px){.g3{grid-template-columns:1fr}}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* folded menu: icons only, every screen still one tap away. The burger folds and unfolds it; tablets start folded */
+@media(min-width:821px){
+body.mini .app{grid-template-columns:72px minmax(0,1fr)}
+body.mini .sb{padding:12px 8px;align-items:stretch}
+body.mini .logo{justify-content:center;padding:4px 0 14px}
+body.mini .logo span,body.mini .sb a>span,body.mini .gh,body.mini .sfoot{display:none}
+body.mini .grp,body.mini .gb,body.mini .grp.closed .gb{display:contents}
+body.mini .sb a{justify-content:center;padding:0;min-height:44px;position:relative;gap:0}
+body.mini .sb a svg{width:20px;height:20px}
+body.mini .sb a i{position:absolute;top:3px;inset-inline-end:6px;font-size:10px;line-height:16px;padding:0 5px}
+body.mini .sb a.logo svg{width:44px;height:30px}
+.app{transition:grid-template-columns .25s ease}
+}
+/* phone: the menu waits off the edge and slides in from the burger */
+.burger{display:grid;width:40px;height:40px;border-radius:var(--rs);background:var(--sand);place-items:center;color:var(--ink);flex:none}
+.scrim{display:none}
+@media(max-width:820px){
+html,body{overflow-x:clip}
+.app{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}
+.sb{position:fixed;top:10px;bottom:10px;height:auto;inset-inline-start:10px;width:264px;z-index:20;transform:translateX(calc(100% + 20px));transition:transform .28s ease;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+:root[dir=ltr] body:not(.menu) .sb{transform:translateX(calc(-100% - 20px))}
+body.menu .sb{transform:none}
+body.menu .scrim{display:block;position:fixed;inset:0;background:var(--scrim);z-index:19}
+.sb a{min-height:44px}
+.burger{display:grid}
+.tb{position:sticky;top:10px;flex-wrap:wrap;padding:10px 12px;gap:10px;row-gap:8px}
+.org{height:34px}
+.tools{flex:1 1 100%;margin:0;justify-content:space-between;gap:8px}
+.gs{flex:1 1 100%}.gs input{width:100%;font-size:16px;height:42px}
+.ctl{height:40px}.ctl select{font-size:var(--f-md)}
+.ph h1{font-size:var(--f-xl)}
+.card{padding:16px}
+.g2{grid-template-columns:1fr}
+.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g5 .kpi>span{min-height:3.2em;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kpi{padding:14px}
+.kpi b{font-size:22px}
+.kpi>.go{display:none}
+.ib{top:6px;inset-inline-end:6px}
+.btn{min-height:42px}
+.mbox{align-self:flex-end;width:100%;border-radius:20px 20px 0 0;max-height:88vh;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.modal{padding:0;align-items:flex-end}
+.tabs{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button,.tabs a{white-space:nowrap;flex:none}
+.score{grid-template-columns:1fr;justify-items:start;gap:14px}
+.bar{grid-template-columns:92px minmax(0,1fr) 84px;gap:8px}
+#toast{bottom:calc(16px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px)}
+/* tables read as cards: each row a card, each cell with its column name */
+.tw table.st{min-width:0}
+.tw table.st thead{display:none}
+.tw table.st,.tw table.st tbody,.tw table.st tr,.tw table.st td{display:block;width:100%}
+.tw table.st tr{background:var(--sand)!important;border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.tw table.st td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;text-align:start}
+.tw table.st td::before{content:attr(data-l);color:var(--body);font-size:var(--f-xs);font-weight:600;flex:none}
+.tw table.st td.n{text-align:end}
+.tw table.st td:empty{display:none}
+.tw table.st tfoot{display:block}
+.tw table.st tfoot tr{background:var(--tint)!important}
+}
+@media(max-width:420px){.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi b{font-size:20px}.kpi b small{display:block;font-size:11px;margin:0}.kpi>span{font-size:12px}.g5 .kpi b{font-size:18px}}
+@media(hover:none){.kpi>.go{display:none}}
+
+/* welcome page, as ILMAM opens: rings turning slowly behind, everything rising in one part after another */
+.welcome{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden auto;background:radial-gradient(ellipse at 50% 42%,var(--card) 0%,var(--page) 62%,var(--sand2) 100%);transition:opacity .5s ease,transform .5s ease}
+.welcome[hidden]{display:none}
+.welcome.leaving{opacity:0;transform:scale(1.04);pointer-events:none}
+.wl-rings{position:absolute;width:min(1100px,150vmin);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;pointer-events:none}
+.wl-rings circle{fill:none;transform-origin:500px 500px}
+.wl-rings .r1{stroke:var(--gold);stroke-width:1;stroke-dasharray:2 10;opacity:.55;animation:wl-draw 2.4s ease-out both,wl-turn 140s linear infinite}
+.wl-rings .r2{stroke:var(--brand2);stroke-width:1;opacity:.18;stroke-dasharray:2450;animation:wl-draw 2.8s .2s ease-out both,wl-turn 200s linear infinite reverse}
+.wl-rings .r3{stroke:var(--gold);stroke-width:1;stroke-dasharray:60 24;opacity:.22;animation:wl-draw 3s .4s ease-out both,wl-turn 90s linear infinite}
+.wl-rings .orbit{transform-origin:500px 500px}
+.wl-rings .orbit circle{fill:var(--gold)}
+.wl-rings .o1{animation:wl-turn 26s linear infinite,wl-in 1s 1.6s both}
+.wl-rings .o2 circle{fill:var(--brand2)}
+.wl-rings .o2{animation:wl-turn 38s linear infinite reverse,wl-in 1s 1.9s both}
+.wl-tools{position:absolute;top:22px;inset-inline-end:26px;display:flex;gap:8px;animation:wl-in .8s 1.4s both}
+.wl-main{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;width:min(760px,92vw);padding:24px}
+.wl-logo{display:block;width:min(320px,70vw);aspect-ratio:1693/612;margin-bottom:18px;background:var(--brand2);-webkit-mask:url(brand/kahf-logo.svg) center/contain no-repeat;mask:url(brand/kahf-logo.svg) center/contain no-repeat;animation:wl-in .8s .2s both}
+.wl-hello{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--goldT);font-size:14px;letter-spacing:.04em;animation:wl-in .8s .5s both}
+.wl-hello span{color:var(--ink2);font-size:15.5px;letter-spacing:0;animation:wl-in .8s .75s both}
+.wl-name{margin:0;display:flex;align-items:center;gap:18px;font-size:clamp(56px,9vw,96px);line-height:1.05;font-weight:800;color:var(--brandT);animation:wl-letter .9s .6s cubic-bezier(.16,.84,.3,1) both}
+.wl-name svg{width:clamp(150px,20vw,220px);height:auto;flex:none}
+.wl-latin{color:var(--body);font-size:14px;letter-spacing:.5em;padding-inline-start:.5em;animation:wl-in .8s 1s both}
+.wl-about{margin:6px 0 4px;color:var(--ink2);font-size:16px;line-height:1.9;max-width:640px;animation:wl-in .8s 1.15s both}
+.wl-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin:8px 0 6px}
+.wl-stat{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 12px;border-radius:16px;background:color-mix(in srgb,var(--card) 82%,transparent);box-shadow:var(--sh);backdrop-filter:blur(6px);animation:wl-in .8s both;animation-delay:calc(1.3s + var(--i) * .12s)}
+.wl-stat b{font-family:var(--numf);font-size:28px;color:var(--ink);line-height:1.2;unicode-bidi:plaintext;white-space:nowrap}
+.wl-stat b em{font-family:var(--kufi);font-style:normal;font-size:13px;font-weight:500;color:var(--body);margin-inline-start:6px}
+.wl-stat small{color:var(--body);font-size:12.5px}
+.wl-stat.risk b{color:var(--risk);animation:blink 1.4s ease-in-out 2.8s infinite}
+.wl-stat.risk small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--risk);margin-inline-end:6px;vertical-align:middle;animation:beat 1.2s ease-in-out infinite}
+.wl-as{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--body);animation:wl-in .8s 1.6s both}
+.wl-as select{border:0;border-radius:10px;height:38px;padding:0 12px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font-weight:600;font-size:14px}
+.wl-enter{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 30px;margin-top:6px;border-radius:16px;background:var(--brand);color:#fff;font-size:16px;font-weight:600;box-shadow:0 8px 24px color-mix(in srgb,var(--brand) 30%,transparent);transition:transform .2s,box-shadow .2s;animation:wl-in .8s 1.7s both}
+.wl-enter:hover{transform:translateY(-2px);box-shadow:0 12px 30px color-mix(in srgb,var(--brand) 38%,transparent)}
+.wl-enter svg{transition:translate .2s}.wl-enter:hover svg{translate:-3px 0}
+.wl-asof{display:inline-flex;align-items:center;gap:8px;color:var(--body);font-size:12px;animation:wl-in .8s 1.9s both}
+.wl-asof i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:blink 1.4s ease-in-out infinite}
+@keyframes wl-in{from{opacity:0;transform:translateY(14px)}}
+@keyframes wl-letter{from{opacity:0;transform:translateY(28px);filter:blur(6px)}}
+@keyframes wl-turn{to{transform:rotate(360deg)}}
+@keyframes wl-draw{from{stroke-dashoffset:2450;opacity:0}}
+@media(max-width:640px){.wl-stats{grid-template-columns:1fr;gap:8px}.wl-stat{flex-direction:row;justify-content:space-between;padding:12px 16px}.wl-stat b{font-size:22px}.wl-about{font-size:14.5px}.wl-tools{top:14px;inset-inline-end:14px}.wl-main{padding-top:64px}}
+@media(max-height:720px){.wl-logo{width:240px;margin-bottom:6px}.wl-main{gap:10px}.wl-stat{padding:10px}}
+:root[dir=ltr] .wl-enter svg{transform:scaleX(-1)}
+.lang{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:var(--rs);background:var(--sand);color:var(--ink2);font-size:var(--f-sm);font-weight:600;white-space:nowrap}
+.lang:hover{color:var(--ink)}
+.wl-tools .lang{background:var(--card);box-shadow:var(--sh)}
+:root[lang=en] body{font-family:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif}
+</style>
+</head>
+<body>
+
+
+<div class="welcome" id="welcome" hidden>
+<svg class="wl-rings" viewBox="0 0 1000 1000" aria-hidden="true"><circle class="r1" cx="500" cy="500" r="470"/><circle class="r2" cx="500" cy="500" r="390"/><circle class="r3" cx="500" cy="500" r="310"/><g class="orbit o1"><circle cx="500" cy="30" r="5"/></g><g class="orbit o2"><circle cx="500" cy="110" r="4"/></g></svg>
+<div class="wl-tools"><button type="button" class="lang" data-lang-toggle><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2.2 2 2.2 12 0 14M10 3c-2.2 2-2.2 12 0 14"/></svg><span>English</span></button><span class="mode" role="group" aria-label="المظهر" id="wlMode"></span></div>
+<main class="wl-main">
+<span class="wl-logo" role="img" aria-label="مؤسسة الملك عبدالله الإنسانية"></span>
+<small class="wl-hello" id="wlHello"></small>
+<h1 class="wl-name" aria-label="إرث"><svg viewBox="10 10 290 200" aria-hidden="true"><g fill="none" stroke="var(--brand2)" stroke-width="26" stroke-linecap="square"><path d="M270 30V140"/><path d="M222 100V140L196 178"/><path d="M168 92V140H40V92"/></g><g fill="var(--gold)"><rect x="258" y="172" width="24" height="24" transform="rotate(45 270 184)"/><rect x="93" y="22" width="24" height="24" transform="rotate(45 105 34)"/><rect x="73" y="58" width="24" height="24" transform="rotate(45 85 70)"/><rect x="113" y="58" width="24" height="24" transform="rotate(45 125 70)"/></g></svg></h1>
+<span class="wl-latin">IRTH</span>
+<p class="wl-about">أصول المؤسسة كلها في مكان واحد: العقارات والفنادق والمحافظ والإسطبلات والتجهيزات. تعرف قيمة كل أصل وحالته ومكانه، وما ينتظر اعتمادك، وتقارير الجهات الرقابية جاهزة متى طلبتها.</p>
+<div class="wl-stats" id="wlStats"></div>
+<label class="wl-as">ادخل بصفة<select id="wlRole" aria-label="الدور"></select></label>
+<button type="button" class="wl-enter" id="wlEnter">ادخل إلى المنصة<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-5 5 5 5"/></svg></button>
+<small class="wl-asof"><i></i>آخر تحديث للبيانات: اليوم</small>
+</main>
+</div>
+<div class="app">
+<nav class="sb" aria-label="القائمة الرئيسية">
+<a class="logo" href="#dash" aria-label="إرث، الرئيسية"><svg viewBox="10 10 290 200" width="58" height="40" aria-hidden="true"><g fill="none" stroke="var(--brand2)" stroke-width="26" stroke-linecap="square"><path d="M270 30V140"/><path d="M222 100V140L196 178"/><path d="M168 92V140H40V92"/></g><g fill="var(--gold)"><rect x="258" y="172" width="24" height="24" transform="rotate(45 270 184)"/><rect x="93" y="22" width="24" height="24" transform="rotate(45 105 34)"/><rect x="73" y="58" width="24" height="24" transform="rotate(45 85 70)"/><rect x="113" y="58" width="24" height="24" transform="rotate(45 125 70)"/></g></svg><span><b>إرث</b><small>منصة إدارة الأصول</small></span></a>
+<a href="#dash" data-r="dash" title="الرئيسية"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg><span>الرئيسية</span></a>
+<a href="#approvals" data-r="approvals" title="الموافقات"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M7 10.2l2 2 4-4.2"/></svg><span>الموافقات</span><i id="nApp"></i></a>
+<div class="grp" data-g="assets"><button class="gh" aria-expanded="true">الأصول<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gb"><a href="#assets" data-r="assets" title="سجل الأصول"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="4" rx="1"/><path d="M4.5 8v7.5h11V8M8 11h4"/></svg><span>سجل الأصول</span></a><a href="#new" data-r="new" title="تسجيل أصل"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="3"/><path d="M10 7v6M7 10h6"/></svg><span>تسجيل أصل</span></a><a href="#moves" data-r="moves" title="النقل والعُهد"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11l-3-3M16 13H5l3 3"/></svg><span>النقل والعُهد</span></a><a href="#maint" data-r="maint" title="الصيانة"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5a3.5 3.5 0 0 0-3.3 4.7L4 13.4 6.6 16l5.2-5.2a3.5 3.5 0 0 0 4.7-3.3l-2.2 2.2-2.1-.4-.4-2.1z"/></svg><span>الصيانة</span></a><a href="#count" data-r="count" title="الجرد"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="11" height="14" rx="2"/><path d="M8 3.5h4v2H8zM7.5 11l2 2 3.5-3.5"/></svg><span>الجرد</span></a></div></div>
+<div class="grp" data-g="fin"><button class="gh" aria-expanded="true">المالية والامتثال<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gb"><a href="#dep" data-r="dep" title="الإهلاك الشهري"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l5 5 3-3 6 6M17 9.5V13h-3.5"/></svg><span>الإهلاك الشهري</span></a><a href="#je" data-r="je" title="القيود المحاسبية"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4h8.5a2.5 2.5 0 0 1 2.5 2.5V16H7a2.5 2.5 0 0 1-2.5-2.5zM8 8h4.5M8 11h3"/></svg><span>القيود المحاسبية</span></a><a href="#reports" data-r="reports" title="مركز التقارير والامتثال"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="12" height="14" rx="2"/><path d="M7.5 13.5v-3M10 13.5v-6M12.5 13.5v-4.5"/></svg><span>مركز التقارير والامتثال</span></a></div></div>
+<div class="grp" data-g="sys"><button class="gh" aria-expanded="true">النظام<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gb"><a href="#settings" data-r="settings" title="الإعدادات"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h7M14 6h2M4 14h2M9 14h7"/><circle cx="12.5" cy="6" r="1.8"/><circle cx="7.5" cy="14" r="1.8"/></svg><span>الإعدادات</span></a></div></div>
+<div class="sfoot"><i></i>آخر تحديث للبيانات: الآن</div>
+</nav>
+<button type="button" class="scrim" id="scrim" aria-label="إغلاق القائمة"></button>
+<div class="main">
+<header class="tb">
+<button type="button" class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/></svg></button><a class="org" href="#dash" role="img" aria-label="شعار المؤسسة"></a>
+<div class="tools">
+<div class="gs"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg><input id="gq" type="search" placeholder="ابحث عن أصل بالاسم أو الرقم" aria-label="بحث سريع عن أصل" autocomplete="off"><kbd>/</kbd><div id="gres" hidden></div></div>
+<span class="ctl"><span>الفترة المفتوحة</span> <b class="num" id="per"></b></span>
+<label class="ctl"><span>عرض بصفة</span><select id="role" aria-label="الدور الحالي"></select></label>
+<button type="button" class="lang" data-lang-toggle><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2.2 2 2.2 12 0 14M10 3c-2.2 2-2.2 12 0 14"/></svg><span>English</span></button>
+<span class="mode" role="group" aria-label="المظهر"><button type="button" data-theme-set="light" aria-label="الوضع الفاتح"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="3.6"/><path d="M10 2.5v1.6M10 15.9v1.6M2.5 10h1.6M15.9 10h1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M4.7 15.3l1.1-1.1M14.2 5.8l1.1-1.1"/></svg></button><button type="button" data-theme-set="dark" aria-label="الوضع الداكن"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M16 12.6A6.5 6.5 0 0 1 7.4 4a6.5 6.5 0 1 0 8.6 8.6z"/></svg></button></span>
+</div>
+</header>
+<div class="ph"><p class="crumb" id="crumb">إرث</p><h1 id="ttl">الرئيسية</h1></div>
+<main id="view" aria-live="polite"></main>
+<p class="demo">نموذج أولي ببيانات عرض نموذجية. التغييرات تُحفظ في هذا المتصفح فقط. <button id="reset">إعادة بيانات العرض</button></p>
+</div>
+</div>
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
+<div id="pop" role="tooltip" hidden></div>
+<div id="toast" role="status"></div>
+
+<script src="i18n/en.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(Math.round(+n||0)).toLocaleString('en-US');
+const N=n=>`<span class="num">${fmt(n)}</span>`;
+const fmtC=n=>{const a=Math.abs(n);const [v,u]=a>=1e9?[(n/1e9).toFixed(2).replace(/0$/,''),'مليار']:a>=1e6?[(n/1e6).toFixed(1).replace(/\.0$/,''),'مليون']:[fmt(n),''];return `<span class="num">${v}</span><small>${u?u+' ':''}ريال</small>`};
+const mAdd=(p,k)=>{let[y,m]=p.split('-').map(Number);m+=k-1;y+=Math.floor(m/12);m=((m%12)+12)%12+1;return y+'-'+String(m).padStart(2,'0')};
+const mCmp=(a,b)=>a<b?-1:a>b?1:0;
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const now=()=>{const d=new Date();return today()+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const days=(a,b)=>Math.round((new Date(b.slice(0,10))-new Date(a.slice(0,10)))/864e5);
+const DOTS='<svg viewBox="0 0 30 26" width="19" height="16" aria-hidden="true"><g fill="currentColor"><rect x="11" y="1" width="8" height="8" transform="rotate(45 15 5)"/><rect x="4" y="13" width="8" height="8" transform="rotate(45 8 17)"/><rect x="18" y="13" width="8" height="8" transform="rotate(45 22 17)"/></g></svg>';
+const I=t=>`<button class="ibi" data-info="${esc(t)}" aria-label="شرح">${DOTS}</button>`;
+
+const CATS0=[
+{id:'bld',n:'مباني',life:480,m:'SL',sal:.05},
+{id:'lnd',n:'أراضٍ',life:0,m:'NONE',sal:0},
+{id:'imp',n:'تحسينات ومعدات مباني',life:120,m:'SL',sal:0},
+{id:'fur',n:'أثاث ومفروشات',life:84,m:'SL',sal:0},
+{id:'hot',n:'تجهيزات فندقية',life:84,m:'SL',sal:0},
+{id:'it',n:'أجهزة تقنية',life:48,m:'DDB',sal:0},
+{id:'veh',n:'مركبات',life:60,m:'DDB',sal:.1},
+{id:'hrs',n:'خيول',life:120,m:'SL',sal:.1},
+{id:'inv',n:'محافظ استثمارية',life:0,m:'FV',sal:0}];
+const METH={SL:'القسط الثابت',DDB:'القسط المتناقص المضاعف',NONE:'لا يُهلك',FV:'القيمة العادلة (لا يُهلك)'};
+const LOCS=['المقر الرئيسي - الرياض','فرع جدة','فرع الدمام','الفندق - مكة المكرمة','الاسطبل - الرياض','مستودع الخبر'];
+const CUSTODY='لدى أمين الحفظ';
+const PEOPLE=['سعد العتيبي','نورة القحطاني','فهد الدوسري','ريم الشهري','خالد الزهراني','منى الغامدي','عبدالله المطيري'];
+const ROLES=[{id:'store',n:'أمين المستودع'},{id:'am',n:'مدير الأصول'},{id:'cfo',n:'المدير المالي'},{id:'cmt',n:'لجنة الأصول'}];
+const RN=id=>ROLES.find(r=>r.id===id)?.n||'';
+const ACC={'1110':'النقدية والبنوك','1210':'الأصول الثابتة بالتكلفة','1219':'مجمع الإهلاك','1310':'الاستثمارات بالقيمة العادلة','2110':'الموردون','3310':'فائض إعادة التقييم','3320':'احتياطي القيمة العادلة','4210':'أرباح بيع الأصول','5110':'مصروف الإهلاك','5210':'خسائر استبعاد الأصول','5310':'خسائر انخفاض القيمة','5410':'مصروف الصيانة'};
+const RT={cap:'رسملة أصل جديد',transfer:'نقل أصل',disp:'استبعاد أصل',reval:'إعادة تقييم',dep:'اعتماد إهلاك الفترة',count:'اعتماد نتيجة جرد'};
+const FTYPES=['محضر اجتماع أو لجنة','بريد إلكتروني من مسؤول','تقرير فني أو تقرير تقييم','صورة','عقد أو فاتورة','أخرى'];
+
+/* fields that change with the category */
+const FIELDS={
+ bld:{t:'بيانات العقار',f:[['deed','رقم الصك'],['city','المدينة'],['district','الحي'],['area','المساحة بالمتر المربع','number'],['built','سنة البناء','number'],['usage','الاستخدام','sel',['تشغيلي','استثماري مؤجر','سكني للموظفين']],['units','عدد الوحدات','number'],['ins','انتهاء وثيقة التأمين','month']],req:['deed','area','ins'],doc:'الصك'},
+ lnd:{t:'بيانات الأرض',f:[['deed','رقم الصك'],['city','المدينة'],['district','الحي'],['area','المساحة بالمتر المربع','number'],['plan','رقم المخطط والقطعة'],['zoning','التصنيف','sel',['سكني','تجاري','زراعي','صناعي']],['usage','الاستخدام الحالي','sel',['غير مستغلة','مؤجرة','قيد التطوير']]],req:['deed','area'],doc:'الصك'},
+ imp:{t:'بيانات التحسين أو المعدة',f:[['building','المبنى المرتبط'],['contractor','المقاول أو المورد'],['inv','رقم الفاتورة أو العقد'],['warranty','انتهاء الضمان','month']],req:['building','inv']},
+ fur:{t:'بيانات الأثاث',f:[['qty','الكمية','number'],['supplier','المورد'],['inv','رقم الفاتورة'],['warranty','انتهاء الضمان','month']],req:['qty','inv']},
+ hot:{t:'بيانات التجهيزات الفندقية',f:[['hotel','الفندق'],['floors','الأدوار أو الغرف'],['qty','الكمية','number'],['ffe','نسبة احتياطي الإحلال %','number'],['supplier','المورد'],['ins','انتهاء وثيقة التأمين','month']],req:['hotel','qty','ins']},
+ it:{t:'بيانات الجهاز',f:[['brand','الماركة والطراز'],['serial','الرقم التسلسلي'],['qty','الكمية','number'],['supplier','المورد'],['inv','رقم الفاتورة'],['warranty','انتهاء الضمان','month']],req:['brand','serial','inv']},
+ veh:{t:'بيانات المركبة',f:[['plate','رقم اللوحة'],['vin','رقم الهيكل'],['model','الطراز وسنة الصنع'],['license','انتهاء الاستمارة','month'],['ins','انتهاء التأمين','month'],['driver','السائق المسؤول','sel',PEOPLE]],req:['plate','vin','license','ins'],doc:'الاستمارة'},
+ hrs:{t:'بيانات الخيل',f:[['hname','اسم الخيل'],['breed','السلالة','sel',['عربي أصيل','إنتاج','مهجن']],['born','سنة الولادة','number'],['sex','الجنس','sel',['ذكر','أنثى']],['chip','رقم الشريحة الإلكترونية'],['passport','رقم جواز الخيل'],['vet','الطبيب البيطري'],['ins','انتهاء التأمين','month']],req:['chip','passport','ins'],doc:'جواز الخيل'},
+ inv:{t:'بيانات المحفظة',f:[['instrument','نوع الأداة','sel',['أسهم','صكوك','صناديق استثمارية','مرابحات']],['custodian','أمين الحفظ'],['account','رقم الحساب الاستثماري'],['units','عدد الوحدات','number'],['sharia','التوافق مع الضوابط الشرعية','sel',['متوافقة','قيد المراجعة']],['freq','دورية التقييم','sel',['يومي','شهري','ربع سنوي']],['benchmark','المؤشر المرجعي']],req:['custodian','account','sharia'],doc:'كشف أمين الحفظ'}};
+const MOVABLE=['fur','it','veh','hot','imp'];
+const COUNTABLE=a=>a.cat!=='inv'&&a.cat!=='lnd';
+
+/* ---------- depreciation engine ---------- */
+const charge=a=>{
+ if(a.method==='NONE'||a.method==='FV'||!a.life||a.status!=='active')return 0;
+ const nb=a.cost-a.accum,room=nb-a.salvage;
+ if(room<=0.005||a.used>=a.life&&a.method==='SL')return 0;
+ let v=a.method==='SL'?(a.cost-a.salvage)/a.life:nb*(2/(a.life/12))/12;
+ if(a.method==='DDB'){const rem=a.life-a.used;v=rem>0?Math.max(v,room/rem):room}
+ return Math.min(v,room);
+};
+const schedule=a=>{
+ const t={...a,accum:0,used:0,status:'active'};const rows=[];let p=a.depStart,yr=null,row=null;
+ if(a.method==='NONE'||a.method==='FV'||!a.life)return rows;
+ for(let k=0;k<a.life+24;k++){const c=charge(t);if(c<=0.005)break;const y=p.slice(0,4);
+  if(y!==yr){yr=y;row={y,open:t.cost-t.accum,dep:0};rows.push(row)}
+  t.accum+=c;t.used++;row.dep+=c;row.close=t.cost-t.accum;row.acc=t.accum;p=mAdd(p,1)}
+ return rows;
+};
+
+/* ---------- demo data ---------- */
+const SEED=[
+['مبنى المقر الرئيسي','bld',0,48000000,'2012-01',-1,0,{deed:'310115004521',city:'الرياض',district:'الملز',area:6200,built:2011,usage:'تشغيلي',units:1,ins:'2027-06'}],
+['مبنى تجاري - حي العليا','bld',0,36000000,'2015-06',-1,1,{deed:'310118007733',city:'الرياض',district:'العليا',area:4100,built:2014,usage:'استثماري مؤجر',units:24,ins:'2027-01'}],
+['مجمع سكني - جدة','bld',1,52000000,'2018-03',-1,1,{deed:'420210009912',city:'جدة',district:'الروضة',area:9800,built:2017,usage:'استثماري مؤجر',units:96,ins:'2027-01'}],
+['مبنى فرع الدمام','bld',2,14500000,'2019-09',-1,0,{deed:'',city:'الدمام',district:'الشاطئ',area:2300,built:2018,usage:'تشغيلي',units:1,ins:''}],
+['مبنى الفندق - مكة المكرمة','bld',3,120000000,'2016-01',-1,0,{deed:'210119003318',city:'مكة المكرمة',district:'العزيزية',area:7400,built:2015,usage:'استثماري مؤجر',units:240,ins:'2027-01'}],
+['أرض فضاء - شمال الرياض','lnd',0,22000000,'2010-05',-1,0,{deed:'',city:'الرياض',district:'الملقا',area:12000,plan:'مخطط 2914 قطعة 41',zoning:'تجاري',usage:'غير مستغلة'}],
+['أرض تجارية - جدة','lnd',1,31000000,'2014-02',-1,1,{deed:'420119004410',city:'جدة',district:'أبحر الشمالية',area:15500,plan:'مخطط 611 قطعة 7',zoning:'تجاري',usage:'غير مستغلة'}],
+['تحسينات وتشطيبات المقر','imp',0,3200000,'2021-04',-1,0,{building:'مبنى المقر الرئيسي',contractor:'مؤسسة البناء المتقدم',inv:'C-2021-118'}],
+['نظام التكييف المركزي - الفندق','imp',3,4800000,'2017-07',-1,0,{building:'مبنى الفندق',contractor:'شركة أنظمة التبريد',inv:'C-2017-044'}],
+['مصاعد الفندق (4)','imp',3,2600000,'2016-01',-1,0,{building:'مبنى الفندق',contractor:'شركة المصاعد الحديثة',inv:'C-2016-009'}],
+['أثاث مكاتب الإدارة العليا','fur',0,420000,'2022-02',0,0,{qty:14,supplier:'معرض الأثاث المكتبي',inv:'INV-22-0193'}],
+['أثاث قاعة الاجتماعات الكبرى','fur',0,185000,'2023-05',0,0,{qty:32,supplier:'معرض الأثاث المكتبي',inv:'INV-23-0412'}],
+['مكاتب موظفين (40)','fur',5,260000,'2020-08',6,0,{qty:40,supplier:'مصنع الأثاث الوطني',inv:'INV-20-0877'}],
+['أثاث فرع جدة','fur',1,310000,'2021-11',4,0,{qty:58,supplier:'مصنع الأثاث الوطني',inv:''}],
+['أثاث فرع الدمام','fur',2,240000,'2022-06',2,0,{qty:44,supplier:'مصنع الأثاث الوطني',inv:'INV-22-0655'}],
+['تجهيزات غرف الفندق - الأدوار 1 إلى 5','hot',3,5400000,'2016-01',3,0,{hotel:'فندق المؤسسة - مكة',floors:'1 إلى 5',qty:120,ffe:4,ins:'2027-01'}],
+['تجهيزات غرف الفندق - الأدوار 6 إلى 10','hot',3,5900000,'2019-03',3,0,{hotel:'فندق المؤسسة - مكة',floors:'6 إلى 10',qty:120,ffe:4,ins:'2027-01'}],
+['معدات مطبخ الفندق','hot',3,1750000,'2020-10',3,0,{hotel:'فندق المؤسسة - مكة',floors:'المطبخ الرئيسي',qty:1,ffe:3,ins:'2027-01'}],
+['تجهيزات بهو الفندق','hot',3,980000,'2023-01',3,0,{hotel:'فندق المؤسسة - مكة',floors:'البهو',qty:1,ffe:3,ins:'2027-01'}],
+['خوادم مركز البيانات','it',0,1250000,'2023-03',1,0,{brand:'خوادم رفية بمعالجين',serial:'SRV-88310',qty:6,supplier:'شركة تقنية الخليج',inv:'INV-23-0102',warranty:'2027-02'}],
+['أجهزة حاسب محمولة (60)','it',0,540000,'2024-01',1,0,{brand:'حاسب محمول للأعمال',serial:'NB-2401-60',qty:60,supplier:'شركة تقنية الخليج',inv:'INV-24-0011',warranty:'2027-01'}],
+['شاشات وأنظمة عرض','it',0,165000,'2024-06',1,0,{brand:'شاشات تفاعلية 86 بوصة',serial:'DS-0624',qty:8,supplier:'شركة العرض المرئي',inv:'INV-24-0388'}],
+['نظام كاميرات المراقبة - الفندق','it',3,390000,'2022-09',3,0,{brand:'نظام مراقبة شبكي',serial:'',qty:140,supplier:'شركة الأمن التقني',inv:'INV-22-0710',warranty:'2027-03'}],
+['أجهزة فرع جدة','it',1,210000,'2023-08',4,0,{brand:'حاسب مكتبي',serial:'PC-JED-23',qty:30,supplier:'شركة تقنية الخليج',inv:'INV-23-0590'}],
+['سيارة تنفيذية','veh',0,385000,'2023-04',2,0,{plate:'أ ب ج 1234',vin:'JTHBL5EF0D5123456',model:'سيدان فاخرة 2023',license:'2027-04',ins:'2027-04',driver:PEOPLE[2]}],
+['حافلة نقل الموظفين','veh',0,640000,'2022-01',2,0,{plate:'د ر س 5521',vin:'WDB9066331S445566',model:'حافلة 30 راكباً 2022',license:'2027-01',ins:'2027-01',driver:PEOPLE[6]}],
+['سيارات خدمات (3)','veh',1,330000,'2021-07',4,0,{plate:'ط ع ق 7710 وأخرى',vin:'متعدد',model:'سيارات خدمات 2021',license:'2027-07',ins:'2027-07',driver:PEOPLE[4]}],
+['شاحنة خفيفة - المستودع','veh',5,210000,'2020-03',6,0,{plate:'ل م ن 3302',vin:'MPATFS86JLT001122',model:'شاحنة خفيفة 2020',license:'2026-11',ins:'2027-02',driver:PEOPLE[6]}],
+['خيل عربي أصيل - المها','hrs',4,1800000,'2021-02',5,0,{hname:'المها',breed:'عربي أصيل',born:2017,sex:'أنثى',chip:'985141000123456',passport:'KSA-AH-11820',vet:'د. هشام الحربي',ins:'2027-08'}],
+['خيل عربي أصيل - الريان','hrs',4,2400000,'2022-04',5,0,{hname:'الريان',breed:'عربي أصيل',born:2018,sex:'ذكر',chip:'985141000654321',passport:'KSA-AH-12544',vet:'د. هشام الحربي',ins:'2027-08'}],
+['خيل إنتاج - الشهباء','hrs',4,950000,'2019-11',5,0,{hname:'الشهباء',breed:'إنتاج',born:2012,sex:'أنثى',chip:'985141000777001',passport:'',vet:'د. هشام الحربي',ins:'2026-12'}],
+['معدات الاسطبل والعيادة البيطرية','imp',4,680000,'2021-02',5,0,{building:'الاسطبل',contractor:'مورد المعدات البيطرية',inv:'C-2021-067'}],
+['مكيفات فرع الدمام','imp',2,145000,'2022-05',2,0,{building:'مبنى فرع الدمام',contractor:'شركة أنظمة التبريد',inv:'C-2022-031'}],
+['مولد كهربائي احتياطي - المقر','imp',0,520000,'2019-01',-1,0,{building:'مبنى المقر الرئيسي',contractor:'شركة الطاقة الاحتياطية',inv:''}],
+['طابعات وماسحات ضوئية','it',0,48000,'2024-09',1,0,{brand:'طابعات متعددة الوظائف',serial:'PR-0924',qty:12,supplier:'شركة تقنية الخليج',inv:'INV-24-0702'}],
+['أثاث سكن الموظفين - جدة','fur',1,175000,'2018-04',4,0,{qty:70,supplier:'مصنع الأثاث الوطني',inv:'INV-18-0215'}]];
+const INV_SEED=[
+['محفظة أسهم محلية متوافقة مع الشريعة',45000000,51200000,'2020-06',{instrument:'أسهم',custodian:'أمين الحفظ المعتمد للمحفظة',account:'INV-ACC-1001',units:1850000,sharia:'متوافقة',freq:'يومي',benchmark:'مؤشر السوق المتوافق'}],
+['محفظة صكوك',30000000,30900000,'2022-01',{instrument:'صكوك',custodian:'أمين الحفظ المعتمد للمحفظة',account:'INV-ACC-1002',units:30000,sharia:'متوافقة',freq:'شهري',benchmark:'مؤشر الصكوك'}],
+['حصص في صندوق عقاري متداول',18000000,16700000,'2023-03',{instrument:'صناديق استثمارية',custodian:'أمين الحفظ المعتمد للمحفظة',account:'INV-ACC-1003',units:1800000,sharia:'قيد المراجعة',freq:'يومي',benchmark:'مؤشر الصناديق العقارية'}]];
+const OPEN='2026-12';
+const VERIFIED={'المقر الرئيسي - الرياض':'2026-06-14','فرع جدة':'2025-09-20','فرع الدمام':'2026-12-05','الفندق - مكة المكرمة':'2026-03-11','الاسطبل - الرياض':'2026-08-02','مستودع الخبر':'2025-10-30'};
+
+const newAsset=(S,o)=>{S.seq.a++;return Object.assign({id:'IR-'+String(S.seq.a).padStart(4,'0'),room:'',cust:'',salvage:0,accum:0,used:0,lastDep:null,waqf:false,waqfNote:'',waqfReview:'',maintCost:0,moves:[],flag:'',docs:[],attrs:{},fv:0,verified:''},o)};
+const A0=(st,id)=>st.assets.find(a=>a.id===id);
+const fresh=()=>{
+ const S={period:OPEN,cats:JSON.parse(JSON.stringify(CATS0)),capLimit:50000,assets:[],reqs:[],je:[],wos:[],counts:[],runs:[],log:[],seq:{a:0,r:0,j:0,w:0,c:0}};
+ const HIST=[mAdd(OPEN,-3),mAdd(OPEN,-2),mAdd(OPEN,-1)],hDep={};HIST.forEach(p=>hDep[p]=0);
+ SEED.forEach((s,i)=>{const c=S.cats.find(x=>x.id===s[1]),F=FIELDS[s[1]];
+  const docs=['فاتورة الشراء أو المستند الأساسي'];if(F.doc&&(s[7].deed||s[7].plate||s[7].passport))docs.push(F.doc);
+  const a=newAsset(S,{name:s[0],cat:s[1],loc:LOCS[s[2]],cust:s[5]>=0?PEOPLE[s[5]]:'',cost:s[3],salvage:Math.round(s[3]*c.sal),life:c.life,method:c.m,depStart:s[4],status:'active',waqf:!!s[6],waqfNote:s[6]?'وقف على أعمال البر بشرط عدم البيع إلا بالاستبدال بما هو أنفع':'',waqfReview:s[6]?(i===2?'2025-05-10':'2026-04-02'):'',attrs:s[7],docs,verified:COUNTABLE({cat:s[1]})?VERIFIED[LOCS[s[2]]]:''});
+  let p=a.depStart;while(mCmp(p,OPEN)<0){const ch=charge(a);if(ch>0){a.accum+=ch;a.used++;if(p in hDep)hDep[p]+=ch}p=mAdd(p,1)}
+  a.accum=Math.round(a.accum*100)/100;a.lastDep=mAdd(OPEN,-1);S.assets.push(a)});
+ INV_SEED.forEach(s=>S.assets.push(newAsset(S,{name:s[0],cat:'inv',loc:CUSTODY,cost:s[1],fv:s[2],life:0,method:'FV',depStart:s[3],status:'active',attrs:s[4],docs:['كشف أمين الحفظ']})));
+ const add=(type,assetId,data,by,files)=>{S.seq.r++;S.reqs.push({id:'RQ-'+String(S.seq.r).padStart(4,'0'),type,assetId,data,by,at:'2026-12-10 10:'+String(10+S.seq.r).padStart(2,'0'),status:'pending',role:roleFor(type,assetId,data,S),comment:'',files:files||[]})};
+ const p=newAsset(S,{name:'أجهزة حاسب مكتبية - فرع الدمام (24)',cat:'it',loc:LOCS[2],room:'الدور الأول',cust:PEOPLE[2],cost:72000,life:48,method:'DDB',depStart:OPEN,status:'pending',attrs:{brand:'حاسب مكتبي',serial:'PC-DMM-24',qty:24,supplier:'شركة تقنية الخليج',inv:'INV-26-1188',warranty:'2029-11'},docs:['فاتورة الشراء أو المستند الأساسي']});S.assets.push(p);
+ add('cap',p.id,{},'أمين المستودع',[{n:'فاتورة-INV-26-1188.pdf',t:'عقد أو فاتورة'}]);
+ add('transfer','IR-0013',{from:LOCS[5],to:LOCS[2],cust:PEOPLE[2],reason:'تجهيز موظفي فرع الدمام بدل شراء مكاتب جديدة'},'أمين المستودع',[{n:'بريد-مدير-فرع-الدمام.eml',t:'بريد إلكتروني من مسؤول'}]);
+ add('disp','IR-0028',{method:'بيع',proceeds:45000,reason:'انتهاء العمر الإنتاجي وارتفاع تكلفة الصيانة'},'مدير الأصول',[{n:'محضر-لجنة-الأصول-12.pdf',t:'محضر اجتماع أو لجنة'},{n:'تقرير-الفحص-الفني.pdf',t:'تقرير فني أو تقرير تقييم'}]);
+ S.wos.push({id:'WO-0001',assetId:'IR-0010',title:'عطل متكرر في المصعد رقم 2',type:'طارئة',priority:'عالية',tech:'فني المصاعد المتعاقد',notes:'توقف المصعد ثلاث مرات خلال أسبوعين، ويحتاج فحص لوحة التحكم.',status:'progress',cost:0,opened:'2026-12-08',started:'2026-12-09',files:[{n:'صورة-لوحة-التحكم.jpg',t:'صورة'}]},
+  {id:'WO-0002',assetId:'IR-0009',title:'صيانة دورية لوحدات التكييف',type:'وقائية',priority:'متوسطة',tech:'شركة أنظمة التبريد',notes:'الصيانة الربعية حسب العقد.',status:'open',cost:0,opened:'2026-12-11',files:[]},
+  {id:'WO-0003',assetId:'IR-0026',title:'تغيير إطارات وصيانة دورية',type:'وقائية',priority:'متوسطة',tech:'مركز الصيانة المعتمد',notes:'صيانة 60 ألف كيلومتر.',status:'closed',cost:6800,opened:'2026-11-20',started:'2026-11-21',closed:'2026-11-22',files:[{n:'فاتورة-الصيانة.pdf',t:'عقد أو فاتورة'}]});
+ S.seq.w=3;S.assets.find(x=>x.id==='IR-0026').maintCost=6800;
+ const ex=S.assets.filter(a=>a.loc===LOCS[2]&&a.status==='active');S.seq.c=1;const items={};ex.forEach(a=>items[a.id]=a.id==='IR-0033'?'missing':'found');
+ S.counts.push({id:'CT-0001',loc:LOCS[2],status:'approved',items,at:'2026-12-05',by:'أمين المستودع',approvedBy:'مدير الأصول',approvedAt:'2026-12-06',files:[{n:'محضر-جرد-الدمام.pdf',t:'محضر اجتماع أو لجنة'}]});
+ S.assets.find(a=>a.id==='IR-0033').flag='missing';
+ S.log.push({at:'2026-12-06 09:40',user:'مدير الأصول',act:'اعتماد جرد فرع الدمام: أصل واحد مفقود',asset:'IR-0033'});
+ // Entries already posted before the open period, so the journal opens with the foundation's recent history.
+ const H=[],put=(date,desc,lines,ref)=>H.push({date,period:date.slice(0,7),desc,ref,lines,posted:true});
+ S.assets.filter(a=>a.status==='active'&&a.cat!=='inv'&&a.depStart.startsWith(OPEN.slice(0,4))&&mCmp(a.depStart,OPEN)<0).forEach(a=>put(a.depStart+'-03','رسملة '+a.name,[{acc:'1210',dr:a.cost},{acc:'2110',cr:a.cost}],a.id));
+ put(mAdd(OPEN,-1)+'-22','مصروف صيانة WO-0003 · '+A0(S,'IR-0026').name,[{acc:'5410',dr:6800},{acc:'1110',cr:6800}],'WO-0003');
+ S.assets.filter(a=>a.cat==='inv').forEach(a=>{const d=Math.round((a.fv-a.cost)*100)/100;if(d)put(mAdd(OPEN,-1)+'-30','تحديث القيمة العادلة · '+a.name,d>0?[{acc:'1310',dr:d},{acc:'3320',cr:d}]:[{acc:'3320',dr:-d},{acc:'1310',cr:-d}],a.id)});
+ HIST.forEach(p=>{const t=Math.round(hDep[p]*100)/100;S.runs.push({period:p,status:'posted',lines:[],total:t,files:[]});put(p+'-'+(p.endsWith('-11')||p.endsWith('-09')?'30':'31'),'إهلاك الفترة '+p,[{acc:'5110',dr:t},{acc:'1219',cr:t}],'DEP-'+p)});
+ H.sort((x,y)=>x.date<y.date?-1:1).forEach(j=>{S.seq.j++;S.je.unshift({id:'JE-'+String(S.seq.j).padStart(4,'0'),...j})});
+ return S;
+};
+function roleFor(type,assetId,data,S0){const st=S0||S;if(type==='cap'){const a=st.assets.find(x=>x.id===assetId);return a&&a.cost>=st.capLimit?'cfo':'am'}return {transfer:'am',disp:'cmt',reval:'cfo',dep:'cfo',count:'am'}[type]}
+
+const KEY='irth-state';try{localStorage.removeItem('irth-mvp-state-2')}catch(e){}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.assets)S=fresh();
+let role='am';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const A=id=>S.assets.find(a=>a.id===id);
+const C=id=>S.cats.find(c=>c.id===id);
+const log=(act,asset)=>S.log.unshift({at:now(),user:RN(role),act,asset:asset||''});
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)};
+const jeAdd=(desc,lines,ref)=>{S.seq.j++;S.je.unshift({id:'JE-'+String(S.seq.j).padStart(4,'0'),date:today(),period:S.period,desc,ref:ref||'',lines})};
+const nbv=a=>a.cat==='inv'?a.fv:a.cost-a.accum;
+const accOf=a=>a.cat==='inv'?'1310':'1210';
+const stTag=a=>a.flag==='missing'?'<span class="tag t-miss">مفقود في الجرد</span>':a.flag==='misplaced'?'<span class="tag t-pen">في غير موقعه</span>':a.status==='active'?'<span class="tag t-act">قيد الاستخدام</span>':a.status==='pending'?'<span class="tag t-pen">بانتظار الرسملة</span>':a.status==='rejected'?'<span class="tag t-rej">رُفضت رسملته</span>':'<span class="tag t-dis">مستبعد</span>';
+const rqTag=r=>r.status==='pending'?'<span class="tag t-pen">بانتظار الموافقة</span>':r.status==='approved'?'<span class="tag t-act">معتمد</span>':'<span class="tag t-rej">مرفوض</span>';
+const opts=(arr,sel)=>arr.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}"${String(v)===String(sel??'')?' selected':''}>${esc(t)}</option>`}).join('');
+const filesHtml=F=>F&&F.length?`<div class="files">${F.map(f=>`<span><b>${esc(f.t)}</b>${esc(f.n)}</span>`).join('')}</div>`:'<p class="muted">لا مرفقات.</p>';
+const attachField=()=>`<label class="f">المرفقات: محضر، بريد، صورة، ملف PDF أو غيرها<input type="file" id="m_files" multiple accept="image/*,.pdf,.eml,.msg,.doc,.docx,.xls,.xlsx"></label><label class="f">نوع المرفق<select id="m_ftype">${opts(FTYPES)}</select></label>`;
+const readFiles=()=>{const i=$('#m_files'),t=$('#m_ftype')?.value||'أخرى';return i?Array.from(i.files).map(f=>({n:f.name,t,s:f.size})):[]};
+
+/* ---------- readiness (internal indicator) ---------- */
+const readiness=()=>{
+ const act=S.assets.filter(a=>a.status==='active');
+ const filled=a=>{const F=FIELDS[a.cat];const req=F.req.slice();let ok=req.filter(k=>a.attrs[k]!==undefined&&a.attrs[k]!==''&&a.attrs[k]!==null).length,tot=req.length;if(MOVABLE.includes(a.cat)){tot++;if(a.cust)ok++}return ok/tot};
+ const reg=act.reduce((s,a)=>s+filled(a),0)/act.length*100;
+ const cnt=act.filter(COUNTABLE);const lim=today().slice(0,4)-1+today().slice(4);
+ const needVerify=cnt.filter(a=>!a.verified||a.verified<lim||a.flag);
+ const ver=(cnt.length-needVerify.length)/cnt.length*100;
+ const legal=act.filter(a=>FIELDS[a.cat].doc);const noDoc=legal.filter(a=>!a.docs.includes(FIELDS[a.cat].doc));
+ const doc=(legal.length-noDoc.length)/legal.length*100;
+ const insur=act.filter(a=>FIELDS[a.cat].f.some(f=>f[0]==='ins'));const p=S.period;
+ const insOk=insur.filter(a=>a.attrs.ins&&mCmp(a.attrs.ins,p)>=0);const insSoon=insur.filter(a=>a.attrs.ins&&mCmp(a.attrs.ins,p)>=0&&mCmp(a.attrs.ins,mAdd(p,2))<=0);const insBad=insur.filter(a=>!a.attrs.ins||mCmp(a.attrs.ins,p)<0);
+ const ins=insOk.length/insur.length*100;
+ const overdue=S.reqs.filter(r=>r.status==='pending'&&days(r.at,today())>7).length;
+ const unbal=S.je.filter(j=>Math.abs(j.lines.reduce((s,l)=>s+(l.dr||0)-(l.cr||0),0))>0.5).length;
+ const disp=S.reqs.filter(r=>r.type==='disp');const dispDoc=disp.length?disp.filter(r=>r.files&&r.files.length).length/disp.length*100:100;
+ const prevClosed=!S.runs.length||S.runs.filter(r=>r.period!==S.period).every(r=>r.status==='posted');
+ const finChecks=[['القيود المحاسبية متوازنة',unbal?0:100],['الفترات السابقة مُرحّلة ومقفلة',prevClosed?100:0],['لا موافقات معلّقة أكثر من 7 أيام',Math.max(0,100-overdue*20)],['طلبات الاستبعاد موثقة بمرفقات',dispDoc],['إهلاك الفترة الحالية',S.runs.find(r=>r.period===S.period&&r.status==='posted')?100:90]];
+ const fin=finChecks.reduce((s,c)=>s+c[1],0)/finChecks.length;
+ const wqRev=act.filter(a=>a.waqf&&(!a.waqfReview||a.waqfReview<lim));
+ const M=[{k:'reg',n:'اكتمال سجل الأصول',v:reg,info:'نسبة الحقول الإلزامية المكتملة لكل أصل حسب فئته، مثل رقم الصك للعقار ورقم الهيكل للمركبة، وصاحب العهدة للأصول المنقولة.'},
+  {k:'ver',n:'مطابقة الجرد الميداني',v:ver,info:'نسبة الأصول القابلة للجرد التي تحقق منها جرد معتمد خلال آخر 12 شهراً ولم يظهر فيها فرق.'},
+  {k:'doc',n:'اكتمال الوثائق القانونية',v:doc,info:'نسبة العقارات والمركبات والخيول والمحافظ التي أُرفقت وثيقتها النظامية: الصك أو الاستمارة أو الجواز أو كشف أمين الحفظ.'},
+  {k:'fin',n:'الامتثال المالي',v:fin,info:'متوسط فحوص مالية: توازن القيود، وإقفال الفترات، وسرعة الموافقات، وتوثيق الاستبعاد، وإهلاك الفترة.',checks:finChecks},
+  {k:'ins',n:'التغطية التأمينية',v:ins,info:'نسبة الأصول القابلة للتأمين التي تملك وثيقة سارية في الفترة الحالية.'}];
+ const total=M.reduce((s,m)=>s+m.v,0)/M.length;
+ return{M,total,alerts:[{n:'أصلاً دون وثيقة ملكية أو وثيقة نظامية مكتملة',c:noDoc.length,f:'nodoc'},{n:'وثيقة تأمين منتهية أو غير مسجلة',c:insBad.length,f:'insbad',red:1},{n:'وثائق تأمين تنتهي خلال شهرين',c:insSoon.length,f:'inssoon'},{n:'أصول تحتاج إلى إعادة التحقق الميداني',c:needVerify.length,f:'verify'},{n:'أصول وقفية تحتاج إلى مراجعة شروط الانتفاع',c:wqRev.length,f:'waqf'}],sets:{nodoc:noDoc,insbad:insBad,inssoon:insSoon,verify:needVerify,waqf:wqRev}};
+};
+const col=v=>v>=90?'var(--ok)':v>=75?'var(--warn)':'var(--risk)';
+const ring=(v,sz)=>{const r=42,c=2*Math.PI*r;return`<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" role="img" aria-label="المؤشر ${Math.round(v)}%"><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--sand2)" stroke-width="9"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${col(v)}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)" style="fill:var(--ink)" font-family="Manrope,Arial">${Math.round(v)}%</text></svg>`};
+
+/* ---------- views ---------- */
+const V={};
+let route='dash',param='',assetTab='info',listQ={q:'',cat:'',loc:'',st:''},wizStep=1,wiz={},repTab='ready';
+
+const kpi=(cls,val,lab,info,go,goLab,full)=>`<div class="kpi ${cls}" data-go="${go}" role="link" tabindex="0" aria-label="${esc(lab)}"${full!==undefined?` title="${fmt(full)} ريال"`:''}><button class="ib" data-info="${esc(info)}" aria-label="شرح">${DOTS}</button><b>${val}</b><span>${lab}</span><span class="go">${goLab} ←</span></div>`;
+V.dash=()=>{
+ const act=S.assets.filter(a=>a.status==='active');
+ const cost=act.reduce((s,a)=>s+a.cost,0),acc=act.reduce((s,a)=>s+a.accum,0),carry=act.reduce((s,a)=>s+nbv(a),0);
+ const pend=S.reqs.filter(r=>r.status==='pending'),miss=S.assets.filter(a=>a.flag&&a.status==='active');
+ const soon=act.filter(a=>a.attrs.warranty&&mCmp(a.attrs.warranty,mAdd(S.period,3))<=0&&mCmp(a.attrs.warranty,S.period)>=0);
+ const byCat=S.cats.map(c=>({c,v:act.filter(a=>a.cat===c.id).reduce((s,a)=>s+nbv(a),0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+ const mx=byCat[0]?.v||1;const run=S.runs.find(r=>r.period===S.period);const R=readiness();
+ return `<div class="grid g4">
+${kpi('dk',fmtC(carry),'صافي القيمة الدفترية','قيمة أصول المؤسسة اليوم في الدفاتر: تكلفة كل أصل ناقص ما استُهلك منه بالإهلاك، والمحافظ الاستثمارية بقيمتها العادلة الحالية.','reports-sum','الملخص حسب الفئة',carry)}
+${kpi('',fmtC(cost),'التكلفة التاريخية','إجمالي ما دُفع لاقتناء الأصول القائمة وقت شرائها أو استلامها، قبل أي إهلاك.','assets','سجل الأصول',cost)}
+${kpi('',fmtC(acc),'مجمع الإهلاك','مجموع ما استُهلك من قيمة الأصول منذ بدء استخدامها حتى آخر فترة مُرحّلة. الأراضي والمحافظ لا تُهلك.','dep','الإهلاك الشهري',acc)}
+${kpi('',act.length,'أصول قيد الاستخدام','عدد الأصول المرسملة والمستخدمة حالياً، دون المستبعدة أو التي تنتظر الرسملة.','assets-active','عرض الأصول')}</div>
+<div class="grid g4">
+${kpi(pend.length?'al':'',pend.length,'طلبات بانتظار الموافقة','طلبات رسملة ونقل واستبعاد وإعادة تقييم وإهلاك وجرد تنتظر صاحب الصلاحية حسب مصفوفة الصلاحيات.','approvals','الموافقات')}
+${kpi(miss.length?'al':'',miss.length,'مفقود أو في غير موقعه','أصول ظهرت في آخر جرد معتمد مفقودة أو في غير موقعها المسجل، وتحتاج تحقيقاً أو تصحيحاً.','assets-flag','عرض الأصول')}
+${kpi('',S.wos.filter(w=>w.status!=='closed').length,'أوامر صيانة مفتوحة','أوامر الصيانة المفتوحة أو قيد التنفيذ، وتُحمّل تكلفتها على الأصل عند الإغلاق.','maint','أوامر الصيانة')}
+${kpi('on',Math.round(R.total)+'%','مؤشر الجاهزية الرقابية','مؤشر داخلي خاص بمنصة إرث يقيس جاهزية بيانات المؤسسة ومستنداتها لأي طلب رقابي. وليس درجة الحوكمة الرسمية الصادرة عن المركز الوطني لتنمية القطاع غير الربحي.','reports-ready','التفاصيل')}</div>
+<div class="grid g2">
+<div class="card"><h3>صافي القيمة حسب فئة الأصل</h3><div class="bars">${byCat.map(x=>`<div class="bar"><span>${esc(x.c.n)}</span><em><i style="width:${(x.v/mx*100).toFixed(1)}%"></i></em><span class="num">${fmt(x.v)}</span></div>`).join('')}</div></div>
+<div class="card"><div class="row sp"><h3>يحتاج انتباهك</h3><span class="muted">${(!run?1:0)+pend.length+miss.length+soon.length} بنود</span></div>
+${!run?`<div class="task"><p>لم يُحتسب إهلاك الفترة ${S.period} بعد</p><a class="btn sm soft" href="#dep">احتساب</a></div>`:''}
+${pend.map(r=>`<div class="task"><p>${RT[r.type]}: ${esc(A(r.assetId)?.name||r.data?.period||r.data?.loc||'')}</p><a class="btn sm soft" href="#approvals">مراجعة</a></div>`).join('')}
+${miss.map(a=>`<div class="task red"><p>${esc(a.name)}: ${a.flag==='missing'?'مفقود في آخر جرد':'في غير موقعه'}</p><a class="btn sm red" href="#asset-${a.id}">فتح</a></div>`).join('')}
+${soon.map(a=>`<div class="task"><p>ينتهي ضمان ${esc(a.name)} في ${a.attrs.warranty}</p><a class="btn sm soft" href="#asset-${a.id}">فتح</a></div>`).join('')}</div></div>
+<div class="card"><h3>آخر الحركات</h3>${logTable(S.log.slice(0,8))}</div>`;
+};
+const logTable=L=>L.length?`<div class="tw"><table><thead><tr><th>الوقت</th><th>المستخدم</th><th>الإجراء</th><th>الأصل</th></tr></thead><tbody>${L.map(l=>`<tr><td class="num">${esc(l.at)}</td><td>${esc(l.user)}</td><td>${esc(l.act)}</td><td>${l.asset&&A(l.asset)?`<a href="#asset-${esc(l.asset)}" class="num">${esc(l.asset)}</a>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">لا توجد حركات بعد.</p>';
+
+const SPECIAL={flag:'مفقود أو في غير موقعه',nodoc:'دون وثيقة نظامية',insbad:'تأمين منتهٍ أو غير مسجل',inssoon:'تأمين ينتهي خلال شهرين',verify:'تحتاج إعادة تحقق ميداني',waqf:'وقف يحتاج مراجعة الشروط'};
+V.assets=()=>{
+ const q=listQ.q.trim(),sets=readiness().sets;
+ const base=S.assets.filter(a=>(!q||a.name.includes(q)||a.id.includes(q.toUpperCase())||(a.attrs.serial||'').includes(q)||(a.attrs.deed||'').includes(q)||(a.attrs.plate||'').includes(q))&&(!listQ.loc||a.loc===listQ.loc)&&(!listQ.st||(listQ.st==='flag'?a.flag&&a.status==='active':sets[listQ.st]?sets[listQ.st].includes(a):a.status===listQ.st)));
+ const L=base.filter(a=>!listQ.cat||a.cat===listQ.cat);
+ const tc=L.reduce((s,a)=>s+a.cost,0),tn=L.reduce((s,a)=>s+nbv(a),0);
+ const cc=S.cats.map(c=>({c,L:base.filter(a=>a.cat===c.id)})).filter(x=>x.L.length);
+ return `<div class="grid g5">
+<div class="kpi${!listQ.cat?' dk':''}" data-fcat="" role="button" tabindex="0" style="cursor:pointer"><b>${base.length}</b><span>كل الفئات</span></div>
+${cc.map(x=>`<div class="kpi${listQ.cat===x.c.id?' dk':''}" data-fcat="${x.c.id}" role="button" tabindex="0" style="cursor:pointer"><b>${x.L.length}</b><span>${esc(x.c.n)}</span><span class="muted num" style="font-size:var(--f-xs)">${fmt(x.L.reduce((s,a)=>s+nbv(a),0))}</span></div>`).join('')}</div>
+<div class="card"><div class="row">
+<input class="inp" id="fq" placeholder="ابحث بالاسم أو رقم الأصل أو التسلسلي أو الصك أو اللوحة" value="${esc(listQ.q)}" style="flex:2;min-width:220px">
+<select class="inp" id="floc" style="flex:1"><option value="">كل المواقع</option>${opts(LOCS.concat(CUSTODY),listQ.loc)}</select>
+<select class="inp" id="fst" style="flex:1"><option value="">كل الحالات</option>${opts([['active','قيد الاستخدام'],['pending','بانتظار الرسملة'],['disposed','مستبعد'],...Object.entries(SPECIAL)],listQ.st)}</select>
+<a class="btn gold" href="#new">تسجيل أصل</a></div>
+<div class="row muted"><span>${L.length} أصل</span><span>التكلفة ${N(tc)}</span><span>صافي القيمة ${N(tn)}</span>${listQ.cat||listQ.loc||listQ.st||q?'<button class="btn sm soft" data-act="clearF">مسح التصفية</button>':''}</div>
+<div class="tw"><table><thead><tr><th>رقم الأصل ${I('الرقم الفريد للأصل في إرث، وهو المطبوع على ملصقه.')}</th><th>الاسم</th><th>الفئة ${I('نوع الأصل، ويحدد حقوله وطريقة إهلاكه وعمره الإنتاجي.')}</th><th>الموقع ${I('المكان الذي يوجد فيه الأصل حالياً. المحافظ الاستثمارية تكون لدى أمين الحفظ.')}</th><th class="n">التكلفة ${I('قيمة شراء الأصل أو اقتنائه وقت دخوله المؤسسة. لا تتغير مع الزمن إلا بإعادة تقييم معتمدة.')}</th><th class="n">صافي القيمة ${I('قيمة الأصل اليوم في الدفاتر: التكلفة ناقص ما استُهلك منها بالإهلاك. وللمحافظ الاستثمارية: قيمتها العادلة الحالية.')}</th><th>الحالة ${I('قيد الاستخدام، أو بانتظار الرسملة، أو مستبعد، أو عليه ملاحظة جرد.')}</th></tr></thead><tbody>
+${L.map(a=>`<tr class="click" data-go="asset-${a.id}"><td><a class="num" href="#asset-${a.id}">${a.id}</a></td><td>${esc(a.name)} ${a.waqf?'<span class="tag t-wq">وقف</span>':''}</td><td>${esc(C(a.cat).n)}</td><td>${esc(a.loc)}</td><td class="n">${N(a.cost)}</td><td class="n">${N(nbv(a))}</td><td>${stTag(a)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">لا نتائج.</td></tr>'}
+</tbody></table></div></div>`;
+};
+
+V.asset=()=>{
+ const a=A(param);if(!a)return '<a class="btn soft back" href="#assets">→ العودة إلى سجل الأصول</a><p class="empty">الأصل غير موجود.</p>';
+ const c=C(a.cat),inv=a.cat==='inv',mon=charge(a),sch=schedule(a),F=FIELDS[a.cat];
+ const tabs=[['info','البيانات'],...(inv?[]:[['dep','جدول الإهلاك'],['moves','الحركات والعهدة'],['maint','الصيانة']]),['docs','المستندات والمرفقات'],['log','الأثر الرقابي']];
+ const pendR=S.reqs.filter(r=>r.assetId===a.id&&r.status==='pending');
+ let body='';
+ if(assetTab==='info')body=`<h3 style="font-size:var(--f-md)">${F.t}</h3><div class="kv">${F.f.map(f=>`<div><span>${f[1]}</span><b>${a.attrs[f[0]]!==undefined&&a.attrs[f[0]]!==''?esc(a.attrs[f[0]]):'<span style="color:var(--risk)">غير مسجل</span>'}</b></div>`).join('')}</div>
+<h3 style="font-size:var(--f-md)">${inv?'القياس':'الموقع والإهلاك'}</h3><div class="kv">
+<div><span>الفئة</span><b>${esc(c.n)}</b></div><div><span>${inv?'الحفظ':'الموقع'}</span><b>${esc(a.loc)}${a.room?' · '+esc(a.room):''}</b></div>${inv?'':`<div><span>صاحب العهدة</span><b>${esc(a.cust||'غير مسندة')}</b></div>`}
+<div><span>${inv?'طريقة القياس':'طريقة الإهلاك'}</span><b>${METH[a.method]}</b></div>${inv?`<div><span>تاريخ الاقتناء</span><b class="num">${a.depStart}</b></div><div><span>الربح أو الخسارة غير المحققة</span><b style="color:${a.fv>=a.cost?'var(--ok)':'var(--risk)'}">${N(a.fv-a.cost)}</b></div>`:`<div><span>العمر الإنتاجي</span><b>${a.life?a.life/12+' سنة':'لا يُهلك'}</b></div><div><span>بداية الإهلاك</span><b class="num">${a.depStart}</b></div><div><span>القيمة المتبقية</span><b>${N(a.salvage)}</b></div><div><span>الأشهر المستهلكة</span><b class="num">${a.used} / ${a.life||'-'}</b></div><div><span>آخر إهلاك مُرحّل</span><b class="num">${a.lastDep||'-'}</b></div><div><span>إجمالي تكلفة الصيانة</span><b>${N(a.maintCost)}</b></div><div><span>آخر تحقق ميداني</span><b class="num">${a.verified||'لم يُجرد'}</b></div>`}</div>
+${a.waqf?`<p class="note wq">أصل موقوف. شرط الواقف: ${esc(a.waqfNote)} · آخر مراجعة للشروط: ${esc(a.waqfReview||'لم تُراجع')}</p>`:''}`;
+ if(assetTab==='dep')body=sch.length?`<p class="muted">جدول متوقع على كامل العمر الإنتاجي بطريقة ${METH[a.method]}، بدءاً من ${a.depStart}.</p><div class="tw"><table><thead><tr><th>السنة</th><th class="n">القيمة أول السنة</th><th class="n">إهلاك السنة</th><th class="n">مجمع الإهلاك</th><th class="n">القيمة آخر السنة</th></tr></thead><tbody>${sch.map(r=>`<tr${r.y===S.period.slice(0,4)?' style="background:var(--tint)"':''}><td class="num">${r.y}</td><td class="n">${N(r.open)}</td><td class="n">${N(r.dep)}</td><td class="n">${N(r.acc)}</td><td class="n">${N(r.close)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">هذا الأصل لا يُهلك.</p>';
+ if(assetTab==='moves')body=a.moves.length?`<div class="tw"><table><thead><tr><th>التاريخ</th><th>من</th><th>إلى</th><th>العهدة الجديدة</th><th>السبب</th></tr></thead><tbody>${a.moves.map(m=>`<tr><td class="num">${esc(m.at)}</td><td>${esc(m.from)}</td><td>${esc(m.to)}</td><td>${esc(m.cust)}</td><td>${esc(m.reason)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">لا توجد حركات نقل لهذا الأصل.</p>';
+ if(assetTab==='maint'){const W=S.wos.filter(w=>w.assetId===a.id);body=W.length?woTable(W):'<p class="empty">لا توجد أوامر صيانة.</p>'}
+ if(assetTab==='docs'){const R=S.reqs.filter(r=>r.assetId===a.id&&r.files&&r.files.length);body=`<h3 style="font-size:var(--f-md)">مستندات الأصل</h3><div class="files">${a.docs.map(d=>`<span><b>مستند</b>${esc(d)}</span>`).join('')}</div>${F.doc&&!a.docs.includes(F.doc)?`<p class="note red">الوثيقة النظامية «${F.doc}» غير مرفقة. <button class="btn sm red" data-act="addDoc">إرفاق ${F.doc}</button></p>`:''}
+<h3 style="font-size:var(--f-md)">مرفقات الطلبات</h3>${R.length?R.map(r=>`<div class="card in"><p class="muted">${r.id} · ${RT[r.type]} · ${esc(r.at)}</p>${filesHtml(r.files)}</div>`).join(''):'<p class="muted">لا مرفقات على طلبات هذا الأصل.</p>'}<p class="muted">في هذا النموذج يُحفظ اسم الملف ونوعه. في التشغيل الفعلي يُؤرشف الملف نفسه ويُربط بالأصل.</p>`}
+ if(assetTab==='log')body=logTable(S.log.filter(l=>l.asset===a.id));
+ const can=a.status==='active';
+ return `<a class="btn soft back" href="#assets">→ العودة إلى سجل الأصول</a><div class="card"><div class="row sp"><div><p class="muted num">${a.id}</p><h2 style="font-size:var(--f-xl)">${esc(a.name)}</h2><div class="row" style="margin-top:6px">${stTag(a)} ${a.waqf?'<span class="tag t-wq">وقف</span>':''}</div></div>
+<div class="row">${inv?'':'<button class="btn sm soft" data-act="tagprint">ملصق الأصل</button>'}${can?`${TRANSFERABLE(a)?'<button class="btn sm" data-act="mTransfer">نقل</button>':''}${inv||a.cat==='lnd'?'':'<button class="btn sm" data-act="mMaint">أمر صيانة</button>'}<button class="btn sm" data-act="mReval">${inv?'تحديث القيمة العادلة':'إعادة تقييم'}</button><button class="btn sm red" data-act="mDisp">${inv?'تسييل أو بيع':'استبعاد'}</button>`:''}</div></div>
+${pendR.length?`<p class="note">عليه طلب قائم: ${pendR.map(r=>RT[r.type]).join('، ')}، بانتظار ${RN(pendR[0].role)}.</p>`:''}
+<div class="grid g4">${inv?`<div class="kpi"><b>${fmt(a.cost)}</b><span>تكلفة الاقتناء</span></div><div class="kpi dk"><b>${fmt(a.fv)}</b><span>القيمة العادلة الحالية</span></div><div class="kpi"><b>${fmt(a.fv-a.cost)}</b><span>ربح أو خسارة غير محققة</span></div><div class="kpi"><b>${((a.fv/a.cost-1)*100).toFixed(1)}%</b><span>التغير منذ الاقتناء</span></div>`:`<div class="kpi"><b>${fmt(a.cost)}</b><span>التكلفة</span></div><div class="kpi"><b>${fmt(a.accum)}</b><span>مجمع الإهلاك</span></div><div class="kpi dk"><b>${fmt(nbv(a))}</b><span>صافي القيمة الدفترية</span></div><div class="kpi"><b>${fmt(mon)}</b><span>الإهلاك الشهري</span></div>`}</div>
+<div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" data-tab="${t[0]}" class="${assetTab===t[0]?'on':''}" aria-selected="${assetTab===t[0]}">${t[1]}</button>`).join('')}</div>
+<div class="card in" style="background:transparent;padding:0">${body}</div></div>`;
+};
+
+const wizSteps=cat=>cat==='inv'?['البيانات الأساسية','بيانات المحفظة','أمين الحفظ','التكلفة والقيمة العادلة','المراجعة والمرفقات']:['البيانات الأساسية',FIELDS[cat].t,'الموقع والعهدة','القيمة والإهلاك','المراجعة والمرفقات'];
+const fld=(f)=>{const[k,l,t,o]=f,v=wiz['a_'+k]??'';if(t==='sel')return`<label class="f">${l}<select id="w_a_${k}"><option value="">اختر</option>${opts(o,v)}</select></label>`;return`<label class="f">${l}<input id="w_a_${k}" type="${t||'text'}" value="${esc(v)}"${t==='number'?' min="0"':''}></label>`};
+V.new=()=>{
+ const cat=wiz.cat||'fur',c=C(cat),F=FIELDS[cat],inv=cat==='inv',st=wizSteps(cat),f=(k,d='')=>esc(wiz[k]??d);
+ let b='';
+ if(wizStep===1)b=`<div class="grid g2"><label class="f">اسم الأصل<input id="w_name" value="${f('name')}" placeholder="${inv?'مثال: محفظة صكوك قصيرة الأجل':'مثال: أثاث مكتب مدير فرع الدمام'}"></label>
+<label class="f">الفئة<select id="w_cat">${opts(S.cats.map(x=>[x.id,x.n]),cat)}</select></label></div>
+<p class="note">الحقول في الخطوة التالية تتغير حسب الفئة: ${esc(F.f.map(x=>x[1]).slice(0,4).join('، '))}…</p>
+<label class="chk"><input type="checkbox" id="w_waqf" ${wiz.waqf?'checked':''}> أصل موقوف أو مقيد بشرط متبرع</label>
+<label class="f">شرط الواقف أو المتبرع<textarea id="w_waqfNote">${f('waqfNote')}</textarea></label>`;
+ if(wizStep===2)b=`<div class="grid g2">${F.f.map(fld).join('')}</div><p class="muted">الحقول الإلزامية لهذه الفئة: ${F.req.map(k=>F.f.find(x=>x[0]===k)[1]).join('، ')}. ويقيس اكتمالها مؤشر الجاهزية الرقابية.</p>`;
+ if(wizStep===3)b=inv?`<p class="note">المحافظ الاستثمارية لا تُجرد ميدانياً ولا تُسند لموظف، وتُطابق شهرياً مع كشف أمين الحفظ.</p><div class="kv"><div><span>الحفظ</span><b>${CUSTODY}</b></div><div><span>أمين الحفظ</span><b>${esc(wiz.a_custodian||'-')}</b></div><div><span>رقم الحساب</span><b>${esc(wiz.a_account||'-')}</b></div></div>`:`<div class="grid g2"><label class="f">الموقع<select id="w_loc">${opts(LOCS,wiz.loc||LOCS[0])}</select></label><label class="f">المبنى أو الغرفة<input id="w_room" value="${f('room')}"></label>
+<label class="f">صاحب العهدة<select id="w_cust"><option value="">بدون عهدة شخصية</option>${opts(PEOPLE,wiz.cust)}</select></label></div><p class="muted">يُطبع ملصق الأصل بعد الرسملة ويُلصق في موقعه، وتُضاف العهدة إلى ملف الموظف.</p>`;
+ if(wizStep===4)b=inv?`<div class="grid g2"><label class="f">تكلفة الاقتناء بالريال<input type="number" min="1" id="w_cost" value="${f('cost')}"></label><label class="f">القيمة العادلة الحالية بالريال<input type="number" min="0" id="w_fv" value="${f('fv')}"></label><label class="f">تاريخ الاقتناء<input type="month" id="w_depStart" value="${f('depStart',S.period)}"></label></div><p class="note">تُقاس المحافظ بالقيمة العادلة ولا تُهلك، ويُحدَّث تقييمها حسب دورية التقييم بطلب «تحديث القيمة العادلة».</p>`
+ :cat==='lnd'?`<div class="grid g2"><label class="f">التكلفة بالريال<input type="number" min="1" id="w_cost" value="${f('cost')}"></label><label class="f">تاريخ الاقتناء<input type="month" id="w_depStart" min="${S.period}" value="${f('depStart',S.period)}"></label></div><p class="note">الأراضي لا تُهلك، ويُعاد تقييمها دورياً بتقرير مقيّم معتمد.</p>`
+ :`<div class="grid g2"><label class="f">التكلفة بالريال<input type="number" min="1" id="w_cost" value="${f('cost')}"></label><label class="f">القيمة المتبقية بالريال<input type="number" min="0" id="w_salvage" value="${f('salvage',0)}"></label>
+<label class="f">طريقة الإهلاك<select id="w_method">${opts([['SL',METH.SL],['DDB',METH.DDB]],wiz.method||c.m)}</select></label><label class="f">العمر الإنتاجي بالأشهر<input type="number" min="1" id="w_life" value="${f('life',c.life)}"></label>
+<label class="f">شهر بداية الإهلاك<input type="month" id="w_depStart" min="${S.period}" value="${f('depStart',S.period)}"></label></div>
+<p class="note">القيم الافتراضية من إعدادات فئة «${esc(c.n)}»: ${c.life/12} سنة، ${METH[c.m]}. الرسملة بقيمة ${N(S.capLimit)} ريال فأكثر يعتمدها المدير المالي.</p>`;
+ if(wizStep===5){const t={cat,cost:+wiz.cost||0,salvage:+wiz.salvage||0,life:+(wiz.life??c.life)||0,method:wiz.method||c.m,accum:0,used:0,status:'active'};
+  b=`<div class="kv"><div><span>الاسم</span><b>${f('name')}</b></div><div><span>الفئة</span><b>${esc(c.n)}</b></div>${F.f.filter(x=>wiz['a_'+x[0]]).map(x=>`<div><span>${x[1]}</span><b>${esc(wiz['a_'+x[0]])}</b></div>`).join('')}<div><span>${inv?'الحفظ':'الموقع'}</span><b>${inv?CUSTODY:f('loc',LOCS[0])}</b></div><div><span>التكلفة</span><b>${N(wiz.cost)}</b></div>${inv?`<div><span>القيمة العادلة</span><b>${N(wiz.fv)}</b></div>`:cat==='lnd'?'':`<div><span>الإهلاك الشهري الأول</span><b>${N(charge(t))}</b></div>`}<div><span>يعتمده</span><b>${RN(t.cost>=S.capLimit?'cfo':'am')}</b></div></div>
+${F.req.filter(k=>!wiz['a_'+k]).length?`<p class="note red">حقول إلزامية ناقصة: ${F.req.filter(k=>!wiz['a_'+k]).map(k=>F.f.find(x=>x[0]===k)[1]).join('، ')}. يمكن الإرسال، وستظهر في مؤشر الجاهزية.</p>`:''}
+${wiz.waqf?'<p class="note wq">سيُسجَّل الأصل موقوفاً، ولا يُقبل عليه طلب استبعاد إلا بعد التحقق من شرط الواقف.</p>':''}${attachField()}`}
+ return `<div class="card"><div class="steps">${st.map((s,i)=>`<span class="${i+1===wizStep?'on':i+1<wizStep?'done':''}">${i+1}. ${s}</span>`).join('')}</div>${b}
+<div class="row sp"><button class="btn soft" data-act="wPrev" ${wizStep===1?'disabled':''}>السابق</button>${wizStep<5?'<button class="btn" data-act="wNext">التالي</button>':'<button class="btn gold" data-act="wSubmit">إرسال للاعتماد</button>'}</div></div>`;
+};
+
+V.approvals=()=>{
+ const P=S.reqs.filter(r=>r.status==='pending'),D=S.reqs.filter(r=>r.status!=='pending').slice(-10).reverse();
+ const det=r=>{const a=A(r.assetId);if(r.type==='cap')return`${esc(a.name)} · ${esc(C(a.cat).n)} · التكلفة ${N(a.cost)} ريال · ${esc(a.loc)}`;if(r.type==='transfer')return`${esc(a.name)} · من ${esc(r.data.from||a.loc)} إلى ${esc(r.data.to)} · العهدة: ${esc(r.data.cust||'-')} · ${esc(r.data.reason)}`;
+  if(r.type==='disp')return`${esc(a.name)} · ${esc(r.data.method)} · المتحصل ${N(r.data.proceeds)} · صافي القيمة ${N(nbv(a))} · ${esc(r.data.reason)}`;if(r.type==='reval')return`${esc(a.name)} · القيمة الجديدة ${N(r.data.value)} مقابل ${N(nbv(a))} · ${esc(r.data.ref)}`;if(r.type==='dep')return`الفترة ${esc(r.data.period)} · الإجمالي ${N(r.data.total)} ريال على ${r.data.count} أصلاً`;
+  if(r.type==='count')return`جرد ${esc(r.data.loc)} · ${r.data.total} أصلاً · مفقود ${r.data.missing} · في غير موقعه ${r.data.misplaced} · <a href="#count-${r.data.id}">تفاصيل الجرد</a>`;return''};
+ return `<div class="card"><div class="row sp"><h3>بانتظار الموافقة (${P.length})</h3><span class="muted">غيّر «الدور الحالي» أعلى الصفحة لتجربة صلاحيات كل دور.</span></div>
+${P.length?P.map(r=>`<div class="card in"><div class="row sp"><div><p class="muted num">${r.id} · ${esc(r.at)} · من ${esc(r.by)}</p><h3>${RT[r.type]}</h3><p>${det(r)}</p>${r.type==='disp'&&A(r.assetId).waqf?'<p class="note wq" style="margin-top:8px">أصل موقوف: لا يُعتمد استبعاده إلا وفق شرط الواقف والإجراءات النظامية للاستبدال.</p>':''}</div><span class="tag t-pen">يعتمده: ${RN(r.role)}</span></div>
+${filesHtml(r.files)}
+<div class="row"><input class="inp" id="cm_${r.id}" placeholder="ملاحظة الاعتماد أو سبب الرفض" style="flex:1;min-width:200px"><button class="btn gold" data-act="approve" data-id="${r.id}" ${canAct(r)?'':'disabled'}>اعتماد</button><button class="btn soft" data-act="reject" data-id="${r.id}" ${canAct(r)?'':'disabled'}>رفض</button></div>${canAct(r)?'':`<p class="muted">${role!==r.role?'الدور الحالي لا يملك صلاحية هذا الطلب.':'لا يعتمد مقدّم الطلب طلبه بنفسه، وفق مبدأ الفصل بين المهام.'}</p>`}</div>`).join(''):'<p class="empty">لا توجد طلبات معلّقة.</p>'}</div>
+<div class="card"><h3>آخر القرارات</h3>${D.length?`<div class="tw"><table><thead><tr><th>الطلب</th><th>النوع</th><th>الأصل أو الفترة</th><th>المرفقات</th><th>القرار</th><th>الملاحظة</th></tr></thead><tbody>${D.map(r=>`<tr><td class="num">${r.id}</td><td>${RT[r.type]}</td><td>${esc(A(r.assetId)?.name||r.data?.period||r.data?.loc||'')}</td><td class="num">${(r.files||[]).length}</td><td>${rqTag(r)}</td><td>${esc(r.comment)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">لا قرارات بعد.</p>'}</div>`;
+};
+
+V.dep=()=>{
+ const run=S.runs.find(r=>r.period===S.period);
+ const st=['احتساب','مراجعة وإرسال','اعتماد المدير المالي','ترحيل القيود','إقفال الفترة'];
+ const idx=!run?0:{draft:1,submitted:2,approved:3,posted:4}[run.status];
+ const lines=run?run.lines:S.assets.filter(a=>a.status==='active'&&charge(a)>0&&a.lastDep!==S.period).map(a=>({id:a.id,v:charge(a)}));
+ const byCat={};lines.forEach(l=>{const c=A(l.id).cat;byCat[c]=(byCat[c]||0)+l.v});
+ const total=lines.reduce((s,l)=>s+l.v,0);
+ const act=!run?'<button class="btn gold" data-act="depCalc">احتساب إهلاك الفترة</button>':run.status==='draft'?'<button class="btn soft" data-act="depCalc">إعادة الاحتساب</button><button class="btn gold" data-act="depSubmit">إرسال للاعتماد</button>':run.status==='submitted'?'<a class="btn soft" href="#approvals">بانتظار اعتماد المدير المالي</a>':run.status==='approved'?'<button class="btn gold" data-act="depPost">ترحيل القيود</button>':'<button class="btn gold" data-act="depClose">إقفال الفترة وفتح التالية</button>';
+ return `<div class="card"><div class="row sp"><h3>إهلاك الفترة ${S.period}</h3><div class="row">${act}</div></div>
+<div class="steps">${st.map((s,i)=>`<span class="${i===idx?'on':i<idx?'done':''}">${i+1}. ${s}</span>`).join('')}</div>
+<div class="grid g3"><div class="kpi dk"><b>${fmt(total)}<small>ريال</small></b><span>${run?'إجمالي إهلاك الفترة':'إهلاك الفترة المتوقع'}</span></div><div class="kpi"><b>${lines.length}</b><span>أصلاً يشملها الإهلاك</span></div><div class="kpi"><b>${S.assets.filter(a=>a.status==='active'&&(a.method==='NONE'||a.method==='FV')).length}</b><span>أصول لا تُهلك: أراضٍ ومحافظ</span></div></div>
+${run&&run.files&&run.files.length?`<div class="card in"><h3>مرفقات الإهلاك</h3>${filesHtml(run.files)}</div>`:''}
+<div class="grid g2"><div class="card in"><h3>حسب الفئة</h3><div class="bars">${Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="bar"><span>${esc(C(c).n)}</span><em><i style="width:${(v/total*100).toFixed(1)}%"></i></em><span class="num">${fmt(v)}</span></div>`).join('')}</div></div>
+<div class="card in"><h3>القيد المتوقع</h3><div class="tw"><table style="min-width:0"><thead><tr><th>الحساب</th><th class="n">مدين</th><th class="n">دائن</th></tr></thead><tbody><tr><td>5110 ${ACC['5110']}</td><td class="n">${N(total)}</td><td></td></tr><tr><td>1219 ${ACC['1219']}</td><td></td><td class="n">${N(total)}</td></tr></tbody></table></div></div></div>
+<div class="tw"><table><thead><tr><th>رقم الأصل</th><th>الاسم</th><th>الطريقة</th><th class="n">صافي القيمة قبل</th><th class="n">إهلاك الشهر</th></tr></thead><tbody>${lines.map(l=>{const a=A(l.id);return`<tr class="click" data-go="asset-${a.id}"><td><a class="num" href="#asset-${a.id}">${a.id}</a></td><td>${esc(a.name)}</td><td>${METH[a.method]}</td><td class="n">${N(run&&run.status==='posted'?nbv(a)+l.v:nbv(a))}</td><td class="n">${N(l.v)}</td></tr>`}).join('')}</tbody></table></div></div>
+<div class="card"><h3>الفترات السابقة</h3>${S.runs.filter(r=>r.period!==S.period).length?`<div class="tw"><table><thead><tr><th>الفترة</th><th class="n">الإجمالي</th><th>الحالة</th></tr></thead><tbody>${S.runs.filter(r=>r.period!==S.period).map(r=>`<tr><td class="num">${r.period}</td><td class="n">${N(r.total)}</td><td><span class="tag t-act">مُرحّل ومقفل</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">الفترات حتى 2026-11 مُرحّلة من الرصيد الافتتاحي.</p>'}</div>`;
+};
+
+const woSt=w=>w.status==='open'?'<span class="tag t-pen">مفتوح</span>':w.status==='progress'?'<span class="tag t-pen">قيد التنفيذ</span>':'<span class="tag t-act">مغلق</span>';
+const woTable=W=>`<div class="tw"><table><thead><tr><th>الأمر</th><th>الأصل</th><th>الوصف</th><th>النوع</th><th>الأولوية</th><th>الحالة</th><th class="n">التكلفة</th></tr></thead><tbody>${W.map(w=>`<tr class="click" data-go="wo-${w.id}"><td><a class="num" href="#wo-${w.id}">${w.id}</a></td><td>${esc(A(w.assetId)?.name)}</td><td>${esc(w.title)}</td><td>${esc(w.type)}</td><td>${esc(w.priority||'-')}</td><td>${woSt(w)}</td><td class="n">${w.status==='closed'?N(w.cost):'-'}</td></tr>`).join('')}</tbody></table></div>`;
+V.maint=()=>`<div class="card"><div class="row sp"><h3>أوامر الصيانة</h3><button class="btn gold" data-act="mMaint">أمر صيانة جديد</button></div>${S.wos.length?woTable(S.wos.slice().reverse()):'<p class="empty">لا أوامر.</p>'}<p class="muted">اضغط أي أمر لعرض تفاصيله. إغلاق الأمر يحمّل التكلفة على ملف الأصل ويُنشئ قيد مصروف الصيانة.</p></div>`;
+V.wo=()=>{const w=S.wos.find(x=>x.id===param);if(!w)return '<a class="btn soft back" href="#maint">→ العودة إلى أوامر الصيانة</a><p class="empty">الأمر غير موجود.</p>';const a=A(w.assetId);
+ const idx=w.status==='open'?0:w.status==='progress'?1:2;
+ return `<a class="btn soft back" href="#maint">→ العودة إلى أوامر الصيانة</a><div class="card"><div class="row sp"><div><p class="muted num">${w.id}</p><h2 style="font-size:var(--f-xl)">${esc(w.title)}</h2><div class="row" style="margin-top:6px">${woSt(w)} <span class="tag ${w.priority==='عالية'?'t-rej':'t-pen'}">أولوية ${esc(w.priority||'-')}</span></div></div>
+<div class="row">${w.status==='open'?`<button class="btn" data-act="woStart" data-id="${w.id}">بدء التنفيذ</button>`:w.status==='progress'?`<button class="btn gold" data-act="woClose" data-id="${w.id}">إغلاق الأمر</button>`:''}</div></div>
+<div class="steps">${['فتح الأمر','قيد التنفيذ','الإغلاق وتحميل التكلفة'].map((s,i)=>`<span class="${i===idx&&w.status!=='closed'?'on':i<=idx?'done':''}">${i+1}. ${s}</span>`).join('')}</div>
+<div class="kv"><div><span>الأصل</span><b><a href="#asset-${a.id}">${esc(a.name)}</a></b></div><div><span>الموقع</span><b>${esc(a.loc)}</b></div><div><span>النوع</span><b>${esc(w.type)}</b></div><div><span>الفني أو الجهة المنفذة</span><b>${esc(w.tech||'-')}</b></div>
+<div><span>تاريخ الفتح</span><b class="num">${esc(w.opened)}</b></div><div><span>بدء التنفيذ</span><b class="num">${esc(w.started||'-')}</b></div><div><span>الإغلاق</span><b class="num">${esc(w.closed||'-')}</b></div><div><span>التكلفة الفعلية</span><b>${w.status==='closed'?fmt(w.cost)+' ريال':'-'}</b></div>
+<div><span>صيانة سابقة لنفس الأصل</span><b>${S.wos.filter(x=>x.assetId===a.id&&x.id!==w.id).length} أمر</b></div><div><span>إجمالي صيانة الأصل</span><b>${fmt(a.maintCost)} ريال</b></div></div>
+<div class="card in"><h3>الوصف والملاحظات</h3><p>${esc(w.notes||'لا ملاحظات.')}</p>${w.closeNote?`<p class="muted">ملاحظة الإغلاق: ${esc(w.closeNote)}</p>`:''}</div>
+<div class="card in"><h3>المرفقات</h3>${filesHtml(w.files)}</div></div>`};
+
+V.moves=()=>{
+ const T=S.reqs.filter(r=>r.type==='transfer').slice().reverse();
+ const cust=PEOPLE.map(p=>({p,L:S.assets.filter(a=>a.cust===p&&a.status==='active')})).filter(x=>x.L.length);
+ return `<div class="card"><div class="row sp"><h3>طلبات النقل</h3><button class="btn gold" data-act="mTransfer">طلب نقل جديد</button></div>${T.length?`<div class="tw"><table><thead><tr><th>الطلب</th><th>الأصل</th><th>من</th><th>إلى</th><th>العهدة الجديدة</th><th>المرفقات</th><th>الحالة</th></tr></thead><tbody>${T.map(r=>`<tr class="click" data-go="asset-${r.assetId}"><td class="num">${r.id}</td><td>${esc(A(r.assetId).name)}</td><td>${esc(r.data.from||'-')}</td><td>${esc(r.data.to)}</td><td>${esc(r.data.cust||'-')}</td><td class="num">${(r.files||[]).length}</td><td>${rqTag(r)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">لا طلبات نقل.</p>'}</div>
+<div class="card"><h3>العُهد حسب الموظف</h3><div class="grid g3">${cust.map(x=>`<div class="card in"><div class="row sp"><h3>${esc(x.p)}</h3><span class="tag t-act">${x.L.length} أصل</span></div><p class="muted">قيمة العهدة الدفترية ${N(x.L.reduce((s,a)=>s+nbv(a),0))} ريال</p>${x.L.map(a=>`<a href="#asset-${a.id}" class="muted">${esc(a.name)}</a>`).join('')}<button class="btn sm soft" data-act="clearance" data-p="${esc(x.p)}">فحص إخلاء الطرف</button></div>`).join('')}</div></div>`;
+};
+
+const cntStat=c=>c.status==='open'?'<span class="tag t-pen">قيد التنفيذ</span>':c.status==='submitted'?'<span class="tag t-pen">بانتظار اعتماد مدير الأصول</span>':c.status==='rejected'?'<span class="tag t-rej">أُعيد للتصحيح</span>':'<span class="tag t-act">معتمد</span>';
+V.count=()=>{
+ const cur=S.counts.find(c=>c.status==='open'||c.status==='submitted');
+ return `<div class="card"><div class="row sp"><h3>بدء جرد جديد</h3><span class="muted">سلسلة الجرد: أمين المستودع ينفذ ويرفع ← مدير الأصول يعتمد ← المفقود يُرفع للجنة الأصول بطلب استبعاد</span></div>
+${cur?`<p class="note">يوجد جرد قائم: <a href="#count-${cur.id}">${cur.id} · ${esc(cur.loc)}</a>. أكمله قبل بدء جرد جديد.</p>`:`<div class="row"><select class="inp" id="cntLoc" style="flex:1"><option value="all">الكل: جميع المواقع</option>${opts(LOCS)}</select><button class="btn gold" data-act="cntStart">بدء الجرد</button></div>`}</div>
+<div class="card"><h3>عمليات الجرد</h3><div class="tw"><table><thead><tr><th>الرقم</th><th>الموقع</th><th>التاريخ</th><th class="n">المتوقع</th><th class="n">المفقود</th><th class="n">في غير موقعه</th><th class="n">نسبة المطابقة</th><th>الحالة</th></tr></thead><tbody>${S.counts.slice().reverse().map(c=>{const v=Object.values(c.items),f=v.filter(x=>x==='found').length;return`<tr class="click" data-go="count-${c.id}"><td><a class="num" href="#count-${c.id}">${c.id}</a></td><td>${esc(c.loc)}</td><td class="num">${esc(c.at)}</td><td class="n">${N(v.length)}</td><td class="n">${N(v.filter(x=>x==='missing').length)}</td><td class="n">${N(v.filter(x=>x==='misplaced').length)}</td><td class="n num">${v.length?Math.round(f/v.length*100):0}%</td><td>${cntStat(c)}</td></tr>`}).join('')}</tbody></table></div></div>`;
+};
+V.countd=()=>{
+ const c=S.counts.find(x=>x.id===param);if(!c)return '<a class="btn soft back" href="#count">→ العودة إلى الجرد</a><p class="empty">الجرد غير موجود.</p>';
+ const ids=Object.keys(c.items),n={found:0,missing:0,misplaced:0,null:0};ids.forEach(i=>n[c.items[i]]++);
+ const edit=c.status==='open'||c.status==='rejected',idx={open:0,rejected:0,submitted:1,approved:2}[c.status];
+ const res=n.missing||n.misplaced?`انتهى الجرد بفروقات: ${n.missing} مفقود و${n.misplaced} في غير موقعه من ${ids.length} أصلاً.`:'انتهى الجرد بمطابقة كاملة لكل الأصول.';
+ return `<a class="btn soft back" href="#count">→ العودة إلى الجرد</a><div class="card"><div class="row sp"><div><p class="muted num">${c.id}</p><h2 style="font-size:var(--f-xl)">جرد ${esc(c.loc)}</h2><div class="row" style="margin-top:6px">${cntStat(c)}</div></div>
+<div class="row">${edit?`<button class="btn soft" data-act="cntAll">تسجيل الباقي موجوداً</button><button class="btn gold" data-act="cntSubmit" ${n.null?'disabled':''}>رفع للاعتماد</button>`:c.status==='submitted'?'<a class="btn soft" href="#approvals">بانتظار اعتماد مدير الأصول</a>':''}</div></div>
+<div class="steps">${['التنفيذ والمسح: أمين المستودع','المراجعة والاعتماد: مدير الأصول','معتمد ومُطبّق على السجل'].map((s,i)=>`<span class="${i===idx&&c.status!=='approved'?'on':i<=idx?'done':''}">${i+1}. ${s}</span>`).join('')}</div>
+${c.status==='rejected'?`<p class="note red">أُعيد للتصحيح: ${esc(c.rejectNote||'')}</p>`:''}
+<div class="grid g4"><div class="kpi"><b>${ids.length}</b><span>أصلاً متوقعاً</span></div><div class="kpi"><b>${n.found}</b><span>موجود ومطابق</span></div><div class="kpi${n.missing?' al':''}"><b>${n.missing}</b><span>مفقود</span></div><div class="kpi"><b>${n.misplaced}</b><span>في غير موقعه</span></div></div>
+${c.status==='approved'?`<div class="card in"><h3>النتيجة النهائية</h3><p>${res}</p><p class="muted">نفّذه ${esc(c.by||'-')} في ${esc(c.at)} · اعتمده ${esc(c.approvedBy||'-')} في ${esc(c.approvedAt||'-')}</p>${n.missing?'<p class="note red">كل أصل مفقود يحتاج محضر تحقيق، وشطبه من السجل يمر بطلب استبعاد تعتمده لجنة الأصول.</p>':''}</div>`:''}
+<div class="card in"><h3>المرفقات</h3>${filesHtml(c.files)}</div>
+<div class="tw"><table><thead><tr><th>رقم الأصل</th><th>الاسم</th><th>الموقع المسجل</th><th>النتيجة</th>${edit?'<th></th>':''}</tr></thead><tbody>${ids.map(i=>{const a=A(i),v=c.items[i];return`<tr><td><a class="num" href="#asset-${i}">${i}</a></td><td>${esc(a.name)}</td><td>${esc(a.loc)}</td><td>${v==='found'?'<span class="tag t-act">موجود</span>':v==='missing'?'<span class="tag t-miss">مفقود</span>':v==='misplaced'?'<span class="tag t-pen">في غير موقعه</span>':'<span class="muted">لم يُمسح</span>'}</td>${edit?`<td><div class="row"><button class="btn sm soft" data-act="cntSet" data-id="${i}" data-v="found">موجود</button><button class="btn sm soft" data-act="cntSet" data-id="${i}" data-v="misplaced">في غير موقعه</button><button class="btn sm red" data-act="cntSet" data-id="${i}" data-v="missing">مفقود</button></div></td>`:''}</tr>`}).join('')}</tbody></table></div>
+${edit?'<p class="muted">في التشغيل الفعلي يتم المسح بالجوال أو القارئ اللاسلكي دون إنترنت.</p>':''}</div>`;
+};
+
+V.je=()=>{const T=S.je.reduce((t,j)=>{j.lines.forEach(l=>{t.dr+=l.dr||0;t.cr+=l.cr||0});return t},{dr:0,cr:0}),wait=S.je.filter(j=>!j.posted).length,last=S.je.find(j=>j.posted);
+ return `<div class="grid g4">${kpi('',S.je.length,'عدد القيود','كل قيد نشأ آلياً من عملية على أصل: رسملة أو إهلاك أو صيانة أو استبعاد أو إعادة تقييم.','dep','الإهلاك الشهري')}${kpi('',fmtC(T.dr),'إجمالي المدين','مجموع الطرف المدين لكل القيود، ويساوي مجموع الطرف الدائن عندما تكون القيود متوازنة.','reports-sum','الملخص حسب الفئة',T.dr)}${kpi(Math.abs(T.dr-T.cr)<0.5?'':'al',Math.abs(T.dr-T.cr)<0.5?'متوازنة':'فرق '+fmt(T.dr-T.cr),'توازن القيود','يقارن مجموع المدين بمجموع الدائن لكل القيود. أي فرق يظهر بالأحمر.','reports-ready','الجاهزية الرقابية')}${kpi(wait?'on':'',wait,'بانتظار الترحيل','قيود الفترة المفتوحة التي ستُرحَّل إلى النظام المحاسبي للمؤسسة عند إقفال الفترة.','approvals','الموافقات')}</div>
+<div class="card"><div class="row sp"><h3>القيود المحاسبية الناتجة عن عمليات الأصول</h3><span class="muted">${last?'آخر ترحيل: <span class="num">'+last.date+'</span>':''}</span></div>${S.je.map(j=>{const dr=j.lines.reduce((s,l)=>s+(l.dr||0),0),cr=j.lines.reduce((s,l)=>s+(l.cr||0),0);return`<div class="card in"><div class="row sp"><div><p class="muted num">${j.id} · ${j.date} · الفترة ${j.period}${j.ref?' · '+esc(j.ref):''}</p><h3>${esc(j.desc)}</h3></div><div class="row"><span class="tag ${j.posted?'t-act':'t-pen'}">${j.posted?'مُرحّل إلى النظام المحاسبي':'بانتظار الترحيل'}</span><span class="tag ${Math.abs(dr-cr)<0.5?'t-act':'t-rej'}">${Math.abs(dr-cr)<0.5?'متوازن':'غير متوازن'}</span></div></div><div class="tw"><table style="min-width:0"><thead><tr><th>الحساب</th><th class="n">مدين</th><th class="n">دائن</th></tr></thead><tbody>${j.lines.map(l=>`<tr><td><span class="num">${l.acc}</span> ${ACC[l.acc]}</td><td class="n">${l.dr?N(l.dr):''}</td><td class="n">${l.cr?N(l.cr):''}</td></tr>`).join('')}</tbody></table></div></div>`}).join('')}<p class="muted">القيود تُرحَّل آلياً إلى النظام المحاسبي للمؤسسة عند إقفال كل فترة.</p></div>`};
+
+/* ---------- reports & compliance ---------- */
+const REPS=[
+ {id:'r1',n:'تقرير حصر الأصول والممتلكات',d:'كل أصول المؤسسة وممتلكاتها حسب الفئة والموقع، مع بيانات العقارات وصكوكها.'},
+ {id:'r2',n:'تقرير الجرد الميداني',d:'عمليات الجرد المعتمدة، ونسب المطابقة، والفروقات وما اتُّخذ بشأنها.'},
+ {id:'r3',n:'التقرير المالي للأصول',d:'حركة الأصول خلال السنة: الرصيد الافتتاحي والإضافات والاستبعادات والإهلاك والرصيد الختامي.'},
+ {id:'r4',n:'تقرير الحوكمة والامتثال',d:'الطلبات وموافقاتها حسب مصفوفة الصلاحيات، وتوثيقها بالمرفقات، والأثر الرقابي.'},
+ {id:'r5',n:'تقرير الأصول الوقفية والإنسانية',d:'الأصول الموقوفة والمقيدة، وشروطها، وقيمها، وآخر مراجعة للشروط.'}];
+const repHead=(n)=>`<div class="row sp"><div><p class="muted">مُعدّ للجهات الرقابية والإشرافية، مثل المركز الوطني لتنمية القطاع غير الربحي والجهات المختصة حسب نشاط المؤسسة</p><h2>${n}</h2></div>${ring(readiness().total,70)}</div>
+<div class="kv"><div><span>الجهة</span><b>[اسم المؤسسة]</b></div><div><span>تاريخ الإعداد</span><b class="num">${today()}</b></div><div><span>الفترة</span><b class="num">${S.period}</b></div><div><span>أعدّه</span><b>${RN(role)}</b></div></div>`;
+const sumTable=(R)=>`<div class="tw"><table><thead><tr><th>البند</th><th class="n">العدد</th><th class="n">التكلفة</th><th class="n">مجمع الإهلاك</th><th class="n">صافي القيمة</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r.n)}</td><td class="n">${N(r.c)}</td><td class="n">${N(r.cost)}</td><td class="n">${N(r.acc)}</td><td class="n">${N(r.nbv)}</td></tr>`).join('')}<tr style="font-weight:700;background:var(--sand)"><td>الإجمالي</td><td class="n">${N(R.reduce((s,r)=>s+r.c,0))}</td><td class="n">${N(R.reduce((s,r)=>s+r.cost,0))}</td><td class="n">${N(R.reduce((s,r)=>s+r.acc,0))}</td><td class="n">${N(R.reduce((s,r)=>s+r.nbv,0))}</td></tr></tbody></table></div>`;
+const grp=(key,list)=>{const act=S.assets.filter(a=>a.status==='active');return list.map(k=>{const L=act.filter(a=>key(a)===k[0]);return{n:k[1],c:L.length,cost:L.reduce((s,a)=>s+a.cost,0),acc:L.reduce((s,a)=>s+a.accum,0),nbv:L.reduce((s,a)=>s+nbv(a),0)}}).filter(r=>r.c)};
+const REPBODY={
+ r1:()=>{const re=S.assets.filter(a=>a.status==='active'&&(a.cat==='bld'||a.cat==='lnd'));return`<h3>الأصول حسب الفئة</h3>${sumTable(grp(a=>a.cat,S.cats.map(c=>[c.id,c.n])))}<h3>الأصول حسب الموقع</h3>${sumTable(grp(a=>a.loc,LOCS.concat(CUSTODY).map(l=>[l,l])))}
+<h3>العقارات والأراضي</h3><div class="tw"><table><thead><tr><th>الأصل</th><th>رقم الصك</th><th>المدينة والحي</th><th class="n">المساحة م²</th><th>الاستخدام</th><th class="n">صافي القيمة</th></tr></thead><tbody>${re.map(a=>`<tr><td>${esc(a.name)} ${a.waqf?'<span class="tag t-wq">وقف</span>':''}</td><td class="num">${a.attrs.deed?esc(a.attrs.deed):'<span class="tag t-rej">غير مسجل</span>'}</td><td>${esc(a.attrs.city||'')} · ${esc(a.attrs.district||'')}</td><td class="n">${N(a.attrs.area)}</td><td>${esc(a.attrs.usage||'-')}</td><td class="n">${N(nbv(a))}</td></tr>`).join('')}</tbody></table></div>`},
+ r2:()=>{const cnt=S.assets.filter(a=>a.status==='active'&&COUNTABLE(a));const done=S.counts.filter(c=>c.status==='approved');return`<div class="grid g3"><div class="kpi"><b>${done.length}</b><span>عملية جرد معتمدة</span></div><div class="kpi"><b>${Math.round(readiness().M[1].v)}%</b><span>مطابقة الجرد خلال 12 شهراً</span></div><div class="kpi"><b>${cnt.filter(a=>a.flag).length}</b><span>أصلاً عليه فرق قائم</span></div></div>
+<div class="tw"><table><thead><tr><th>الجرد</th><th>الموقع</th><th>التاريخ</th><th>المعتمد</th><th class="n">المتوقع</th><th class="n">المطابق</th><th class="n">الفروقات</th></tr></thead><tbody>${done.map(c=>{const v=Object.values(c.items);return`<tr><td class="num">${c.id}</td><td>${esc(c.loc)}</td><td class="num">${esc(c.at)}</td><td>${esc(c.approvedBy||'-')}</td><td class="n">${N(v.length)}</td><td class="n">${N(v.filter(x=>x==='found').length)}</td><td class="n">${N(v.filter(x=>x!=='found').length)}</td></tr>`}).join('')}</tbody></table></div>
+<h3>آخر تحقق ميداني لكل موقع</h3><div class="tw"><table><thead><tr><th>الموقع</th><th class="n">الأصول</th><th>آخر تحقق</th><th>الحالة</th></tr></thead><tbody>${LOCS.map(l=>{const L=cnt.filter(a=>a.loc===l);const last=L.map(a=>a.verified).sort().pop()||'';const old=!last||last<(today().slice(0,4)-1+today().slice(4));return`<tr><td>${esc(l)}</td><td class="n">${N(L.length)}</td><td class="num">${last||'لم يُجرد'}</td><td>${old?'<span class="tag t-rej">يحتاج جرداً</span>':'<span class="tag t-act">محدّث</span>'}</td></tr>`}).join('')}</tbody></table></div>`},
+ r3:()=>{const y=S.period.slice(0,4);const add=S.je.filter(j=>j.desc.startsWith('رسملة')).reduce((s,j)=>s+j.lines[0].dr,0);const dispC=S.assets.filter(a=>a.status==='disposed').reduce((s,a)=>s+a.cost,0);const depY=S.runs.reduce((s,r)=>s+(r.status==='posted'?r.total:0),0);
+  const act=S.assets.filter(a=>a.status==='active'&&a.cat!=='inv'),cost=act.reduce((s,a)=>s+a.cost,0),acc=act.reduce((s,a)=>s+a.accum,0),inv=S.assets.filter(a=>a.status==='active'&&a.cat==='inv');
+  return`<h3>حركة الأصول الثابتة · ${y}</h3><div class="tw"><table><thead><tr><th>البند</th><th class="n">ريال</th></tr></thead><tbody><tr><td>الإضافات المرسملة خلال الفترة</td><td class="n">${N(add)}</td></tr><tr><td>تكلفة الأصول المستبعدة</td><td class="n">${N(dispC)}</td></tr><tr><td>إهلاك الفترات المُرحّلة في النظام</td><td class="n">${N(depY)}</td></tr><tr style="font-weight:700;background:var(--sand)"><td>التكلفة الختامية</td><td class="n">${N(cost)}</td></tr><tr style="font-weight:700;background:var(--sand)"><td>مجمع الإهلاك الختامي</td><td class="n">${N(acc)}</td></tr><tr style="font-weight:700;background:var(--sand)"><td>صافي القيمة الدفترية</td><td class="n">${N(cost-acc)}</td></tr></tbody></table></div>
+<h3>المحافظ الاستثمارية بالقيمة العادلة</h3><div class="tw"><table><thead><tr><th>المحفظة</th><th>الأداة</th><th>الضوابط الشرعية</th><th class="n">التكلفة</th><th class="n">القيمة العادلة</th><th class="n">الفرق</th></tr></thead><tbody>${inv.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.attrs.instrument)}</td><td>${esc(a.attrs.sharia)}</td><td class="n">${N(a.cost)}</td><td class="n">${N(a.fv)}</td><td class="n">${N(a.fv-a.cost)}</td></tr>`).join('')}</tbody></table></div>`},
+ r4:()=>{const T=Object.keys(RT);const R=readiness();return`<h3>الطلبات حسب النوع</h3><div class="tw"><table><thead><tr><th>النوع</th><th>يعتمده</th><th class="n">الإجمالي</th><th class="n">معتمد</th><th class="n">مرفوض</th><th class="n">معلّق</th><th class="n">موثق بمرفقات</th></tr></thead><tbody>${T.map(t=>{const L=S.reqs.filter(r=>r.type===t);return`<tr><td>${RT[t]}</td><td>${RN({cap:'am',transfer:'am',disp:'cmt',reval:'cfo',dep:'cfo',count:'am'}[t])}${t==='cap'?' أو المدير المالي':''}</td><td class="n">${N(L.length)}</td><td class="n">${N(L.filter(r=>r.status==='approved').length)}</td><td class="n">${N(L.filter(r=>r.status==='rejected').length)}</td><td class="n">${N(L.filter(r=>r.status==='pending').length)}</td><td class="n">${N(L.filter(r=>r.files&&r.files.length).length)}</td></tr>`}).join('')}</tbody></table></div>
+<h3>فحوص الامتثال المالي</h3>${R.M[3].checks.map(c=>`<div class="met"><div><span>${c[0]}</span><b class="num">${Math.round(c[1])}%</b></div><em><i style="width:${c[1]}%;background:${col(c[1])}"></i></em></div>`).join('')}
+<div class="kv"><div><span>حركات في الأثر الرقابي</span><b>${N(S.log.length)}</b></div><div><span>الفصل بين المهام</span><b>مقدّم الطلب لا يعتمده</b></div><div><span>مصفوفة الصلاحيات</span><b>مطبّقة على ${T.length} أنواع</b></div></div>`},
+ r5:()=>{const W=S.assets.filter(a=>a.waqf&&a.status==='active');const lim=today().slice(0,4)-1+today().slice(4);return`<div class="grid g3"><div class="kpi"><b>${W.length}</b><span>أصلاً موقوفاً أو مقيداً</span></div><div class="kpi"><b>${fmt(W.reduce((s,a)=>s+nbv(a),0))}<small>ريال</small></b><span>صافي قيمتها</span></div><div class="kpi${W.filter(a=>!a.waqfReview||a.waqfReview<lim).length?' al':''}"><b>${W.filter(a=>!a.waqfReview||a.waqfReview<lim).length}</b><span>تحتاج مراجعة الشروط</span></div></div>
+<div class="tw"><table><thead><tr><th>الأصل</th><th>الفئة</th><th>شرط الواقف أو المتبرع</th><th>آخر مراجعة</th><th class="n">صافي القيمة</th></tr></thead><tbody>${W.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(C(a.cat).n)}</td><td>${esc(a.waqfNote)}</td><td class="num">${esc(a.waqfReview||'-')}</td><td class="n">${N(nbv(a))}</td></tr>`).join('')}</tbody></table></div><p class="muted">لا يُقبل في النظام أي طلب استبعاد لأصل موقوف قبل التحقق من شرط الواقف والإجراء النظامي للاستبدال.</p>`}};
+
+V.reports=()=>{
+ const tabs=`<div class="tabs"><a href="#reports-ready" class="${repTab==='ready'?'on':''}">الجاهزية الرقابية الذكية</a><a href="#reports-reg" class="${repTab==='reg'?'on':''}">تقارير الجهات الرقابية</a><a href="#reports-sum" class="${repTab==='sum'?'on':''}">الملخصات</a></div>`;
+ if(repTab==='ready'){const R=readiness();return tabs+`<div class="card"><div class="score">${ring(R.total,150)}<div><p class="muted">مؤشر الجاهزية الرقابية</p><p class="big" style="color:${col(R.total)}">${R.total>=90?'جاهزية عالية':R.total>=75?'جاهزية جيدة':'تحتاج إلى عمل'}</p><p class="muted" style="margin-bottom:6px">${R.alerts.filter(x=>x.c).length?`تبقّى ${R.alerts.filter(x=>x.c).length} ${R.alerts.filter(x=>x.c).length>2&&R.alerts.filter(x=>x.c).length<11?'بنود':'بند'} لرفع الجاهزية، تجدها في التنبيهات أدناه.`:'لا بنود معلقة.'}</p><p class="muted">بدلاً من انتظار طلب الجهة الرقابية، يحلل النظام بيانات المؤسسة باستمرار ويحدد النواقص والمخاطر ومدى جاهزية المستندات.</p></div></div>
+<div>${R.M.map(m=>`<div class="met" data-info="${esc(m.info)}" role="button" tabindex="0"><div><span>${m.n} ${I(m.info)}</span><b class="num" style="color:${col(m.v)}">${Math.round(m.v)}%</b></div><em><i style="width:${m.v.toFixed(1)}%;background:${col(m.v)}"></i></em></div>`).join('')}</div>
+<p class="muted">مؤشر داخلي خاص بمنصة إرث لقياس الجاهزية، وليس درجة الحوكمة الرسمية الصادرة عن المركز الوطني لتنمية القطاع غير الربحي.</p></div>
+<div class="card alerts"><h3>تنبيهات استباقية</h3>${R.alerts.map(a=>`<p class="${a.red&&a.c?'note red':''}"><span><b class="num">${a.c}</b> ${a.n}</span>${a.c?`<button class="btn sm ${a.red?'red':'soft'}" data-act="alertGo" data-f="${a.f}">عرض الأصول</button>`:'<span class="tag t-act">لا شيء</span>'}</p>`).join('')}</div>`}
+ if(repTab==='reg')return tabs+`<div class="grid g2">${REPS.map(r=>`<div class="card"><h3>${r.n}</h3><p class="muted">${r.d}</p><div class="row"><a class="btn gold sm" href="#rep-${r.id}">عرض التقرير</a></div></div>`).join('')}</div><p class="muted">النماذج النهائية لكل تقرير تُضبط وفق متطلبات الجهة المعنية عند التشغيل.</p>`;
+ return tabs+`<div class="row sp"><p class="muted">ملخصات محسوبة لحظياً من سجل الأصول.</p><button class="btn gold" data-act="csv">نسخ سجل الأصول بصيغة CSV</button></div><div class="card"><h3>حسب الفئة</h3>${sumTable(grp(a=>a.cat,S.cats.map(c=>[c.id,c.n])))}</div><div class="card"><h3>حسب الموقع</h3>${sumTable(grp(a=>a.loc,LOCS.concat(CUSTODY).map(l=>[l,l])))}</div>`;
+};
+V.rep=()=>{const r=REPS.find(x=>x.id===param);if(!r)return '<a class="btn soft back" href="#reports-reg">→ العودة إلى التقارير</a>';return `<div class="row sp"><a class="btn soft back" href="#reports-reg">→ العودة إلى تقارير الجهات الرقابية</a><div class="row"><button class="btn gold" data-act="repPdf">حفظ بصيغة PDF</button><button class="btn" data-act="repMail">إرسال بالبريد</button><button class="btn soft" data-act="repCsv">حفظ الجدول بصيغة CSV</button></div></div><div class="rep" id="repBody">${repHead(r.n)}${REPBODY[r.id]()}</div>`};
+
+V.settings=()=>`<div class="card"><h3>فئات الأصول والإهلاك الافتراضي</h3><p class="muted">التعديل يسري على الأصول الجديدة فقط.</p><div class="tw"><table><thead><tr><th>الفئة</th><th>العمر بالأشهر</th><th>الطريقة</th><th>القيمة المتبقية %</th></tr></thead><tbody>${S.cats.map(c=>c.m==='NONE'||c.m==='FV'?`<tr><td>${esc(c.n)}</td><td colspan="3" class="muted">${METH[c.m]}</td></tr>`:`<tr><td>${esc(c.n)}</td><td><input class="inp" type="number" min="1" data-cat="${c.id}" data-k="life" value="${c.life}" style="width:110px"></td><td><select class="inp" data-cat="${c.id}" data-k="m">${opts([['SL',METH.SL],['DDB',METH.DDB]],c.m)}</select></td><td><input class="inp" type="number" min="0" max="90" data-cat="${c.id}" data-k="sal" value="${Math.round(c.sal*100)}" style="width:90px"></td></tr>`).join('')}</tbody></table></div></div>
+<div class="card"><h3>مصفوفة الصلاحيات</h3><div class="tw"><table><thead><tr><th>العملية</th><th>يعتمدها</th></tr></thead><tbody>
+<tr><td>رسملة أصل أقل من الحد</td><td>مدير الأصول</td></tr><tr><td>رسملة أصل بالحد فأكثر</td><td>المدير المالي</td></tr><tr><td>نقل أصل</td><td>مدير الأصول</td></tr><tr><td>اعتماد نتيجة جرد</td><td>مدير الأصول</td></tr><tr><td>إعادة تقييم أو تحديث قيمة عادلة</td><td>المدير المالي</td></tr><tr><td>استبعاد أصل أو تسييل محفظة</td><td>لجنة الأصول</td></tr><tr><td>اعتماد إهلاك الفترة</td><td>المدير المالي</td></tr></tbody></table></div>
+<label class="f" style="max-width:280px">حد الرسملة الذي يتطلب المدير المالي (ريال)<input type="number" min="0" id="capLimit" value="${S.capLimit}"></label></div>
+<div class="grid g2"><div class="card"><h3>المواقع</h3>${LOCS.concat(CUSTODY).map(l=>`<p>${esc(l)} <span class="muted">· ${S.assets.filter(a=>a.loc===l&&a.status==='active').length} أصل</span></p>`).join('')}</div><div class="card"><h3>دليل الحسابات المرتبط</h3>${Object.entries(ACC).map(([k,v])=>`<p><span class="num">${k}</span> ${v}</p>`).join('')}</div></div>`;
+
+const TT={dash:'الرئيسية',assets:'سجل الأصول',asset:'ملف الأصل',new:'تسجيل أصل جديد',approvals:'الموافقات',dep:'الإهلاك الشهري',moves:'النقل والعُهد',maint:'الصيانة',wo:'أمر صيانة',count:'الجرد',countd:'تفاصيل الجرد',je:'القيود المحاسبية',reports:'مركز التقارير والامتثال',rep:'تقرير رقابي',settings:'الإعدادات'};
+const NAV={asset:'assets',wo:'maint',countd:'count',rep:'reports'};
+const render=()=>{
+ const h=(location.hash||'#dash').slice(1);param='';
+ if(h.startsWith('asset-')){route='asset';param=h.slice(6)}
+ else if(h.startsWith('wo-')){route='wo';param=h.slice(3)}
+ else if(h.startsWith('count-')){route='countd';param=h.slice(6)}
+ else if(h.startsWith('rep-')){route='rep';param=h.slice(4)}
+ else if(h.startsWith('reports')){route='reports';repTab=h.split('-')[1]||repTab}
+ else if(h==='assets-active'||h==='assets-flag'){route='assets';listQ={q:'',cat:'',loc:'',st:h.split('-')[1]};history.replaceState(null,'','#assets')}
+ else route=V[h]?h:'dash';
+ document.querySelectorAll('.sb a').forEach(a=>a.classList.toggle('on',a.dataset.r===(NAV[route]||route)));applyNav();
+ $('#ttl').textContent=TT[route];const GRPN={assets:'الأصول',new:'الأصول',moves:'الأصول',maint:'الأصول',count:'الأصول',dep:'المالية والامتثال',je:'المالية والامتثال',reports:'المالية والامتثال',settings:'النظام'};
+ $('#crumb').innerHTML=param?`<a href="#${NAV[route]==='reports'?'reports-reg':NAV[route]}">${TT[NAV[route]]}</a> · ${esc(route==='rep'?(REPS.find(x=>x.id===param)?.n||''):param)}`:esc(GRPN[route]||'إرث');
+ $('#per').textContent=S.period;
+ const n=S.reqs.filter(r=>r.status==='pending').length;$('#nApp').textContent=n||'';$('#nApp').style.display=n?'':'none';
+ $('#view').innerHTML=V[route]();$('#pop').hidden=true;
+};
+const labelTables=()=>document.querySelectorAll('#view .tw table').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim());if(!hs.length)return;t.classList.add('st');t.querySelectorAll('tbody tr,tfoot tr').forEach(tr=>[...tr.children].forEach((td,i)=>{if(!td.dataset.l)td.dataset.l=hs[i]||''}))});
+new MutationObserver(labelTables).observe($('#view'),{childList:true,subtree:true});
+const phone=matchMedia('(max-width:820px)');
+const menu=o=>{document.body.classList.toggle('menu',o);$('#burger').setAttribute('aria-expanded',o)};
+const fold=m=>{document.body.classList.toggle('mini',m);$('#burger').setAttribute('aria-expanded',!m);$('#burger').setAttribute('aria-label',m?'فتح القائمة':'طي القائمة');try{localStorage.setItem('irth-menu',m?'mini':'full')}catch(e){}};
+fold((()=>{try{const v=localStorage.getItem('irth-menu');if(v)return v==='mini'}catch(e){}return innerWidth<1200})());
+$('#burger').addEventListener('click',()=>phone.matches?menu(true):fold(!document.body.classList.contains('mini')));$('#scrim').addEventListener('click',()=>menu(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+document.querySelectorAll('.sb a').forEach(a=>a.addEventListener('click',()=>{if(phone.matches)menu(false)}));
+const rerender=()=>{save();render()};
+
+/* ---------- actions ---------- */
+const modal=html=>{$('#mbox').innerHTML=html;$('#modal').hidden=false;$('#mbox').querySelector('input,select,textarea,button')?.focus()};
+const close=()=>{$('#modal').hidden=true};
+const canAct=r=>role===r.role&&r.by!==RN(role);
+const hasPend=(id,type)=>S.reqs.some(r=>r.assetId===id&&r.status==='pending'&&(!type||r.type===type));
+const mk=(type,assetId,data,files)=>{S.seq.r++;const r={id:'RQ-'+String(S.seq.r).padStart(4,'0'),type,assetId,data,by:RN(role),at:now(),status:'pending',role:roleFor(type,assetId,data),comment:'',files:files||[]};S.reqs.push(r);return r};
+const TRANSFERABLE=a=>!['inv','bld','lnd'].includes(a.cat);
+const movable=(loc,forMaint)=>S.assets.filter(a=>a.status==='active'&&(forMaint?a.cat!=='inv'&&a.cat!=='lnd':TRANSFERABLE(a))&&(!loc||a.loc===loc));
+
+const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+let DL;try{DL=window.claude?.use?window.claude.use('downloads'):Promise.resolve(null)}catch(e){DL=Promise.resolve(null)}
+// On an ordinary web page (outside Claude) files download the usual browser way.
+const browserSave={save:({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return Promise.resolve()}};
+const saveFile=async(name,blob,kind,fallbackText)=>{const d=window.claude?.use?await Promise.race([DL,new Promise(r=>setTimeout(()=>r(null),4000))]).catch(()=>null):browserSave;
+ if(!d){if(fallbackText){navigator.clipboard.writeText(fallbackText).then(()=>toast('الحفظ غير متاح هنا، فنُسخ الجدول بدلاً منه'),()=>toast('الحفظ غير متاح في هذا العرض'))}else toast('حفظ الملفات غير متاح في هذا العرض. افتح الصفحة من حسابك في Claude لتحفظ الملف');return}
+ try{await d.save({filename:name,data:blob});log('حفظ '+name);save();toast('حُفظ ملف '+kind)}catch(e){toast('لم يُحفظ الملف')}};
+const makePdf=async()=>{toast('جارٍ إنشاء ملف PDF…');await loadJs('lib/html2canvas.min.js');await loadJs('lib/jspdf.umd.min.js');
+ try{await document.fonts.ready}catch(e){}
+ const el=$('#repBody'),top=el.getBoundingClientRect().top,canvas=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+ const k=canvas.height/el.offsetHeight,cuts=[...el.querySelectorAll('tr,h2,h3,.kv,.grid,.met,p')].map(n=>Math.round((n.getBoundingClientRect().bottom-top)*k)).sort((a,b)=>a-b);
+ const pdf=new window.jspdf.jsPDF({orientation:'p',unit:'mm',format:'a4'});const W=190,pageH=277,imgH=canvas.height*W/canvas.width;
+ const sliceH=Math.floor(canvas.width*pageH/W);let y=0,first=true;
+ while(y<canvas.height){let end=y+sliceH;if(end<canvas.height){const fit=cuts.filter(b=>b>y+sliceH*.5&&b<=end).pop();if(fit)end=fit}else end=canvas.height;
+  const c=document.createElement('canvas');c.width=canvas.width;c.height=end-y;c.getContext('2d').drawImage(canvas,0,y,c.width,c.height,0,0,c.width,c.height);
+  if(!first)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',10,10,W,c.height*W/c.width);first=false;y=end}
+ const r=REPS.find(x=>x.id===param);return{blob:pdf.output('blob'),name:r.n+' '+today()+'.pdf'}};
+window.__irthPdf=makePdf;
+const ACT={
+ clearF(){listQ={q:'',cat:'',loc:'',st:''};render()},
+ alertGo(_,el){listQ={q:'',cat:'',loc:'',st:el.dataset.f};location.hash='assets'},
+ addDoc(){const a=A(param),d=FIELDS[a.cat].doc;a.docs.push(d);log('إرفاق '+d,a.id);toast('أُرفق '+d);rerender()},
+ tagprint(){const a=A(param);let h=0;for(const ch of a.id)h=(h*31+ch.charCodeAt(0))>>>0;let cells='';for(let y=0;y<11;y++)for(let x=0;x<11;x++){const fin=(x<3&&y<3)||(x>7&&y<3)||(x<3&&y>7);h=(h*1103515245+12345)>>>0;if(fin?!(x===1&&y===1||x===9&&y===1||x===1&&y===9):(h>>16)&1)cells+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+  modal(`<h3>ملصق الأصل</h3><div class="label-tag"><svg viewBox="0 0 11 11" width="110" height="110" aria-hidden="true"><g fill="#0E2033">${cells}</g></svg><div><p style="font-family:var(--kufi);font-weight:800;font-size:var(--f-xl)">إرث</p><p class="num" style="font-size:var(--f-2xl);font-weight:700">${a.id}</p><p class="muted">${esc(a.loc)}</p><p class="muted">${esc(a.name)}</p></div></div><p class="muted">رمز توضيحي. في التشغيل الفعلي يُطبع رمز حقيقي أو ملصق لاسلكي.</p><div class="row"><button class="btn soft" data-act="close">إغلاق</button></div>`)},
+ mTransfer(){const onAsset=route==='asset',a=onAsset?A(param):null;if(a&&hasPend(a.id,'transfer'))return toast('على هذا الأصل طلب نقل قائم');
+  modal(`<h3>طلب نقل أصل</h3>${onAsset?`<p><b>${esc(a.name)}</b> · الموقع الحالي: ${esc(a.loc)}</p><input type="hidden" id="m_asset" value="${a.id}">`:`<div class="grid g2"><label class="f">موقع الأصل الحالي<select id="m_from"><option value="">كل المواقع</option>${opts(LOCS)}</select></label><label class="f">الأصل<select id="m_asset">${opts(movable('').map(x=>[x.id,x.id+' · '+x.name]))}</select></label></div>`}
+<label class="f">إلى الموقع<select id="m_to">${opts(LOCS)}</select></label><label class="f">صاحب العهدة الجديد<select id="m_cust"><option value="">بدون عهدة شخصية</option>${opts(PEOPLE,a?.cust)}</select></label><label class="f">سبب النقل<input id="m_reason"></label>${attachField()}<div class="row"><button class="btn gold" data-act="doTransfer">إرسال للاعتماد</button><button class="btn soft" data-act="close">إلغاء</button></div>`)},
+ doTransfer(){const id=$('#m_asset').value,a=A(id);if(!a)return toast('اختر الأصل');const to=$('#m_to').value;if(to===a.loc)return toast('اختر موقعاً مختلفاً عن الموقع الحالي');if(hasPend(id,'transfer'))return toast('على هذا الأصل طلب نقل قائم');
+  const r=mk('transfer',id,{from:a.loc,to,cust:$('#m_cust').value,reason:$('#m_reason').value.trim()||'بدون سبب مذكور'},readFiles());log('طلب نقل إلى '+to,id);close();toast('أُرسل الطلب '+r.id+' لاعتماد '+RN(r.role));rerender()},
+ mMaint(){const onAsset=route==='asset';modal(`<h3>أمر صيانة جديد</h3>${onAsset?`<p><b>${esc(A(param).name)}</b></p><input type="hidden" id="m_asset" value="${param}">`:`<div class="grid g2"><label class="f">موقع الأصل<select id="m_from"><option value="">كل المواقع</option>${opts(LOCS)}</select></label><label class="f">الأصل<select id="m_asset" data-maint="1">${opts(movable('',1).map(x=>[x.id,x.id+' · '+x.name]))}</select></label></div>`}
+<label class="f">العنوان<input id="m_title"></label><div class="grid g2"><label class="f">النوع<select id="m_type">${opts(['وقائية','طارئة'])}</select></label><label class="f">الأولوية<select id="m_pri">${opts(['متوسطة','عالية','منخفضة'])}</select></label></div><label class="f">الفني أو الجهة المنفذة<input id="m_tech"></label><label class="f">الوصف<textarea id="m_notes"></textarea></label>${attachField()}<div class="row"><button class="btn gold" data-act="doMaint">فتح الأمر</button><button class="btn soft" data-act="close">إلغاء</button></div>`)},
+ doMaint(){const t=$('#m_title').value.trim();if(!t)return toast('اكتب عنوان الأمر');S.seq.w++;const w={id:'WO-'+String(S.seq.w).padStart(4,'0'),assetId:$('#m_asset').value,title:t,type:$('#m_type').value,priority:$('#m_pri').value,tech:$('#m_tech').value.trim(),notes:$('#m_notes').value.trim(),status:'open',cost:0,opened:today(),files:readFiles()};S.wos.push(w);log('فتح أمر صيانة '+w.id+': '+t,w.assetId);close();toast('فُتح الأمر '+w.id);save();location.hash='wo-'+w.id},
+ woStart(_,el){const w=S.wos.find(x=>x.id===el.dataset.id);w.status='progress';w.started=today();log('بدء تنفيذ '+w.id,w.assetId);rerender()},
+ woClose(_,el){const w=S.wos.find(x=>x.id===el.dataset.id);modal(`<h3>إغلاق ${w.id}</h3><p>${esc(w.title)}</p><label class="f">التكلفة الفعلية بالريال<input type="number" min="0" id="m_cost"></label><label class="f">ملاحظة الإغلاق<input id="m_cnote"></label>${attachField()}<div class="row"><button class="btn gold" data-act="doWoClose" data-id="${w.id}">إغلاق وتحميل التكلفة</button><button class="btn soft" data-act="close">إلغاء</button></div>`)},
+ doWoClose(_,el){const w=S.wos.find(x=>x.id===el.dataset.id);if($('#m_cost').value==='')return toast('أدخل التكلفة');const c=Math.max(0,+$('#m_cost').value||0);w.status='closed';w.cost=c;w.closed=today();w.closeNote=$('#m_cnote').value.trim();w.files=(w.files||[]).concat(readFiles());const a=A(w.assetId);a.maintCost+=c;
+  if(c>0)jeAdd('مصروف صيانة '+w.id+' · '+a.name,[{acc:'5410',dr:c},{acc:'1110',cr:c}],w.id);log('إغلاق '+w.id+' بتكلفة '+fmt(c),a.id);close();toast('أُغلق الأمر وحُمّلت التكلفة على الأصل');rerender()},
+ mReval(){const a=A(param),inv=a.cat==='inv';if(hasPend(a.id))return toast('على هذا الأصل طلب قائم');modal(`<h3>${inv?'تحديث القيمة العادلة':'إعادة تقييم'}</h3><p><b>${esc(a.name)}</b> · القيمة الحالية ${N(nbv(a))}</p><label class="f">${inv?'القيمة العادلة حسب كشف أمين الحفظ (ريال)':'القيمة العادلة حسب تقرير المقيّم (ريال)'}<input type="number" min="0" id="m_val"></label><label class="f">${inv?'تاريخ الكشف ورقمه':'رقم تقرير المقيّم المعتمد'}<input id="m_ref"></label>${attachField()}<div class="row"><button class="btn gold" data-act="doReval">إرسال للاعتماد</button><button class="btn soft" data-act="close">إلغاء</button></div>`)},
+ doReval(){const v=+$('#m_val').value;if(!(v>0))return toast('أدخل القيمة الجديدة');const r=mk('reval',param,{value:v,ref:$('#m_ref').value.trim()||'تقرير تقييم'},readFiles());log('طلب إعادة تقييم إلى '+fmt(v),param);close();toast('أُرسل الطلب '+r.id+' لاعتماد '+RN(r.role));rerender()},
+ mDisp(){const a=A(param),inv=a.cat==='inv';if(hasPend(a.id))return toast('على هذا الأصل طلب قائم');modal(`<h3>${inv?'طلب تسييل أو بيع':'طلب استبعاد'}</h3><p><b>${esc(a.name)}</b> · صافي القيمة ${N(nbv(a))}</p>${a.waqf?`<p class="note wq">أصل موقوف. شرط الواقف: ${esc(a.waqfNote)}</p><label class="chk"><input type="checkbox" id="m_wq"> تم التحقق من شرط الواقف والإجراء النظامي للاستبدال</label>`:''}<label class="f">الطريقة<select id="m_meth">${opts(inv?['بيع']:['بيع','إتلاف','تبرع لجهة أخرى'])}</select></label><label class="f">المتحصل المتوقع (ريال)<input type="number" min="0" id="m_proc" value="${inv?Math.round(a.fv):0}"></label><label class="f">السبب<input id="m_reason"></label>${attachField()}<div class="row"><button class="btn red" data-act="doDisp">إرسال للجنة</button><button class="btn soft" data-act="close">إلغاء</button></div>`)},
+ doDisp(){const a=A(param);if(a.waqf&&!$('#m_wq').checked)return toast('لا يُرسل استبعاد أصل موقوف قبل التحقق من شرط الواقف');const m=$('#m_meth').value,p=m==='بيع'?(+$('#m_proc').value||0):0;const r=mk('disp',param,{method:m,proceeds:p,reason:$('#m_reason').value.trim()||'بدون سبب مذكور'},readFiles());log('طلب استبعاد ('+m+')',param);close();toast('أُرسل الطلب '+r.id+' إلى '+RN(r.role));rerender()},
+ approve(_,el){const r=S.reqs.find(x=>x.id===el.dataset.id);if(!canAct(r))return;r.comment=$('#cm_'+r.id)?.value.trim()||'';const a=A(r.assetId);
+  if(r.type==='cap'){a.status='active';a.accum=0;a.used=0;jeAdd('رسملة '+a.name,[{acc:accOf(a),dr:a.cost},{acc:a.cat==='inv'?'1110':'2110',cr:a.cost}],r.id);if(a.cat==='inv'&&a.fv!==a.cost){const d=a.fv-a.cost;jeAdd('قياس أولي بالقيمة العادلة · '+a.name,d>0?[{acc:'1310',dr:d},{acc:'3320',cr:d}]:[{acc:'3320',dr:-d},{acc:'1310',cr:-d}],r.id)}log('اعتماد الرسملة'+(a.cat==='inv'?'':' وبدء الإهلاك من '+a.depStart),a.id)}
+  if(r.type==='transfer'){a.moves.push({at:today(),from:a.loc,to:r.data.to,cust:r.data.cust||'-',reason:r.data.reason});a.loc=r.data.to;a.cust=r.data.cust;if(a.flag==='misplaced')a.flag='';log('اعتماد النقل إلى '+r.data.to,a.id)}
+  if(r.type==='disp'){const v=nbv(a),p=r.data.proceeds,g=p-v;let L;if(a.cat==='inv'){L=[];if(p>0)L.push({acc:'1110',dr:p});if(g<0)L.push({acc:'5210',dr:-g});L.push({acc:'1310',cr:v});if(g>0)L.push({acc:'4210',cr:g})}else{L=[{acc:'1219',dr:a.accum}];if(p>0)L.push({acc:'1110',dr:p});if(g<0)L.push({acc:'5210',dr:-g});L.push({acc:'1210',cr:a.cost});if(g>0)L.push({acc:'4210',cr:g})}
+   jeAdd('استبعاد '+a.name+' ('+r.data.method+')',L.filter(l=>(l.dr||l.cr)>0.004),r.id);a.status='disposed';a.flag='';log('اعتماد الاستبعاد · '+(g>=0?'ربح ':'خسارة ')+fmt(Math.abs(g)),a.id)}
+  if(r.type==='reval'){const nv=r.data.value;if(a.cat==='inv'){const d=nv-a.fv;jeAdd('تحديث القيمة العادلة · '+a.name,d>=0?[{acc:'1310',dr:d},{acc:'3320',cr:d}]:[{acc:'3320',dr:-d},{acc:'1310',cr:-d}],r.id);a.fv=nv}
+   else{const v=nbv(a),d=nv-v,dc=nv-a.cost;const L=[{acc:'1219',dr:a.accum}];if(dc>0)L.push({acc:'1210',dr:dc});if(d<0)L.push({acc:'5310',dr:-d});if(dc<0)L.push({acc:'1210',cr:-dc});if(d>0)L.push({acc:'3310',cr:d});jeAdd('إعادة تقييم '+a.name,L.filter(l=>(l.dr||l.cr)>0.004),r.id);
+   a.life=a.life?Math.max(a.life-a.used,1):0;a.used=0;a.cost=nv;a.accum=0;a.depStart=mAdd(S.period,a.lastDep===S.period?1:0)}if(a.cat==='bld'||a.cat==='lnd')a.docs.includes('تقرير التقييم')||a.docs.push('تقرير التقييم');log('اعتماد '+(a.cat==='inv'?'تحديث القيمة العادلة':'إعادة التقييم')+' إلى '+fmt(nv),a.id)}
+  if(r.type==='dep'){const run=S.runs.find(x=>x.period===r.data.period);run.status='approved';log('اعتماد إهلاك الفترة '+run.period)}
+  if(r.type==='count'){const c=S.counts.find(x=>x.id===r.data.id);c.status='approved';c.approvedBy=RN(role);c.approvedAt=today();Object.entries(c.items).forEach(([k,v])=>{const x=A(k);x.flag=v==='found'?'':v;x.verified=c.at});log('اعتماد جرد '+c.loc+(r.data.missing?': '+r.data.missing+' مفقود':': مطابق'))}
+  r.status='approved';toast('اعتُمد '+r.id);rerender()},
+ reject(_,el){const r=S.reqs.find(x=>x.id===el.dataset.id);if(!canAct(r))return;const c=$('#cm_'+r.id)?.value.trim();if(!c)return toast('اكتب سبب الرفض');r.comment=c;r.status='rejected';
+  if(r.type==='cap')A(r.assetId).status='rejected';if(r.type==='dep')S.runs.find(x=>x.period===r.data.period).status='draft';if(r.type==='count'){const k=S.counts.find(x=>x.id===r.data.id);k.status='rejected';k.rejectNote=c}
+  log('رفض '+RT[r.type]+': '+c,r.assetId);toast('رُفض '+r.id);rerender()},
+ depCalc(){S.runs=S.runs.filter(x=>x.period!==S.period);const lines=S.assets.filter(a=>a.status==='active'&&a.lastDep!==S.period).map(a=>({id:a.id,v:Math.round(charge(a)*100)/100})).filter(l=>l.v>0);const total=lines.reduce((s,l)=>s+l.v,0);S.runs.push({period:S.period,status:'draft',lines,total,files:[]});log('احتساب إهلاك الفترة '+S.period+': '+fmt(total));toast('احتُسب إهلاك '+lines.length+' أصلاً');rerender()},
+ depSubmit(){modal(`<h3>إرسال إهلاك ${S.period} للاعتماد</h3><p class="muted">أرفق ما يدعم الاعتماد، مثل محضر مراجعة الاستثناءات أو بريد الإدارة المالية.</p>${attachField()}<div class="row"><button class="btn gold" data-act="doDepSubmit">إرسال</button><button class="btn soft" data-act="close">إلغاء</button></div>`)},
+ doDepSubmit(){const run=S.runs.find(x=>x.period===S.period),f=readFiles();run.status='submitted';run.files=f;mk('dep','',{period:S.period,total:run.total,count:run.lines.length},f);log('إرسال إهلاك '+S.period+' للاعتماد');close();toast('أُرسل لاعتماد المدير المالي');rerender()},
+ depPost(){const run=S.runs.find(x=>x.period===S.period);run.lines.forEach(l=>{const a=A(l.id);a.accum+=l.v;a.used++;a.lastDep=S.period});run.status='posted';jeAdd('إهلاك الفترة '+S.period,[{acc:'5110',dr:run.total},{acc:'1219',cr:run.total}],'DEP-'+S.period);log('ترحيل قيد إهلاك '+S.period+': '+fmt(run.total));toast('رُحّل القيد');rerender()},
+ depClose(){const p=S.period;S.period=mAdd(p,1);S.assets.forEach(a=>{if(a.status==='pending'&&a.cat!=='inv'&&mCmp(a.depStart,S.period)<0)a.depStart=S.period});log('إقفال الفترة '+p+' وفتح '+S.period);toast('أُقفلت '+p+' وفُتحت '+S.period);rerender()},
+ cntStart(){const loc=$('#cntLoc').value;const items={};S.assets.filter(a=>a.status==='active'&&COUNTABLE(a)&&(loc==='all'||a.loc===loc)).forEach(a=>items[a.id]=null);if(!Object.keys(items).length)return toast('لا أصول قابلة للجرد في هذا الموقع');S.seq.c++;const c={id:'CT-'+String(S.seq.c).padStart(4,'0'),loc:loc==='all'?'جميع المواقع':loc,status:'open',items,at:today(),by:RN(role),files:[]};S.counts.push(c);log('بدء جرد '+c.loc);save();location.hash='count-'+c.id},
+ cntSet(_,el){const c=S.counts.find(x=>x.id===param);c.items[el.dataset.id]=el.dataset.v;rerender()},
+ cntAll(){const c=S.counts.find(x=>x.id===param);Object.keys(c.items).forEach(k=>{if(!c.items[k])c.items[k]='found'});rerender()},
+ cntSubmit(){modal(`<h3>رفع الجرد للاعتماد</h3><p class="muted">يعتمده مدير الأصول. أرفق محضر الجرد الموقّع إن وُجد.</p>${attachField()}<div class="row"><button class="btn gold" data-act="doCntSubmit">رفع للاعتماد</button><button class="btn soft" data-act="close">إلغاء</button></div>`)},
+ doCntSubmit(){const c=S.counts.find(x=>x.id===param),v=Object.values(c.items),f=readFiles();c.status='submitted';c.files=(c.files||[]).concat(f);mk('count','',{id:c.id,loc:c.loc,total:v.length,missing:v.filter(x=>x==='missing').length,misplaced:v.filter(x=>x==='misplaced').length},f);log('رفع جرد '+c.loc+' للاعتماد');close();toast('رُفع الجرد لاعتماد مدير الأصول');rerender()},
+ clearance(_,el){const p=el.dataset.p,L=S.assets.filter(a=>a.cust===p&&a.status==='active');modal(`<h3>فحص إخلاء طرف: ${esc(p)}</h3><p class="note red">لا يكتمل إخلاء الطرف قبل تسليم ${L.length} أصل في العهدة.</p>${L.map(a=>`<p>${esc(a.name)} <span class="muted num">${a.id}</span></p>`).join('')}<div class="row"><button class="btn soft" data-act="close">إغلاق</button></div>`)},
+ csv(){const rows=[['رقم الأصل','الاسم','الفئة','الموقع','العهدة','التكلفة','مجمع الإهلاك','صافي القيمة','الحالة']].concat(S.assets.map(a=>[a.id,a.name,C(a.cat).n,a.loc,a.cust,a.cost.toFixed(2),a.accum.toFixed(2),nbv(a).toFixed(2),a.status]));const t=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  navigator.clipboard.writeText(t).then(()=>toast('نُسخ السجل، الصقه في جدول بيانات'),()=>toast('تعذّر النسخ في هذا المتصفح'))},
+ repPdf(){makePdf().then(({blob,name})=>saveFile(name,blob,'PDF')).catch(()=>toast('تعذّر إنشاء ملف PDF، أعد المحاولة'))},
+ repCsv(){const t=$('#repBody table');if(!t)return toast('لا جدول في هذا التقرير');const rows=[...t.rows].map(r=>[...r.cells].map(c=>'"'+c.innerText.trim().replace(/"/g,'""')+'"').join(','));const r=REPS.find(x=>x.id===param);saveFile(r.n+' '+today()+'.csv',new Blob(['﻿'+rows.join('\n')],{type:'text/csv'}),'CSV',rows.join('\n'))},
+ repMail(){const r=REPS.find(x=>x.id===param),R=readiness();const body=`السلام عليكم،\n\nمرفق ${r.n} الصادر من منصة إرث لإدارة الأصول بتاريخ ${today()} عن الفترة ${S.period}.\n\nمؤشر الجاهزية الرقابية الداخلي: ${Math.round(R.total)}%.\n\nمع التحية،\n${RN(role)}`;
+  modal(`<h3>إرسال ${esc(r.n)} بالبريد</h3><label class="f">إلى<input type="email" id="ml_to" placeholder="name@example.org"></label><label class="f">نسخة إلى<input type="email" id="ml_cc"></label><label class="f">الموضوع<input id="ml_sub" value="${esc(r.n+' · '+today())}"></label><label class="f">نص الرسالة<textarea id="ml_body" style="min-height:150px">${esc(body)}</textarea></label>
+<p class="note">في هذا النموذج: احفظ التقرير بصيغة PDF أولاً، ثم افتح الرسالة في برنامج بريدك وأرفق الملف. في التشغيل الفعلي يُرسل التقرير من المنصة مباشرة مع ملف PDF مرفقاً، ويُسجَّل الإرسال في الأثر الرقابي.</p>
+<div class="row"><button class="btn gold" data-act="repPdf">1. حفظ PDF للإرفاق</button><button class="btn" data-act="mailOpen">2. فتح في برنامج البريد</button><button class="btn soft" data-act="mailCopy">نسخ نص الرسالة</button><button class="btn soft" data-act="close">إغلاق</button></div><p class="muted" id="ml_hint"></p>`)},
+ mailOpen(){const to=$('#ml_to').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to))return toast('أدخل بريد المستلم بشكل صحيح');const cc=$('#ml_cc').value.trim();const u='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent($('#ml_sub').value)+(cc?'&cc='+encodeURIComponent(cc):'')+'&body='+encodeURIComponent($('#ml_body').value);
+  const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();log('إعداد رسالة بريد بالتقرير إلى '+to);save();$('#ml_hint').textContent='إن لم يُفتح برنامج البريد، انسخ نص الرسالة وأرسله إلى '+to+' مع ملف PDF.'},
+ mailCopy(){const t='إلى: '+$('#ml_to').value+'\nالموضوع: '+$('#ml_sub').value+'\n\n'+$('#ml_body').value;navigator.clipboard.writeText(t).then(()=>toast('نُسخ نص الرسالة'),()=>toast('تعذّر النسخ في هذا المتصفح'))},
+ wNext(){readWiz();const cat=wiz.cat||'fur';if(wizStep===1&&!wiz.name?.trim())return toast('اكتب اسم الأصل');
+  if(wizStep===4){if(!(+wiz.cost>0))return toast('أدخل التكلفة');if(cat==='inv'&&!(+wiz.fv>0))return toast('أدخل القيمة العادلة');if(cat!=='inv'&&cat!=='lnd'){if(+wiz.salvage>=+wiz.cost)return toast('القيمة المتبقية يجب أن تكون أقل من التكلفة');if(!(+wiz.life>0))return toast('أدخل العمر الإنتاجي')}if(cat!=='inv'&&mCmp(wiz.depStart||S.period,S.period)<0)return toast('بداية الإهلاك لا تسبق الفترة المفتوحة')}
+  wizStep++;render()},
+ wPrev(){readWiz();wizStep--;render()},
+ wSubmit(){const cat=wiz.cat||'fur',c=C(cat),attrs={};FIELDS[cat].f.forEach(f=>{const v=wiz['a_'+f[0]];if(v!==undefined&&v!=='')attrs[f[0]]=f[2]==='number'?+v:v});const inv=cat==='inv';
+  const a=newAsset(S,{name:wiz.name.trim(),cat,loc:inv?CUSTODY:(wiz.loc||LOCS[0]),room:wiz.room||'',cust:inv?'':(wiz.cust||''),cost:+wiz.cost,fv:inv?+wiz.fv:0,salvage:inv||cat==='lnd'?0:(+wiz.salvage||0),life:inv||cat==='lnd'?0:(+(wiz.life??c.life)||0),method:inv?'FV':cat==='lnd'?'NONE':(wiz.method||c.m),depStart:wiz.depStart||S.period,status:'pending',waqf:!!wiz.waqf,waqfNote:wiz.waqfNote||'',waqfReview:wiz.waqf?today():'',attrs,docs:['فاتورة الشراء أو المستند الأساسي']});
+  const f=readFiles();if(FIELDS[cat].doc&&f.length)a.docs.push(FIELDS[cat].doc);S.assets.push(a);const r=mk('cap',a.id,{},f);log('تسجيل أصل جديد وإرساله للرسملة',a.id);wiz={};wizStep=1;toast('سُجّل '+a.id+' وأُرسل لاعتماد '+RN(r.role));save();location.hash='asset-'+a.id},
+ close(){close()}
+};
+const readWiz=()=>{document.querySelectorAll('[id^=w_]').forEach(e=>{wiz[e.id.slice(2)]=e.type==='checkbox'?e.checked:e.value})};
+
+const showPop=(el)=>{const p=$('#pop');if(!p.hidden&&p._el===el){p.hidden=true;return}p.textContent=el.dataset.info;p.hidden=false;p._el=el;const r=el.getBoundingClientRect(),w=Math.min(300,innerWidth-24);let x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,innerWidth-w-12));p.style.width=w+'px';p.style.left=x+'px';const top=r.bottom+8;p.style.top=(top+p.offsetHeight>innerHeight?r.top-p.offsetHeight-8:top)+'px'};
+let NAVST={};try{NAVST=JSON.parse(localStorage.getItem('irth-nav')||'{}')}catch(e){}
+const applyNav=()=>document.querySelectorAll('.grp').forEach(g=>{const act=!!g.querySelector('a.on'),closed=!!NAVST[g.dataset.g]&&!act;g.classList.toggle('closed',closed);g.querySelector('.gh').setAttribute('aria-expanded',!closed)});
+document.addEventListener('click',e=>{
+ const gh=e.target.closest('.gh');if(gh){const g=gh.parentElement,k=g.dataset.g,closed=!g.classList.contains('closed');NAVST[k]=closed;g.classList.toggle('closed',closed);gh.setAttribute('aria-expanded',!closed);try{localStorage.setItem('irth-nav',JSON.stringify(NAVST))}catch(x){}return}
+ const inf=e.target.closest('[data-info]');if(inf){e.preventDefault();e.stopPropagation();showPop(inf);return}
+ $('#pop').hidden=true;
+ const fc=e.target.closest('[data-fcat]');if(fc){listQ.cat=fc.dataset.fcat;render();return}
+ const go=e.target.closest('[data-go]');if(go&&!e.target.closest('a,button')){location.hash=go.dataset.go;return}
+ const t=e.target.closest('[data-tab]');if(t){assetTab=t.dataset.tab;render();return}
+ const b=e.target.closest('[data-act]');if(b&&!b.disabled&&ACT[b.dataset.act]){e.preventDefault();ACT[b.dataset.act](undefined,b)}
+ if(e.target.id==='modal')close();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(!$('#modal').hidden)close();$('#pop').hidden=true}
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-go][tabindex],[data-fcat],.met')){e.preventDefault();e.target.click()}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='fq'){listQ.q=e.target.value;const pos=e.target.selectionStart;render();const f=$('#fq');f.focus();f.setSelectionRange(pos,pos)}
+});
+document.addEventListener('change',e=>{
+ const id=e.target.id;
+ if(id==='floc'||id==='fst'){listQ[{floc:'loc',fst:'st'}[id]]=e.target.value;render()}
+ if(id==='m_from'){const s=$('#m_asset'),L=movable(e.target.value,s.dataset.maint);s.innerHTML=L.length?opts(L.map(x=>[x.id,x.id+' · '+x.name])):'<option value="">لا أصول في هذا الموقع</option>'}
+ if(id==='w_cat'){readWiz();const c=C(wiz.cat);wiz.method=c.m;wiz.life=c.life;wiz.salvage=wiz.cost?Math.round(+wiz.cost*c.sal):0;Object.keys(wiz).forEach(k=>{if(k.startsWith('a_'))delete wiz[k]});render()}
+ if(id==='role'){role=e.target.value;render();toast('الدور الحالي: '+RN(role))}
+ if(e.target.dataset.cat){const c=C(e.target.dataset.cat),k=e.target.dataset.k;c[k]=k==='m'?e.target.value:k==='sal'?(+e.target.value||0)/100:+e.target.value||0;save();toast('حُفظت إعدادات '+c.n)}
+ if(id==='capLimit'){S.capLimit=+e.target.value||0;save();toast('حُفظ حد الرسملة')}
+});
+window.addEventListener('scroll',()=>{$('#pop').hidden=true},true);
+const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('irth-theme',t)}catch(e){}document.querySelectorAll('[data-theme-set]').forEach(x=>x.classList.toggle('on',x.dataset.themeSet===t))};
+setTheme((()=>{try{return localStorage.getItem('irth-theme')}catch(e){return null}})()||'light');
+document.querySelectorAll('[data-theme-set]').forEach(x=>x.addEventListener('click',()=>setTheme(x.dataset.themeSet)));
+const gq=$('#gq'),gres=$('#gres');let gsel=0;
+const gsearch=()=>{const q=gq.value.trim();if(!q){gres.hidden=true;return}const L=S.assets.filter(a=>a.name.includes(q)||a.id.includes(q.toUpperCase())||(a.attrs.serial||'').includes(q)||(a.attrs.deed||'').includes(q)||(a.attrs.plate||'').includes(q)).slice(0,7);gsel=0;
+ gres.innerHTML=L.length?L.map((a,i)=>`<a href="#asset-${a.id}" class="${i===0?'on':''}">${esc(a.name)}<span class="num">${a.id}</span></a>`).join(''):'<p class="muted" style="padding:10px 12px">لا نتائج</p>';gres.hidden=false};
+gq.addEventListener('input',gsearch);
+gq.addEventListener('keydown',e=>{const L=[...gres.querySelectorAll('a')];if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!L.length)return;gsel=(gsel+(e.key==='ArrowDown'?1:-1)+L.length)%L.length;L.forEach((x,i)=>x.classList.toggle('on',i===gsel))}if(e.key==='Enter'&&L[gsel]){e.preventDefault();location.hash=L[gsel].getAttribute('href').slice(1);gq.value='';gres.hidden=true;gq.blur()}if(e.key==='Escape'){gq.value='';gres.hidden=true;gq.blur()}});
+gres.addEventListener('click',()=>{gq.value='';gres.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();gq.focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.gs'))gres.hidden=true});
+$('#role').innerHTML=opts(ROLES.map(r=>[r.id,r.n]),role);
+$('#reset').onclick=()=>{S=fresh();wiz={};wizStep=1;assetTab='info';listQ={q:'',cat:'',loc:'',st:''};rerender();toast('أُعيدت بيانات العرض')};
+window.addEventListener('hashchange',()=>{assetTab='info';render();window.scrollTo(0,0)});
+render();
+/* welcome page: opens when the address names no screen; a link to a screen opens that screen at once */
+const welcome=()=>{const w=$('#welcome'),now=new Date(),h=now.getHours(),d=now.getDay();
+ const part=h>=5&&h<12?'صباح الخير':h>=12&&h<17?'نهارك سعيد':'مساء الخير';
+ const any=['كل قرار على أصل، مبني على رقم واضح.','أصولكم أمانة، وأرقامها قدامك.','اللي يعرف أصوله أول بأول، ما تفاجئه.','الصورة كاملة: من قيمة كل أصل إلى آخر طلب ينتظر.'];
+ const line=h>=22||h<5?'شغلك في هذا الوقت مقدّر. خذ اللي تحتاجه وارتاح.':d===0?'بداية أسبوع جديد، ونبدأه بالأرقام.':d===4?'آخر أيام الأسبوع. خلّنا نقفله وكل طلب معتمد.':any[(now.getDate()+h)%any.length];
+ $('#wlHello').innerHTML=part+'<span>'+line+'</span>';
+ const carry=S.assets.filter(a=>a.status==='active').reduce((t,a)=>t+nbv(a),0),pend=S.reqs.filter(r=>r.status==='pending').length,R=readiness();
+ const F=[{v:carry/1e6,d:1,u:'مليون ريال',l:'صافي قيمة الأصول'},{v:pend,d:0,u:'',l:'طلبات بانتظار الاعتماد',risk:pend>0},{v:R.total,d:0,u:'',pct:1,l:'الجاهزية الرقابية'}];
+ $('#wlStats').innerHTML=F.map((f,i)=>`<div class="wl-stat${f.risk?' risk':''}" style="--i:${i}"><b><span data-to="${f.v}" data-d="${f.d}" data-p="${f.pct?1:''}">0</span>${f.u?`<em>${f.u}</em>`:''}</b><small>${f.l}</small></div>`).join('');
+ $('#wlRole').innerHTML=opts(ROLES.map(r=>[r.id,r.n]),role);
+ $('#wlMode').innerHTML=document.querySelector('.tb .mode').innerHTML;
+ $('#wlMode').querySelectorAll('[data-theme-set]').forEach(x=>x.addEventListener('click',()=>{setTheme(x.dataset.themeSet);$('#wlMode').querySelectorAll('[data-theme-set]').forEach(y=>y.classList.toggle('on',y.dataset.themeSet===x.dataset.themeSet))}));
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ setTimeout(()=>w.querySelectorAll('[data-to]').forEach(e=>{const to=+e.dataset.to,dg=+e.dataset.d,t0=performance.now(),ms=1400,show=v=>e.textContent=v.toLocaleString('en-US',{minimumFractionDigits:dg,maximumFractionDigits:dg})+(e.dataset.p?'%':'');if(still)return show(to);const step=t=>{const p=Math.min(1,(t-t0)/ms);show(to*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),still?0:1300);
+ let gone=false;const enter=()=>{if(gone)return;gone=true;const r=$('#wlRole').value;if(r!==role){role=r;$('#role').value=r;render()}w.classList.add('leaving');setTimeout(()=>{w.hidden=true;w.classList.remove('leaving')},still?0:520);document.removeEventListener('keydown',key)};
+ const key=e=>{if(e.key==='Enter'&&e.target.tagName!=='SELECT')enter()};
+ $('#wlEnter').addEventListener('click',enter);document.addEventListener('keydown',key);
+ window.addEventListener('hashchange',()=>{if(!w.hidden)enter()},{once:true});
+ w.hidden=false};
+if(!location.hash)welcome();
+/* Language. Arabic is written in the code; English is swapped in on screen from i18n/en.js, phrase by phrase, and the Arabic is kept on each node to switch back. One place does it for every screen, toast and dialog. */
+const I18N=(()=>{
+ const PUN={'،':',','؛':';','؟':'?','«':'“','»':'”','←':'→','→':'←'},P=t=>t.replace(/[،؛؟«»←→]/g,c=>PUN[c]),EN={},AR='ء-يٮ-ۓ',ATTRS=['placeholder','title','aria-label','data-info','data-l','alt'];
+ for(const[k,v]of Object.entries(window.IRTH_EN||{}))EN[P(k)]=v;
+ const keys=Object.keys(EN).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ const RE=new RegExp('(?<!['+AR+'])(?:'+keys.join('|')+')(?!['+AR+'])','g');
+ const tr=t=>/[؀-ۿ«»←→]/.test(t)?P(t).replace(RE,m=>EN[m]):t;
+ const title=document.title;let lang='ar';try{lang=localStorage.getItem('irth-lang')||'ar'}catch(e){}
+ const doText=n=>{if(n.__en!==undefined&&n.nodeValue===n.__en)return;const o=tr(n.nodeValue);if(o!==n.nodeValue){n.__ar=n.nodeValue;n.__en=o;n.nodeValue=o}};
+ const doAttrs=el=>{for(const a of ATTRS){const v=el.getAttribute&&el.getAttribute(a);if(!v)continue;const m=el.__arA||(el.__arA={});if(m[a]&&m[a].en===v)continue;const o=tr(v);if(o!==v){m[a]={ar:v,en:o};el.setAttribute(a,o)}}};
+ const walk=root=>{if(root.nodeType===3)return doText(root);if(root.nodeType!==1||/^(SCRIPT|STYLE)$/.test(root.tagName))return;doAttrs(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeType===1&&/^(SCRIPT|STYLE)$/.test(n.tagName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;while(n=w.nextNode())n.nodeType===3?doText(n):doAttrs(n)};
+ const undo=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let n=root;do{if(n.nodeType===3){if(n.__en!==undefined&&n.nodeValue===n.__en)n.nodeValue=n.__ar;delete n.__en;delete n.__ar}else if(n.__arA){for(const a in n.__arA)if(n.getAttribute(a)===n.__arA[a].en)n.setAttribute(a,n.__arA[a].ar);delete n.__arA}}while(n=w.nextNode())};
+ new MutationObserver(rs=>{if(lang!=='en')return;for(const r of rs){if(r.type==='characterData')doText(r.target);else if(r.type==='attributes')doAttrs(r.target);else r.addedNodes.forEach(walk)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+ const set=l=>{lang=l;try{localStorage.setItem('irth-lang',l)}catch(e){}const h=document.documentElement;h.lang=l;h.dir=l==='en'?'ltr':'rtl';
+  document.querySelectorAll('[data-lang-toggle] span').forEach(x=>x.textContent=l==='en'?'العربية':'English');
+  if(l==='en'){walk(document.body);document.title=tr(title)}else{undo(document.body);document.title=title}};
+ document.addEventListener('click',e=>{if(e.target.closest('[data-lang-toggle]'))set(lang==='en'?'ar':'en')});
+ return {set,tr,get lang(){return lang}};
+})();
+I18N.set(I18N.lang);
+
+
+}
+</script>
+</body>
+</html>
