@@ -247,6 +247,50 @@ input[type=range]{width:100%;accent-color:var(--brand);height:36px;margin:0}
 .sugg button:hover{background:var(--tint);color:var(--ink)}
 .chat .note{padding:0 16px 12px}
 </style>
+<style>
+.dec{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 12px;border-radius:10px;background:var(--tile);flex:1;min-height:44px;text-align:start;width:100%}
+.dec:hover{background:var(--tint)}
+.dec,.q,.ev-row,.fx,.open-h,.tl div{flex:1 0 auto}
+.dec .src{font-size:11.5px;font-weight:600;color:var(--brand2);background:var(--tint);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.dec.hot .src{color:#fff;background:var(--bad)}
+.dec b{font-size:13.5px;font-weight:600;display:block;line-height:1.35}
+.dec small{font-size:12px;color:var(--mut);display:block;line-height:1.35}
+.dec .imp{font-size:15px;font-weight:700;white-space:nowrap;text-align:end}
+.dec .imp small{display:inline;font-weight:500;font-family:"IBM Plex Sans Arabic",sans-serif}
+.bud{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.bud .top{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.bud .top b{font-weight:600}.bud .top span{color:var(--mut);font-size:12px}
+.bud .track{height:12px}
+.bud .mk{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.vb{flex:1;display:grid;gap:4px;align-items:end;min-height:140px}
+.vc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;min-width:0}
+.vc .v{font-size:11px;font-weight:600;color:var(--ink2)}
+.vc i{display:block;width:100%;max-width:34px;border-radius:4px 4px 1px 1px;background:var(--brand2)}
+.vc span{font-size:11px;color:var(--mut);white-space:nowrap}
+.vc.ev span{color:var(--bad);font-weight:600}
+.vbw{flex:1;display:flex;flex-direction:column;gap:6px;min-height:0}
+.ev-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:6px 12px;border-radius:10px;background:var(--tile);flex:1;min-height:44px;font-size:13px}
+.ev-row b{font-weight:600;display:block}.ev-row small{font-size:12px;color:var(--mut)}
+.ev-row .pr{white-space:nowrap;text-align:end}.ev-row .pr s{color:var(--mut);margin-inline-end:6px}
+.ev-row .pr b{display:inline;color:var(--good)}
+.okb{height:32px;padding:0 12px;border-radius:8px;background:var(--brand);color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap}
+.okb.on{background:var(--good-bg);color:var(--good)}
+.mkt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1}
+.mkt div{background:var(--tile);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center}
+.mkt b{font-size:22px;font-weight:700}.mkt b em{font-style:normal;font-size:13px;color:var(--good);margin-inline-start:6px}
+.mkt small{font-size:12px;color:var(--mut)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:13px;min-height:28px}
+.cmp .us{font-weight:700}.cmp .them{color:var(--mut);min-width:4em;text-align:end}
+.cmp .d{min-width:3.6em;text-align:end;font-weight:600}
+.open-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 12px;border-radius:10px;background:var(--tile);flex:1;min-height:40px}
+.open-h b{font-size:13.5px;font-weight:600;display:block}.open-h small{font-size:12px;color:var(--mut)}
+.open-h .k{font-size:15px;font-weight:700;white-space:nowrap}
+.fx{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1.2fr);gap:12px;align-items:center;padding:6px 12px;border-radius:10px;background:var(--tile);flex:1;min-height:40px;font-size:13px}
+.fx b{font-weight:600;display:block}.fx small{font-size:12px;color:var(--mut);display:block}
+.fx .act{font-size:12.5px;font-weight:600;color:var(--brand2)}
+@media (max-width:760px){.mkt[style]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:560px){.dec{grid-template-columns:minmax(0,1fr) auto}.dec .src{grid-column:1/-1;justify-self:start}.ev-row{grid-template-columns:minmax(0,1fr) auto}.ev-row>:nth-child(2){display:none}.fx{grid-template-columns:minmax(0,1fr) auto}.fx .act{grid-column:1/-1}.mkt{grid-template-columns:1fr 1fr}}
+</style>
 <section class="chat card" id="chat" role="dialog" aria-modal="false"></section>
 <div class="tip" id="tip"></div>
 
@@ -255,11 +299,32 @@ input[type=range]{width:100%;accent-color:var(--brand);height:36px;margin:0}
 const IC={guests:'<path d="M3 18v-6h18v6M3 12V7h7v5M3 18v2M21 18v2M13 12V9h6a2 2 0 012 2v1"/>',rings:'<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2-2 2z"/>',halls:'<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>',
 alert:'<path d="M12 4l9 16H3zM12 10v4M12 17h.01"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
 inbox:'<path d="M3 13h5l1.5 3h5l1.5-3h5M3 13l3-8h12l3 8v6H3z"/>',trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',wallet:'<path d="M4 7h15v12H4zM4 7l11-3v3M15 13h.01"/>',globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>',
-sun:'<circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',moon:'<path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',cal:'<path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"/>'};
+sun:'<circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',moon:'<path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',home:'<path d="M4 11l8-7 8 7v9H4z"/>',comp:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',tool:'<path d="M14.5 6.5a4 4 0 00-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 005.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',bed:'<path d="M3 18v-6h18v6M3 12V7h7v5M3 18v2M21 18v2"/>',cal:'<path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"/>'};
 const ic=(k,s=20)=>`<svg class="icon" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 
 const T={
-ar:{pct:'٪',side:'القائمة',s1:'رضا الضيوف',s2:'مبيعات المناسبات',s3:'القاعات',botT:'المساعد',botS:'اسأل عن أي رقم في الشاشة',upd:'محدَّث قبل دقيقتين',demo:'نموذج مقترح ببيانات تجريبية، تُستبدل ببيانات الفندق عند الربط.',markS:'جدة',lang:'English',me:'المدير العام',
+ar:{pct:'٪',s0:'صباح المدير العام',s4:'المنافسة في جدة',s5:'الفعاليات والطلب',s6:'الصيانة والطاقة',
+m_t:'صباح الخير',m_sub:n=>`${fm(n)} قرارات بانتظارك اليوم`,
+mk:['الإشغال الليلة','متوسط سعر الغرفة أمس','إيراد أمس','قيمة قرارات اليوم'],mu:['','ريال','ألف ريال','ألف ريال'],
+dec_t:'قرارات اليوم',dec_s:'مرتبة حسب الأثر المالي، والضغط يفتح الشاشة',
+bud_t:'الإيراد مقابل الميزانية هذا الشهر',bud_s:'بالألف ريال، والخط الأسود هو الميزانية حتى اليوم',vs:'من',
+otb_t:'الإشغال المؤكد للأسبوعين القادمين',otb_s:'نسبة الغرف المحجوزة لكل ليلة، والأحمر ليالي فعاليات',
+c_t2:'المنافسة في جدة',c_sub2:'سعرنا الليلة أقل من متوسط المنافسين بـ ٤٦ ريال، وتقييمنا أقل',
+ck:['سعرنا الليلة','متوسط المنافسين','ترتيبنا في السعر','تقييمنا'],cu:['ريال','ريال','من ٦','من ١٠'],
+pr_t:'أسعار الليلة',pr_s:'الغرفة الكلاسيكية لليلة واحدة، بالريال',
+tp_t:'تقييم الضيوف حسب الموضوع',tp_s:'نحن مقابل متوسط المنافسين',us:'نحن',them:'المنافسون',
+gap_t:'فارق السعر عن المنافسين للأسبوعين القادمين',gap_s:'كم ريال سعرنا أقل من متوسطهم، والأحمر فارق يتجاوز ١٠٠ ريال',
+new_t:'فنادق جديدة قريبة',new_s:'غرف إضافية تدخل السوق',newNote:'جدة تستقبل نحو ٢٧٥٠ غرفة جديدة في ١٨ فندقاً خلال ٢٠٢٦ (زاوية)',rooms:'غرفة',
+e_t:'الفعاليات والطلب',e_sub:'١٢ ليلة قادمة مسعّرة أقل من الطلب المتوقع',
+ek:['فعاليات خلال ٦٠ يوماً','ليالٍ عالية الطلب','ليالٍ مسعّرة أقل من الطلب','إيراد إضافي ممكن'],eu:['فعاليات','ليلة','ليلة','ريال'],
+evl_t:'الفعاليات القادمة',evl_s:'السعر الحالي والسعر المقترح لكل فعالية',approve:'اعتماد السعر',approved:'تم الاعتماد',extra:'إضافي',
+ch_t:'مصادر الحجز في ليالي الفعاليات',ch_s:'نسبة الغرف المحجوزة من كل مصدر، والمقترح رفع السعر أولاً في المصدر الأعلى',ch:[['منصات الحجز الإلكترونية',48],['المجموعات والوفود',18],['الحجز المباشر',22],['عقود الشركات',12]],mkt_t:'أثر الفعاليات على سوق جدة',mkt_s:'كأس الخليج، سبتمبر ٢٠٢٦، بيانات فعلية من كوستار',mk1:'نسبة الإشغال',mk2:'متوسط سعر الغرفة',mk3:'الإيراد لكل غرفة متاحة',mk4:'إشغال يوم الافتتاح',
+f_t:'الصيانة والطاقة',f_sub:'٧ أعطال متوقعة هذا الأسبوع، أحدها في غرفة مشغولة',
+fk:['أعطال متوقعة هذا الأسبوع','غرف خارج الخدمة','شكاوى سببها الصيانة','الكهرباء لكل غرفة مشغولة'],fu:['عطل','غرف','شكوى','ك.و.س'],
+fx_t:'أعطال متوقعة',fx_s:'احتمال العطل خلال ٧ أيام والإجراء المقترح',
+fl_t:'الأعطال حسب الموقع',fl_s:'بلاغات آخر ٣٠ يوماً',
+kw_t:'استهلاك الكهرباء لكل غرفة مشغولة',kw_s:'كيلوواط ساعة يومياً، ومتوسط العام الماضي ٣٦٫٦',
+oos_t:'غرف خارج الخدمة',oos_s:'السبب والمدة والإيراد الضائع',days_:'أيام',lostR:'ريال',side:'القائمة',s1:'رضا الضيوف',s2:'مبيعات المناسبات',s3:'القاعات',botT:'المساعد',botS:'اسأل عن أي رقم في الشاشة',upd:'محدَّث قبل دقيقتين',demo:'نموذج مقترح ببيانات تجريبية، تُستبدل ببيانات الفندق عند الربط.',markS:'جدة',lang:'English',me:'المدير العام',
 today:'الإثنين ١٤ ديسمبر',
 g_t:'رضا الضيوف',g_sub:n=>n==1?'غرفة واحدة تحتاج تدخلاً خلال ساعة':n==2?'غرفتان تحتاجان تدخلاً خلال ساعة':`${fm(n)} غرف تحتاج تدخلاً خلال ساعة`,
 gk:['معرّضة لتقييم سلبي','تحتاج متابعة اليوم','عولجت اليوم','تقييمات سلبية تم تفاديها هذا الشهر'],gu:[n=>n==1?'غرفة':n==2?'غرفتان':'غرف','تقييم'],
@@ -279,7 +344,28 @@ wk_t:h=>`جدول ${h} هذا الأسبوع`,wk_s:'اختر ساعة شاغرة
 c_t:'الإيراد المتوقع من الساعات الشاغرة',c_s:'حدد نسبة الساعات المعروضة للبيع',c_l:p=>`بيع ${p}٪ من الساعات الشاغرة`,perW:'ريال أسبوعياً',perY:n=>`نحو ${n} ريال سنوياً`,byH:'حسب القاعة',byH_s:'ريال أسبوعياً',
 days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],hrs:['١٠','١١','١٢','١','٢','٣','٤','٥','٦','٧','٨','٩'],
 c_head:'المساعد',c_sub:'إجابات من البيانات التجريبية',c_hi:'اختر سؤالاً من الأسئلة أدناه.',c_note:'الأسئلة والإجابات معدّة مسبقاً لهذا العرض.'},
-en:{pct:'%',side:'Menu',s1:'Guest satisfaction',s2:'Events sales',s3:'Function rooms',botT:'Assistant',botS:'Ask about any figure on screen',upd:'Updated 2 min ago',demo:'Proposed prototype with sample data, replaced by hotel data once connected.',markS:'Jeddah',lang:'عربي',me:'General Manager',
+en:{pct:'%',s0:'GM morning brief',s4:'Jeddah competition',s5:'Events & demand',s6:'Maintenance & energy',
+m_t:'Good morning',m_sub:n=>`${n} decisions waiting for you today`,
+mk:['Occupancy tonight','ADR yesterday','Revenue yesterday','Value of today\'s decisions'],mu:['','SAR','SAR k','SAR k'],
+dec_t:'Today\'s decisions',dec_s:'Ranked by financial impact. Select one to open its screen',
+bud_t:'Revenue vs budget this month',bud_s:'SAR thousands. The black mark is budget to date',vs:'of',
+otb_t:'Occupancy on the books, next two weeks',otb_s:'Share of rooms booked per night. Red marks event nights',
+c_t2:'Jeddah competition',c_sub2:'Our rate tonight is SAR 46 below the competitor average, and our score is lower',
+ck:['Our rate tonight','Competitor average','Our price rank','Our guest score'],cu:['SAR','SAR','of 6','of 10'],
+pr_t:'Rates tonight',pr_s:'Classic room, one night, SAR',
+tp_t:'Guest scores by topic',tp_s:'Us vs competitor average',us:'Us',them:'Comp.',
+gap_t:'Rate gap to competitors, next two weeks',gap_s:'SAR below their average. Red is a gap over SAR 100',
+new_t:'New hotels nearby',new_s:'Extra rooms entering the market',newNote:'Jeddah adds about 2,750 new rooms across 18 hotels in 2026 (Zawya)',rooms:'rooms',
+e_t:'Events & demand',e_sub:'12 upcoming nights are priced below expected demand',
+ek:['Events in the next 60 days','High-demand nights','Nights priced below demand','Possible extra revenue'],eu:['events','nights','nights','SAR'],
+evl_t:'Upcoming events',evl_s:'Current and recommended rate for each event',approve:'Approve rate',approved:'Approved',extra:'extra',
+ch_t:'Booking sources on event nights',ch_s:'Share of rooms booked by source. Raise rates first where demand is highest',ch:[['Online travel agencies',48],['Groups & delegations',18],['Direct bookings',22],['Corporate contracts',12]],mkt_t:'Event impact on the Jeddah market',mkt_s:'Gulf Cup, September 2026, actual CoStar data',mk1:'Occupancy',mk2:'Average daily rate',mk3:'RevPAR',mk4:'Opening-day occupancy',
+f_t:'Maintenance & energy',f_sub:'7 failures expected this week, one in an occupied room',
+fk:['Failures expected this week','Rooms out of order','Maintenance-related complaints','Electricity per occupied room'],fu:['faults','rooms','complaints','kWh'],
+fx_t:'Predicted failures',fx_s:'Chance of failure within 7 days and recommended action',
+fl_t:'Faults by location',fl_s:'Tickets in the last 30 days',
+kw_t:'Electricity per occupied room',kw_s:'kWh per day. Last year\'s average was 36.6',
+oos_t:'Rooms out of order',oos_s:'Cause, duration and lost revenue',days_:'days',lostR:'SAR',side:'Menu',s1:'Guest satisfaction',s2:'Events sales',s3:'Function rooms',botT:'Assistant',botS:'Ask about any figure on screen',upd:'Updated 2 min ago',demo:'Proposed prototype with sample data, replaced by hotel data once connected.',markS:'Jeddah',lang:'عربي',me:'General Manager',
 today:'Monday 14 December',
 g_t:'Guest satisfaction',g_sub:n=>n==1?'1 room needs attention within the hour':`${n} rooms need attention within the hour`,
 gk:['At risk of a negative review','Follow up today','Resolved today','Negative reviews avoided this month'],gu:[n=>n==1?'room':'rooms','reviews'],
@@ -385,7 +471,11 @@ function vHalls(){
   `<div class="grid panels">${pane(5,t.plan_t,t.plan_s,plan)}${pane(7,t.wk_t(h.n[I()]),t.wk_s,grid)}${pane(12,t.c_t,t.c_s,`<div class="calc2"><div class="cl">${calc}</div><div class="cr"><div class="note">${t.byH} · ${t.byH_s}</div><div class="fill" id="hb">${hb()}</div></div></div>`)}</div>`;
 }
 
-const QA={guests:[['أي غرفة تحتاج تدخلاً أولاً؟','Which room needs attention first?',()=>lang=='ar'?'الغرفة ٤١٢. نزيل بلاتيني يغادر اليوم، واحتمال التقييم السلبي ٨٦٪ بعد تأخر التنظيف ٣ ساعات واعتراضه على فاتورة المطعم. المقترح: زيارة مدير المناوبة وإلغاء رسوم المطعم قبل المغادرة.':'Room 412. A Platinum guest departing today, with an 86% likelihood of a negative review after a 3-hour housekeeping delay and a disputed restaurant bill. Recommended: duty manager visit and waive the charge before check-out.'],['لماذا يتصدر التنظيف الشكاوى؟','Why is housekeeping the top complaint?',()=>lang=='ar'?'سُجلت ٣١ حالة تأخر هذا الأسبوع، معظمها بين ١٠ صباحاً و١٢ ظهراً في الطابقين ٣ و٤، وقت تراكم الطلبات بعد المغادرة. المقترح: نقل عاملين من الطابق الأول خلال هذه الفترة.':'31 delays this week, mostly between 10 am and noon on floors 3 and 4, when requests build up after check-outs. Recommended: move two attendants from floor 1 during that window.']],
+const QA={home:[['ما أهم قرار اليوم؟','What is the most important decision today?',()=>lang=='ar'?'الاتصال بعميل حفل زفاف ٢٦ فبراير. قيمته ٥٢٠ ألف ريال، وزار القاعة قبل ٥ أيام دون أن يتابعه أحد.':'Call the 26 February wedding client. The booking is worth SAR 520,000, and nobody has followed up since the site visit 5 days ago.'],['لماذا إيراد القاعات أقل من الميزانية؟','Why are events below budget?',()=>lang=='ar'?'إيراد القاعات ١٫٣١ مليون مقابل ميزانية ١٫٧٢ مليون. السبب الرئيسي خسارة استفسارات الأعراس: ٨٥٪ منها لم تتحول إلى حجز، و٢٤ استفساراً خرجت بسبب تأخر الرد.':'Events revenue is SAR 1.31m against a SAR 1.72m budget. The main reason is lost wedding inquiries: 85% did not convert, and 24 were lost to slow replies.']],
+comp:[['لماذا تقييمنا أقل من المنافسين؟','Why is our score below competitors?',()=>lang=='ar'?'الفارق الأكبر في النظافة: ٧٫٩ مقابل ٨٫٧ لدى المنافسين، ثم الخدمة ٨٫١ مقابل ٨٫٦. الموقع والإفطار أعلى من المنافسين.':'The biggest gap is cleanliness: 7.9 against 8.7 for competitors, then service at 8.1 against 8.6. Location and breakfast score above competitors.'],['هل سعرنا مناسب؟','Is our rate right?',()=>lang=='ar'?'سعرنا أقل من متوسط المنافسين بـ ٤٦ ريال الليلة، والفارق يتجاوز ٢٠٠ ريال في ليالي ٢٦ إلى ٢٨ ديسمبر، وهي ليالي فعالية والإشغال فوق ٨٨٪.':'We are SAR 46 below the competitor average tonight, and over SAR 200 below on 26–28 December, which are event nights already above 88% booked.']],
+events:[['كم نخسر لو لم نغيّر الأسعار؟','What do we lose if rates stay as they are?',()=>lang=='ar'?'نحو ١٨٦ ألف ريال خلال الستين يوماً القادمة، أكثرها في البطولة الرياضية بين ٢٦ و٢٨ ديسمبر.':'About SAR 186,000 over the next 60 days, most of it during the sports event on 26–28 December.']],
+maint:[['ما أخطر عطل الآن؟','What is the most urgent fault?',()=>lang=='ar'?'تكييف الغرفة ٢٠٧. احتمال العطل ٩١٪، والغرفة مشغولة بعائلة طلبت تغيير الغرفة، واحتمال تقييمها السلبي ٧٨٪.':'The AC in room 207. It has a 91% failure chance, and the family staying there has already asked to move, with a 78% likelihood of a negative review.'],['لماذا ارتفع استهلاك الكهرباء؟','Why is electricity use up?',()=>lang=='ar'?'الاستهلاك ٤١ كيلوواط ساعة لكل غرفة مشغولة، أعلى بـ ١٢٪ من العام الماضي. أغلب الزيادة من تكييف الغرف الشاغرة الذي يعمل طوال اليوم.':'Use is 41 kWh per occupied room, 12% above last year. Most of the increase comes from AC running all day in vacant rooms.']],
+guests:[['أي غرفة تحتاج تدخلاً أولاً؟','Which room needs attention first?',()=>lang=='ar'?'الغرفة ٤١٢. نزيل بلاتيني يغادر اليوم، واحتمال التقييم السلبي ٨٦٪ بعد تأخر التنظيف ٣ ساعات واعتراضه على فاتورة المطعم. المقترح: زيارة مدير المناوبة وإلغاء رسوم المطعم قبل المغادرة.':'Room 412. A Platinum guest departing today, with an 86% likelihood of a negative review after a 3-hour housekeeping delay and a disputed restaurant bill. Recommended: duty manager visit and waive the charge before check-out.'],['لماذا يتصدر التنظيف الشكاوى؟','Why is housekeeping the top complaint?',()=>lang=='ar'?'سُجلت ٣١ حالة تأخر هذا الأسبوع، معظمها بين ١٠ صباحاً و١٢ ظهراً في الطابقين ٣ و٤، وقت تراكم الطلبات بعد المغادرة. المقترح: نقل عاملين من الطابق الأول خلال هذه الفترة.':'31 delays this week, mostly between 10 am and noon on floors 3 and 4, when requests build up after check-outs. Recommended: move two attendants from floor 1 during that window.']],
 weddings:[['كم خسرنا بسبب تأخر الرد؟','What did slow responses cost us?',()=>lang=='ar'?'خرج ٢٤ استفساراً لأن الرد تأخر أكثر من يوم. بمتوسط ٢٨ ألف ريال للاستفسار، تبلغ الخسارة نحو ٦٧٠ ألف ريال هذا الشهر.':'24 inquiries were lost to replies slower than a day. At an average of SAR 28,000 per inquiry, that is about SAR 670,000 this month.'],['من نتصل به اليوم؟','Who should we call today?',()=>lang=='ar'?'حفل زفاف ٢٦ فبراير (٩٠٠ ضيف، ٥٢٠ ألف ريال): زار القاعة قبل ٥ أيام دون متابعة. وحفل زفاف ١٢ فبراير (٣٨٥ ألف ريال): ينتظر ردّنا على عرض السعر منذ ٢٦ ساعة.':'The 26 February wedding (900 guests, SAR 520,000): site visit 5 days ago, no follow-up. And the 12 February wedding (SAR 385,000): awaiting our reply on the proposal for 26 hours.']],
 halls:[['بأي قاعة نبدأ البيع بالساعة؟','Which room should we sell by the hour first?',()=>lang=='ar'?'قاعة السلطان ب. شاغرة ٩٢٪ من يوم الاثنين و٩٠٪ من يوم الأحد، وهي الأعلى إيراداً عند بيع ساعاتها الشاغرة.':'Al Sultan B. It is vacant 92% of Monday and 90% of Sunday, and brings the highest revenue when its vacant hours are sold.'],['كم الإيراد المتوقع سنوياً؟','What is the projected annual revenue?',()=>lang=='ar'?`عند بيع ${fm(share)}٪ من الساعات الشاغرة يبلغ الإيراد نحو ${fm(weekly())} ريال أسبوعياً، أي قرابة ${fm(weekly()*52)} ريال سنوياً.`:`Selling ${share}% of vacant hours brings about SAR ${fm(weekly())} a week, close to SAR ${fm(weekly()*52)} a year.`]]};
 let chatOpen=false,msgs=[];
@@ -399,14 +489,73 @@ function renderChat(){
   const m=document.getElementById('msgs');m.scrollTop=m.scrollHeight;
 }
 
-const V={guests:vGuests,weddings:vWed,halls:vHalls};let scr=location.hash.slice(1);if(!V[scr])scr='guests';
+
+const vbar=(vals,labels,o={})=>{const m=o.max||Math.max(...vals);return `<div class="vb" style="grid-template-columns:repeat(${vals.length},minmax(0,1fr))">${vals.map((v,i)=>`<div class="vc ${o.ev&&o.ev(i)?'ev':''}" data-tip="${esc(labels[i]+': '+(o.fmt?o.fmt(v):fm(v)))}"><span class="v num">${o.fmt?o.fmt(v):fm(v)}</span><i style="height:${Math.max(4,v/m*100)}%;background:${o.col?o.col(v,i):'var(--brand2)'}"></i><span>${labels[i]}</span></div>`).join('')}</div>`};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D14=lang=>Array.from({length:14},(_,i)=>(15+i).toLocaleString(lang=='ar'?'ar-SA':'en-US'));
+const EVD=i=>i>=11;
+const DEC=[{s:'weddings',src:['مبيعات المناسبات','Events sales'],t:['الاتصال بعميل حفل زفاف ٢٦ فبراير','Call the 26 February wedding client'],d:['زار القاعة قبل ٥ أيام دون متابعة','Site visit 5 days ago, no follow-up'],v:520000,hot:1},
+{s:'events',src:['الفعاليات والطلب','Events & demand'],t:['رفع سعر ليالي ٢٦ إلى ٢٨ ديسمبر','Raise rates for 26–28 December'],d:['بطولة رياضية دولية والإشغال ٩٠٪','International sports event, 90% booked'],v:74000},
+{s:'guests',src:['رضا الضيوف','Guest satisfaction'],t:['زيارة نزيل الغرفة ٤١٢ قبل المغادرة','Visit the guest in room 412 before departure'],d:['نزيل بلاتيني ينفق نحو ٤٨ ألف ريال سنوياً','Platinum guest spending about SAR 48k a year'],v:48000,hot:1},
+{s:'halls',src:['القاعات','Function rooms'],t:['طرح قاعة السلطان ب للبيع بالساعة','Offer Al Sultan B for hourly hire'],d:['شاغرة ٩٢٪ من وقتها بين الأحد والأربعاء','Vacant 92% of the time, Sunday to Wednesday'],v:16900},
+{s:'maint',src:['الصيانة والطاقة','Maintenance'],t:['تغيير ضاغط تكييف الغرفة ٢٠٧ اليوم','Replace the AC compressor in room 207 today'],d:['احتمال العطل ٩١٪ والغرفة مشغولة بعائلة','91% failure chance, family in residence'],v:1300,hot:1}];
+const BUD=[['الغرف','Rooms',4820,5150],['المأكولات والمشروبات','Food & beverage',2140,2050],['القاعات والمناسبات','Events & banquets',1310,1720],['إيرادات أخرى','Other revenue',280,300]];
+const OTB=[71,68,64,62,66,79,84,58,55,60,63,88,93,91];
+function vHome(){
+  const t=L(),tot=DEC.reduce((a,d)=>a+d.v,0);
+  const dec=DEC.map(d=>`<button class="dec ${d.hot?'hot':''}" data-go="${d.s}"><span class="src">${d.src[I()]}</span><span><b>${d.t[I()]}</b><small>${d.d[I()]}</small></span><span class="imp num">${fm(d.v)} <small>${t.sar}</small></span></button>`).join('');
+  const bud=BUD.map(b=>{const m=Math.max(b[2],b[3])*1.08,ok=b[2]>=b[3];return `<div class="bud"><div class="top"><b>${b[I()]}</b><span class="num"><b style="color:${ok?'var(--good)':'var(--bad)'}">${fm(b[2])}</b> ${t.vs} ${fm(b[3])}</span></div><span class="track"><i style="width:${b[2]/m*100}%;background:${ok?'var(--good)':'var(--brand2)'}"></i><span class="mk" style="inset-inline-start:${b[3]/m*100}%"></span></span></div>`}).join('');
+  return band(t.m_t,t.m_sub(DEC.length))+kpis([{i:'bed',t:'brand',l:t.mk[0],v:fm(71)+t.pct,u:''},{i:'trend',t:'bad',l:t.mk[1],v:fm(642),u:t.mu[1],al:1},{i:'wallet',t:'slate',l:t.mk[2],v:fm(312),u:t.mu[2]},{i:'flag',t:'good',l:t.mk[3],v:fm(Math.round(tot/1000)),u:t.mu[3]}])+
+  `<div class="grid panels">${pane(7,t.dec_t,t.dec_s,dec)}${pane(5,t.bud_t,t.bud_s,bud)}${pane(12,t.otb_t,t.otb_s,`<div class="vbw">${vbar(OTB,D14(lang),{max:100,fmt:v=>fm(v)+t.pct,ev:EVD,col:(v,i)=>EVD(i)?'var(--bad)':v>=75?'var(--brand2)':'var(--lit2)'})}</div>`)}</div>`;
+}
+const HOT=[['إنتركونتيننتال جدة','InterContinental Jeddah',640,1],['منافس أ · الكورنيش','Competitor A · Corniche',760],['منافس ب · الكورنيش','Competitor B · Corniche',715],['منافس ج · الحمراء','Competitor C · Al Hamra',690],['منافس د · الشاطئ','Competitor D · Al Shati',655],['منافس هـ · الروضة','Competitor E · Al Rawdah',610]];
+const TOP=[['الموقع','Location',9.2,8.8],['الإفطار','Breakfast',8.6,8.4],['الخدمة','Service',8.1,8.6],['قيمة السعر','Value for money',8.0,8.3],['النظافة','Cleanliness',7.9,8.7]];
+const GAP=[46,40,55,60,38,20,12,70,65,50,44,180,210,195];
+const NEWH=[['فندق فاخر · الكورنيش الشمالي','Luxury hotel · North Corniche',280,['الربع الأول ٢٠٢٧','Q1 2027']],['منتجع على الواجهة البحرية','Waterfront resort',210,['الربع الثاني ٢٠٢٧','Q2 2027']],['فندق أعمال · طريق المدينة','Business hotel · Madinah Road',320,['الربع الثاني ٢٠٢٧','Q2 2027']]];
+function vComp(){
+  const t=L(),avg=Math.round(HOT.slice(1).reduce((a,h)=>a+h[2],0)/5),mx=Math.max(...HOT.map(h=>h[2]));
+  const pr=HOT.map(h=>`<div class="bar-row"><span class="t" style="${h[3]?'font-weight:700':''}">${h[I()]}</span><span class="track"><i style="width:${h[2]/mx*100}%;background:${h[3]?'var(--brand2)':'var(--slate)'}"></i></span><span class="bar-v num">${fm(h[2])}</span></div>`).join('');
+  const tp=`<div class="cmp" style="color:var(--mut);font-size:12px"><span></span><span>${t.us}</span><span class="them">${t.them}</span></div>`+TOP.map(x=>{const d=x[2]-x[3];return `<div class="cmp"><span>${x[I()]}</span><span class="us num" style="color:${d>=0?'var(--good)':'var(--bad)'}">${fm(x[2])}</span><span class="them num">${fm(x[3])}</span></div>`}).join('');
+  const nw=NEWH.map(n=>`<div class="open-h"><span><b>${n[I()]}</b><small>${n[3][I()]}</small></span><span class="k num">${fm(n[2])} <small>${t.rooms}</small></span></div>`).join('')+`<p class="note">${t.newNote}</p>`;
+  return band(t.c_t2,t.c_sub2)+kpis([{i:'wallet',t:'brand',l:t.ck[0],v:fm(640),u:t.cu[0]},{i:'comp',t:'slate',l:t.ck[1],v:fm(avg),u:t.cu[1]},{i:'trend',t:'brand',l:t.ck[2],v:fm(5),u:t.cu[2]},{i:'star',t:'bad',l:t.ck[3],v:fm(8.2),u:t.cu[3],al:1}])+
+  `<div class="grid panels">${pane(7,t.pr_t,t.pr_s,pr)}${pane(5,t.tp_t,t.tp_s,tp)}${pane(7,t.gap_t,t.gap_s,`<div class="vbw">${vbar(GAP,D14(lang),{ev:EVD,col:v=>v>100?'var(--bad)':'var(--lit2)'})}</div>`)}${pane(5,t.new_t,t.new_s,nw)}</div>`;
+}
+const EVS=[{n:['بطولة رياضية دولية','International sports event'],d:['٢٦ – ٢٨ ديسمبر','26 – 28 Dec'],dm:['طلب مرتفع جداً','Very high demand'],o:640,r:890,x:74000},
+{n:['معرض تجاري','Trade exhibition'],d:['٦ – ٨ يناير','6 – 8 Jan'],dm:['طلب مرتفع','High demand'],o:610,r:760,x:38000},
+{n:['سباق سيارات دولي','International motor race'],d:['١١ – ١٣ فبراير','11 – 13 Feb'],dm:['طلب مرتفع جداً','Very high demand'],o:650,r:980,x:33000},
+{n:['مؤتمر طبي','Medical conference'],d:['١٩ – ٢١ يناير','19 – 21 Jan'],dm:['طلب مرتفع','High demand'],o:620,r:740,x:29000},
+{n:['مهرجان ثقافي','Cultural festival'],d:['٢ – ٤ فبراير','2 – 4 Feb'],dm:['طلب متوسط','Moderate demand'],o:600,r:660,x:12000}];
+let apr=new Set();
+function vEvents(){
+  const t=L(),left=EVS.filter((e,i)=>!apr.has(i)),extra=left.reduce((a,e)=>a+e.x,0),under=left.filter(e=>e.r-e.o>=100).length*3;
+  const rows=EVS.map((e,i)=>`<div class="ev-row"><span><b>${e.n[I()]}</b><small>${e.d[I()]}</small></span><span><small style="color:${e.r-e.o>=200?'var(--bad)':'var(--ink2)'};font-weight:600">${e.dm[I()]}</small></span><span class="pr num">${fm(e.o)} ${lang=="ar"?"←":"→"} <b>${fm(e.r)}</b><br><small>+${fm(e.x)} ${t.extra}</small></span><button class="okb ${apr.has(i)?'on':''}" data-ap="${i}">${apr.has(i)?'✓ '+t.approved:t.approve}</button></div>`).join('');
+  const mkt=`<div class="mkt"><div><b class="num">${fm(65.5)}${t.pct}<em class="num">+${fm(35.6)}${t.pct}</em></b><small>${t.mk1}</small></div><div><b class="num">${fm(601)}<em class="num">+${fm(13)}${t.pct}</em></b><small>${t.mk2}</small></div><div><b class="num">${fm(394)}<em class="num">+${fm(53.3)}${t.pct}</em></b><small>${t.mk3}</small></div><div><b class="num">${fm(78.3)}${t.pct}</b><small>${t.mk4}</small></div></div>`;
+  return band(t.e_t,t.e_sub)+kpis([{i:'flag',t:'brand',l:t.ek[0],v:fm(5),u:t.eu[0]},{i:'trend',t:'slate',l:t.ek[1],v:fm(15),u:t.eu[1]},{i:'alert',t:'bad',l:t.ek[2],v:fm(under),u:t.eu[2],al:under>0},{i:'wallet',t:'good',l:t.ek[3],v:fm(extra),u:t.eu[3]}])+
+  `<div class="grid panels" style="grid-template-rows:minmax(min-content,2.2fr) minmax(min-content,1fr)">${pane(8,t.evl_t,t.evl_s,rows,under?'act':'')}${pane(4,t.mkt_t,t.mkt_s,mkt)}${pane(12,t.ch_t,t.ch_s,`<div class="mkt" style="grid-template-columns:repeat(4,minmax(0,1fr))">${t.ch.map((c,i)=>`<div><b class="num" style="${i==0?'color:var(--brand2)':''}">${fm(c[1])}${t.pct}</b><small>${c[0]}</small><span class="track" style="margin-top:6px"><i style="width:${c[1]/48*100}%;background:${i==0?'var(--brand2)':'var(--lit2)'}"></i></span></div>`).join('')}</div>`)}</div>`;
+}
+const FX=[{u:['تكييف الغرفة ٢٠٧','AC · room 207'],w:['عائلة مقيمة والبلاغ مفتوح','Family in residence, ticket open'],p:91,a:['تغيير الضاغط اليوم','Replace compressor today']},
+{u:['مضخة مياه الطابق ٣','Water pump · floor 3'],w:['تخدم ٢٨ غرفة','Serves 28 rooms'],p:74,a:['فحص خلال ٤٨ ساعة','Inspect within 48 hours']},
+{u:['تكييف قاعة السلطان ج','AC · Al Sultan C'],w:['حفل زفاف يوم الخميس','Wedding on Thursday'],p:68,a:['صيانة قبل الخميس','Service before Thursday']},
+{u:['مصعد الضيوف ٢','Guest lift 2'],w:['ذروة الاستخدام ١٢ – ٢ ظهراً','Peak use 12 – 2 pm'],p:55,a:['فحص ليلي','Night-time inspection']},
+{u:['تكييف الغرفة ٤٠٩','AC · room 409'],w:['شاغرة الليلة','Vacant tonight'],p:49,a:['صيانة اليوم','Service today']}];
+const FLOC=[['الطابق ٥','Floor 5',3],['الطابق ٤','Floor 4',6],['الطابق ٣','Floor 3',9],['الطابق ٢','Floor 2',11],['الطابق ١','Floor 1',4],['القاعات','Function rooms',5]];
+const KWH=[38,39,41,43,42,40,44,45,41,40,42,43,44,41];
+const OOS=[['الغرفة ٢١٤','Room 214',['أثاث تالف','Damaged furniture'],9],['الغرفة ٣١٢','Room 312',['تسرب مياه','Water leak'],6],['الغرفة ١٠٨','Room 108',['عطل تكييف','AC failure'],3],['الغرفة ٥٠٤','Room 504',['عطل كهربائي','Electrical fault'],2]];
+function vMaint(){
+  const t=L();
+  const fx=FX.map(f=>`<div class="fx"><span><b>${f.u[I()]}</b><small>${f.w[I()]}</small></span><span class="tag ${f.p>=70?'bad':'gold'} ${f.p>=85?'pulse':''} num">${fm(f.p)}${t.pct}</span><span class="act">${f.a[I()]}</span></div>`).join('');
+  const oos=OOS.map(o=>`<div class="open-h"><span><b>${o[I()]}</b><small>${o[2][I()]} · ${fm(o[3])} ${t.days_}</small></span><span class="k num" style="color:var(--bad)">${fm(o[3]*640)} <small>${t.lostR}</small></span></div>`).join('');
+  return band(t.f_t,t.f_sub)+kpis([{i:'tool',t:'bad',l:t.fk[0],v:fm(7),u:t.fu[0],al:1},{i:'bed',t:'slate',l:t.fk[1],v:fm(4),u:t.fu[1]},{i:'alert',t:'brand',l:t.fk[2],v:fm(19),u:t.fu[2]},{i:'bolt',t:'bad',l:t.fk[3],v:fm(41),u:t.fu[3]}])+
+  `<div class="grid panels">${pane(7,t.fx_t,t.fx_s,fx,'act')}${pane(5,t.fl_t,t.fl_s,bars(FLOC,11))}${pane(7,t.kw_t,t.kw_s,`<div class="vbw">${vbar(KWH,D14(lang),{max:50,col:v=>v>=43?'var(--bad)':'var(--lit2)'})}</div>`)}${pane(5,t.oos_t,t.oos_s,oos)}</div>`;
+}
+const V={home:vHome,guests:vGuests,weddings:vWed,halls:vHalls,comp:vComp,events:vEvents,maint:vMaint};let scr=location.hash.slice(1);if(!V[scr])scr='home';
 const page=document.getElementById('page'),tip=document.getElementById('tip'),shell=document.getElementById('shell');
 const isDark=()=>{const r=document.documentElement.dataset.theme;return r=='dark'||(!r&&matchMedia('(prefers-color-scheme: dark)').matches)};
 function render(){
   const t=L();document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';
   const {hi}=counts(),late=RES.filter(r=>r.h>=24).length;
   document.getElementById('sideTop').textContent=t.side;
-  document.getElementById('nav').innerHTML=[['guests',t.s1,'guests',hi,'red'],['weddings',t.s2,'rings',late,'red'],['halls',t.s3,'halls',0,'']].map(n=>`<a class="${n[0]==scr?'on':''}" data-s="${n[0]}" href="#${n[0]}">${ic(n[2])}<span>${n[1]}</span>${n[3]?`<span class="badge ${n[4]} num">${fm(n[3])}</span>`:''}</a>`).join('');
+  document.getElementById('nav').innerHTML=[['home',t.s0,'home',0,''],['guests',t.s1,'guests',hi,'red'],['weddings',t.s2,'rings',late,'red'],['halls',t.s3,'halls',0,''],['comp',t.s4,'comp',0,''],['events',t.s5,'flag',EVS.length-apr.size,''],['maint',t.s6,'tool',1,'red']].map(n=>`<a class="${n[0]==scr?'on':''}" data-s="${n[0]}" href="#${n[0]}">${ic(n[2])}<span>${n[1]}</span>${n[3]?`<span class="badge ${n[4]} num">${fm(n[3])}</span>`:''}</a>`).join('');
   document.getElementById('botIc').innerHTML=ic('spark',22);document.getElementById('botT').textContent=t.botT;document.getElementById('botS').textContent=t.botS;
   document.getElementById('upd').textContent=t.upd;document.getElementById('demo').textContent=t.demo;document.getElementById('markS').textContent=t.markS;
   document.getElementById('langBtn').innerHTML=ic('globe',18)+`<span>${t.lang}</span>`;document.getElementById('meT').textContent=t.me;document.getElementById('burger').innerHTML=ic('menu');
@@ -423,6 +572,8 @@ document.getElementById('scrim').addEventListener('click',()=>shell.classList.re
 document.getElementById('botBtn').addEventListener('click',()=>{chatOpen=true;shell.classList.remove('open');renderChat()});
 document.getElementById('chat').addEventListener('click',e=>{if(e.target.closest('#chatX')){chatOpen=false;renderChat();return}const b=e.target.closest('[data-q]');if(b){const q=QA[scr][+b.dataset.q];msgs.push({q:q[I()],a:q[2]()});renderChat()}});
 page.addEventListener('click',e=>{
+  const gd=e.target.closest('[data-go]');if(gd){scr=gd.dataset.go;try{history.replaceState(null,'','#'+scr)}catch(x){}msgs=[];render();scrollTo(0,0);return}
+  const ap=e.target.closest('[data-ap]');if(ap){const k=+ap.dataset.ap;apr.has(k)?apr.delete(k):apr.add(k);render();return}
   const w=e.target.closest('[data-r]');if(w){sel=String(w.dataset.r);render();return}
   if(e.target.closest('#goBtn')){done.has(sel)?done.delete(sel):done.add(sel);try{localStorage.setItem('icj-done',JSON.stringify([...done]))}catch(x){}render();return}
   const g=e.target.closest('.ph');if(g){hall=+g.dataset.h;pick=null;render();return}
