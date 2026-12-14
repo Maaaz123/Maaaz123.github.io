@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .kpi.alarm .kpi-v b{color:var(--bad)}
 .kpi-ic{flex:0 0 44px;height:44px;border-radius:10px;display:grid;place-items:center}
 .t-brand{background:var(--tint);color:var(--brand2)}.t-bad{background:var(--bad-bg);color:var(--bad)}.t-good{background:var(--good-bg);color:var(--good)}.t-slate{background:var(--tile-2);color:var(--slate)}
-.kpi-l{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-l{display:block;font-size:12px;color:var(--mut);line-height:1.35}
 .kpi-v{display:flex;align-items:baseline;gap:6px;margin-top:6px;white-space:nowrap}
 .kpi-v b{font-size:26px;line-height:1;font-weight:700}
 .kpi-u{font-size:13px;color:var(--mut);line-height:1}
@@ -153,7 +153,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .track{display:block;height:10px;border-radius:99px;background:var(--track);position:relative;overflow:hidden}
 .track i{position:absolute;inset-inline-start:0;top:0;bottom:0;border-radius:99px;transition:width .3s}
 .bar-row{display:grid;grid-template-columns:minmax(96px,42%) 1fr auto;align-items:center;gap:10px;min-height:26px}
-.bar-row .t{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row .t{font-size:13px;line-height:1.3}
 .bar-v{font-size:13px;text-align:end;min-width:56px;font-weight:600}
 .legend-inline{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink2)}
 .legend-inline span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -466,7 +466,7 @@ const ic=(k,s=20)=>`<svg class="icon" width="${s}" height="${s}" viewBox="0 0 24
 const T={
 ar:{wl:{name:'ضيافة',latin:'DIYAFA',about:'كل ما يحتاجه الفندق ليقرر اليوم في مكان واحد: الضيف قبل أن يغادر غير راضٍ، والحجز قبل أن يذهب للمنافس، والقاعة قبل أن تبقى شاغرة، والعطل قبل أن يصل للضيف.',enter:'ادخل إلى المنصة',asof:'محدَّث قبل دقيقتين',demo:'نموذج مقترح لإنتركونتيننتال جدة، وكل الأرقام تجريبية.',
 hello:{morning:'صباح الخير',day:'نهارك سعيد',evening:'مساء الخير',night:'مساء الخير'},
-lines:{sunday:'أسبوع جديد على الكورنيش، ونبدأه بالأرقام.',thursday:'نهاية الأسبوع والقاعات تمتلئ، خلّنا نتأكد إن كل شي جاهز.',night:'الفندق ما ينام، والأرقام معك متى ما احتجتها.',any:['ضيف راضٍ اليوم، ضيف يرجع بكرة.','كل غرفة شاغرة الليلة فرصة لم تُبع بعد.','الأرقام جاهزة لك اليوم، والقرار لك.','الضيافة تبدأ قبل أن يطلب الضيف.','اللي يتابع أرقامه أول بأول، ما تفاجئه.']},
+lines:{sunday:'أسبوع جديد على الكورنيش، ونبدأه بالأرقام.',thursday:'نهاية الأسبوع والقاعات تمتلئ، فلنتأكد أن كل شيء جاهز.',night:'الفندق لا ينام، والأرقام معك متى احتجتها.',any:['ضيف راضٍ اليوم، ضيف يعود غداً.','كل غرفة شاغرة الليلة فرصة لم تُبع بعد.','الأرقام جاهزة لك اليوم، والقرار لك.','الضيافة تبدأ قبل أن يطلب الضيف.','من يتابع أرقامه أولاً بأول لا تفاجئه.']},
 st:['الإشغال الليلة','قرارات بانتظارك','قيمة قرارات اليوم'],k:'ألف ريال',hiTitle:'أهلاً بك في ضيافة',hiText:'يسعدنا وجودك. من هنا ترى يوم الفندق كاملاً، والذكاء الاصطناعي يقرأ الأرقام معك ويقترح القرار قبل أن تحتاجه.',hiGo:'لنبدأ',decide:'قرار مطلوب',close:'إغلاق'},
 pct:'٪',s0:'صباح المدير العام',s4:'المنافسة في جدة',s5:'الفعاليات والطلب',s6:'الصيانة والطاقة',
 m_t:'صباح الخير',m_sub:n=>`${fm(n)} قرارات بانتظارك اليوم`,
@@ -481,12 +481,12 @@ tp_t:'تقييم الضيوف حسب الموضوع',tp_s:'نحن مقابل م�
 gap_t:'فارق السعر عن المنافسين للأسبوعين القادمين',gap_s:'كم ريال سعرنا أقل من متوسطهم، والأحمر فارق يتجاوز ١٠٠ ريال',
 new_t:'فنادق جديدة قريبة',new_s:'غرف إضافية تدخل السوق',newNote:'جدة تستقبل نحو ٢٧٥٠ غرفة جديدة في ١٨ فندقاً خلال ٢٠٢٦ (زاوية)',rooms:'غرفة',
 e_t:'الفعاليات والطلب',e_sub:'١٢ ليلة قادمة مسعّرة أقل من الطلب المتوقع',
-ek:['فعاليات خلال ٦٠ يوماً','ليالٍ عالية الطلب','ليالٍ مسعّرة أقل من الطلب','إيراد إضافي ممكن'],eu:['فعاليات','ليلة','ليلة','ريال'],
+ek:['فعاليات خلال ٦٠ يوماً','ليالي الفعاليات','ليالٍ مسعّرة أقل من الطلب','إيراد إضافي ممكن'],eu:['فعاليات','ليلة','ليلة','ريال'],
 evl_t:'الفعاليات القادمة',evl_s:'السعر الحالي والسعر المقترح لكل فعالية',approve:'اعتماد السعر',approved:'تم الاعتماد',extra:'إضافي',
 ch_t:'مصادر الحجز في ليالي الفعاليات',ch_s:'نسبة الغرف المحجوزة من كل مصدر، والمقترح رفع السعر أولاً في المصدر الأعلى',ch:[['منصات الحجز الإلكترونية',48],['المجموعات والوفود',18],['الحجز المباشر',22],['عقود الشركات',12]],mkt_t:'أثر الفعاليات على سوق جدة',mkt_s:'كأس الخليج، سبتمبر ٢٠٢٦، بيانات فعلية من كوستار',mk1:'نسبة الإشغال',mk2:'متوسط سعر الغرفة',mk3:'الإيراد لكل غرفة متاحة',mk4:'إشغال يوم الافتتاح',
 f_t:'الصيانة والطاقة',f_sub:'٧ أعطال متوقعة هذا الأسبوع، أحدها في غرفة مشغولة',
 fk:['أعطال متوقعة هذا الأسبوع','غرف خارج الخدمة','شكاوى سببها الصيانة','الكهرباء لكل غرفة مشغولة'],fu:['عطل','غرف','شكوى','ك.و.س'],
-fx_t:'أعطال متوقعة',fx_s:'احتمال العطل خلال ٧ أيام والإجراء المقترح',
+fx_t:'أعطال متوقعة',fx_s:'الخمسة الأعلى احتمالاً خلال ٧ أيام والإجراء المقترح',
 fl_t:'الأعطال حسب الموقع',fl_s:'بلاغات آخر ٣٠ يوماً',
 kw_t:'استهلاك الكهرباء لكل غرفة مشغولة',kw_s:'كيلوواط ساعة يومياً، ومتوسط العام الماضي ٣٦٫٦',
 oos_t:'غرف خارج الخدمة',oos_s:'السبب والمدة والإيراد الضائع',days_:'أيام',lostR:'ريال',side:'القائمة',s1:'رضا الضيوف',s2:'مبيعات المناسبات',s3:'القاعات',botT:'مساعد ضيافة',botS:'اسأل عن أي رقم في الشاشة',upd:'محدَّث قبل دقيقتين',demo:'نموذج مقترح ببيانات تجريبية، تُستبدل ببيانات الفندق عند الربط.',markS:'جدة · نموذج مقترح',lang:'English',me:'المدير العام',
@@ -526,12 +526,12 @@ tp_t:'Guest scores by topic',tp_s:'Us vs competitor average',us:'Us',them:'Comp.
 gap_t:'Rate gap to competitors, next two weeks',gap_s:'SAR below their average. Red is a gap over SAR 100',
 new_t:'New hotels nearby',new_s:'Extra rooms entering the market',newNote:'Jeddah adds about 2,750 new rooms across 18 hotels in 2026 (Zawya)',rooms:'rooms',
 e_t:'Events & demand',e_sub:'12 upcoming nights are priced below expected demand',
-ek:['Events in the next 60 days','High-demand nights','Nights priced below demand','Possible extra revenue'],eu:['events','nights','nights','SAR'],
+ek:['Events in the next 60 days','Event nights','Nights priced below demand','Possible extra revenue'],eu:['events','nights','nights','SAR'],
 evl_t:'Upcoming events',evl_s:'Current and recommended rate for each event',approve:'Approve rate',approved:'Approved',extra:'extra',
 ch_t:'Booking sources on event nights',ch_s:'Share of rooms booked by source. Raise rates first where demand is highest',ch:[['Online travel agencies',48],['Groups & delegations',18],['Direct bookings',22],['Corporate contracts',12]],mkt_t:'Event impact on the Jeddah market',mkt_s:'Gulf Cup, September 2026, actual CoStar data',mk1:'Occupancy',mk2:'Average daily rate',mk3:'RevPAR',mk4:'Opening-day occupancy',
 f_t:'Maintenance & energy',f_sub:'7 failures expected this week, one in an occupied room',
 fk:['Failures expected this week','Rooms out of order','Maintenance-related complaints','Electricity per occupied room'],fu:['faults','rooms','complaints','kWh'],
-fx_t:'Predicted failures',fx_s:'Chance of failure within 7 days and recommended action',
+fx_t:'Predicted failures',fx_s:'Top five by chance of failure within 7 days, with the recommended action',
 fl_t:'Faults by location',fl_s:'Tickets in the last 30 days',
 kw_t:'Electricity per occupied room',kw_s:'kWh per day. Last year\'s average was 36.6',
 oos_t:'Rooms out of order',oos_s:'Cause, duration and lost revenue',days_:'days',lostR:'SAR',side:'Menu',s1:'Guest satisfaction',s2:'Events sales',s3:'Function rooms',botT:'DIYAFA assistant',botS:'Ask about any figure on screen',upd:'Updated 2 min ago',demo:'Proposed prototype with sample data, replaced by hotel data once connected.',markS:'Jeddah · Proposed prototype',lang:'عربي',me:'General Manager',
@@ -641,11 +641,11 @@ function vHalls(){
 }
 
 const QA={home:[['ما أهم قرار اليوم؟','What is the most important decision today?',()=>lang=='ar'?'الاتصال بعميل حفل زفاف ٢٦ فبراير. قيمته ٥٢٠ ألف ريال، وزار القاعة قبل ٥ أيام دون أن يتابعه أحد.':'Call the 26 February wedding client. The booking is worth SAR 520,000, and nobody has followed up since the site visit 5 days ago.'],['لماذا إيراد القاعات أقل من الميزانية؟','Why are events below budget?',()=>lang=='ar'?'إيراد القاعات ١٫٣١ مليون مقابل ميزانية ١٫٧٢ مليون. السبب الرئيسي خسارة استفسارات الأعراس: ٨٥٪ منها لم تتحول إلى حجز، و٢٤ استفساراً خرجت بسبب تأخر الرد.':'Events revenue is SAR 1.31m against a SAR 1.72m budget. The main reason is lost wedding inquiries: 85% did not convert, and 24 were lost to slow replies.']],
-comp:[['لماذا تقييمنا أقل من المنافسين؟','Why is our score below competitors?',()=>lang=='ar'?'الفارق الأكبر في النظافة: ٧٫٩ مقابل ٨٫٧ لدى المنافسين، ثم الخدمة ٨٫١ مقابل ٨٫٦. الموقع والإفطار أعلى من المنافسين.':'The biggest gap is cleanliness: 7.9 against 8.7 for competitors, then service at 8.1 against 8.6. Location and breakfast score above competitors.'],['هل سعرنا مناسب؟','Is our rate right?',()=>lang=='ar'?'سعرنا أقل من متوسط المنافسين بـ ٤٦ ريال الليلة، والفارق يتجاوز ٢٠٠ ريال في ليالي ٢٦ إلى ٢٨ ديسمبر، وهي ليالي فعالية والإشغال فوق ٨٨٪.':'We are SAR 46 below the competitor average tonight, and over SAR 200 below on 26–28 December, which are event nights already above 88% booked.']],
+comp:[['لماذا تقييمنا أقل من المنافسين؟','Why is our score below competitors?',()=>lang=='ar'?'الفارق الأكبر في النظافة: ٧٫٩ مقابل ٨٫٧ لدى المنافسين، ثم الخدمة ٨٫١ مقابل ٨٫٦. الموقع والإفطار أعلى من المنافسين.':'The biggest gap is cleanliness: 7.9 against 8.7 for competitors, then service at 8.1 against 8.6. Location and breakfast score above competitors.'],['هل سعرنا مناسب؟','Is our rate right?',()=>lang=='ar'?'سعرنا أقل من متوسط المنافسين بـ ٤٦ ريال الليلة، والفارق بين ١٨٠ و٢١٠ ريال في ليالي ٢٦ إلى ٢٨ ديسمبر، وهي ليالي فعالية والإشغال فوق ٨٨٪.':'We are SAR 46 below the competitor average tonight, and SAR 180 to 210 below on 26–28 December, which are event nights already above 88% booked.']],
 events:[['كم نخسر لو لم نغيّر الأسعار؟','What do we lose if rates stay as they are?',()=>lang=='ar'?'نحو ١٨٦ ألف ريال خلال الستين يوماً القادمة، أكثرها في البطولة الرياضية بين ٢٦ و٢٨ ديسمبر.':'About SAR 186,000 over the next 60 days, most of it during the sports event on 26–28 December.']],
 maint:[['ما أخطر عطل الآن؟','What is the most urgent fault?',()=>lang=='ar'?'تكييف الغرفة ٢٠٧. احتمال العطل ٩١٪، والغرفة مشغولة بعائلة طلبت تغيير الغرفة، واحتمال تقييمها السلبي ٧٨٪.':'The AC in room 207. It has a 91% failure chance, and the family staying there has already asked to move, with a 78% likelihood of a negative review.'],['لماذا ارتفع استهلاك الكهرباء؟','Why is electricity use up?',()=>lang=='ar'?'الاستهلاك ٤١ كيلوواط ساعة لكل غرفة مشغولة، أعلى بـ ١٢٪ من العام الماضي. أغلب الزيادة من تكييف الغرف الشاغرة الذي يعمل طوال اليوم.':'Use is 41 kWh per occupied room, 12% above last year. Most of the increase comes from AC running all day in vacant rooms.']],
 guests:[['أي غرفة تحتاج تدخلاً أولاً؟','Which room needs attention first?',()=>lang=='ar'?'الغرفة ٤١٢. نزيل بلاتيني يغادر اليوم، واحتمال التقييم السلبي ٨٦٪ بعد تأخر التنظيف ٣ ساعات واعتراضه على فاتورة المطعم. المقترح: زيارة مدير المناوبة وإلغاء رسوم المطعم قبل المغادرة.':'Room 412. A Platinum guest departing today, with an 86% likelihood of a negative review after a 3-hour housekeeping delay and a disputed restaurant bill. Recommended: duty manager visit and waive the charge before check-out.'],['لماذا يتصدر التنظيف الشكاوى؟','Why is housekeeping the top complaint?',()=>lang=='ar'?'سُجلت ٣١ حالة تأخر هذا الأسبوع، معظمها بين ١٠ صباحاً و١٢ ظهراً في الطابقين ٣ و٤، وقت تراكم الطلبات بعد المغادرة. المقترح: نقل عاملين من الطابق الأول خلال هذه الفترة.':'31 delays this week, mostly between 10 am and noon on floors 3 and 4, when requests build up after check-outs. Recommended: move two attendants from floor 1 during that window.']],
-weddings:[['كم خسرنا بسبب تأخر الرد؟','What did slow responses cost us?',()=>lang=='ar'?'خرج ٢٤ استفساراً لأن الرد تأخر أكثر من يوم. بمتوسط ٢٨ ألف ريال للاستفسار، تبلغ الخسارة نحو ٦٧٠ ألف ريال هذا الشهر.':'24 inquiries were lost to replies slower than a day. At an average of SAR 28,000 per inquiry, that is about SAR 670,000 this month.'],['من نتصل به اليوم؟','Who should we call today?',()=>lang=='ar'?'حفل زفاف ٢٦ فبراير (٩٠٠ ضيف، ٥٢٠ ألف ريال): زار القاعة قبل ٥ أيام دون متابعة. وحفل زفاف ١٢ فبراير (٣٨٥ ألف ريال): ينتظر ردّنا على عرض السعر منذ ٢٦ ساعة.':'The 26 February wedding (900 guests, SAR 520,000): site visit 5 days ago, no follow-up. And the 12 February wedding (SAR 385,000): awaiting our reply on the proposal for 26 hours.']],
+weddings:[['كم خسرنا بسبب تأخر الرد؟','What did slow responses cost us?',()=>lang=='ar'?'خرج ٢٤ استفساراً لأن الرد تأخر أكثر من يوم. بمتوسط ٣٣ ألف ريال للاستفسار، تبلغ الخسارة نحو ٨٠٠ ألف ريال هذا الشهر.':'24 inquiries were lost to replies slower than a day. At an average of SAR 33,000 per inquiry, that is about SAR 800,000 this month.'],['من نتصل به اليوم؟','Who should we call today?',()=>lang=='ar'?'حفل زفاف ٢٦ فبراير (٩٠٠ ضيف، ٥٢٠ ألف ريال): زار القاعة قبل ٥ أيام دون متابعة. وحفل زفاف ١٢ فبراير (٣٨٥ ألف ريال): ينتظر ردّنا على عرض السعر منذ ٢٦ ساعة.':'The 26 February wedding (900 guests, SAR 520,000): site visit 5 days ago, no follow-up. And the 12 February wedding (SAR 385,000): awaiting our reply on the proposal for 26 hours.']],
 halls:[['بأي قاعة نبدأ البيع بالساعة؟','Which room should we sell by the hour first?',()=>lang=='ar'?'قاعة السلطان ب. شاغرة ٩٢٪ من يوم الاثنين و٩٠٪ من يوم الأحد، وهي الأعلى إيراداً عند بيع ساعاتها الشاغرة.':'Al Sultan B. It is vacant 92% of Monday and 90% of Sunday, and brings the highest revenue when its vacant hours are sold.'],['كم الإيراد المتوقع سنوياً؟','What is the projected annual revenue?',()=>lang=='ar'?`عند بيع ${fm(share)}٪ من الساعات الشاغرة يبلغ الإيراد نحو ${fm(weekly())} ريال أسبوعياً، أي قرابة ${fm(weekly()*52)} ريال سنوياً.`:`Selling ${share}% of vacant hours brings about SAR ${fm(weekly())} a week, close to SAR ${fm(weekly()*52)} a year.`]]};
 let chatOpen=false,msgs=[],busy=false;
 const scrName=()=>({home:L().s0,guests:L().s1,weddings:L().s2,halls:L().s3,comp:L().s4,events:L().s5,maint:L().s6})[scr];
