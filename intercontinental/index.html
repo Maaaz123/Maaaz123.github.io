@@ -299,6 +299,16 @@ input[type=range]{width:100%;accent-color:var(--brand);height:36px;margin:0}
 @media (max-width:760px){.mkt[style]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:560px){.dec{grid-template-columns:minmax(0,1fr) auto}.dec .src{grid-column:1/-1;justify-self:start}.ev-row{grid-template-columns:minmax(0,1fr) auto}.ev-row>:nth-child(2){display:none}.fx{grid-template-columns:minmax(0,1fr) auto}.fx .act{grid-column:1/-1}.mkt{grid-template-columns:1fr 1fr}}
 </style>
+<style>
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes lightOn{0%{opacity:0;filter:brightness(.4)}60%{opacity:1;filter:brightness(1.25)}100%{opacity:1;filter:none}}
+@keyframes flowIn{from{opacity:0}to{opacity:1}}
+.anim .kpi,.anim .pane{animation:cardIn .5s cubic-bezier(.2,.7,.3,1) both}
+.anim .w.on{animation:lightOn .6s ease both}
+.anim .w.on.r{animation:lightOn .6s ease both,blink 1.4s 1.2s infinite}
+.anim #flow path{animation:flowIn .9s ease both}
+.grow{transition:width .9s cubic-bezier(.2,.7,.3,1),height .9s cubic-bezier(.2,.7,.3,1)}
+</style>
 <section class="chat card" id="chat" role="dialog" aria-modal="false"></section>
 <div class="tip" id="tip"></div>
 
@@ -570,6 +580,20 @@ function render(){
   document.getElementById('mode').innerHTML=`<button data-m="light" class="${isDark()?'':'on'}" aria-label="light">${ic('sun',16)}</button><button data-m="dark" class="${isDark()?'on':''}" aria-label="dark">${ic('moon',16)}</button>`;
   page.innerHTML=V[scr]();if(scr=='weddings'){drawFlow();tick()}
   renderChat();
+  const key=scr+lang;if(key!=lastKey){lastKey=key;animateIn()}
+}
+let lastKey='';
+const toNum=t=>{const m=String(t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/[٬,]/g,'').match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);return m?{pre:m[1],n:+m[2],dec:(m[2].split('.')[1]||'').length,suf:m[3]}:null};
+function animateIn(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  page.classList.remove('anim');void page.offsetWidth;page.classList.add('anim');
+  page.querySelectorAll('.kpi,.pane').forEach((el,i)=>el.style.animationDelay=(i*55)+'ms');
+  page.querySelectorAll('.w.on').forEach((el,i)=>el.style.animationDelay=(250+((i*37)%41)*18)+'ms');
+  page.querySelectorAll('#flow path').forEach((el,i)=>el.style.animationDelay=(300+i*120)+'ms');
+  const bars=[...page.querySelectorAll('.track i,.vc i')].map(el=>{const w=el.style.width,h=el.style.height;el.classList.remove('grow');if(w)el.style.width='0';if(h)el.style.height='0';return [el,w,h]});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>bars.forEach(([el,w,h],i)=>{el.classList.add('grow');el.style.transitionDelay=(200+i*25)+'ms';if(w)el.style.width=w;if(h)el.style.height=h})));
+  page.querySelectorAll('.kpi-v b').forEach(b=>{if(b.children.length)return;const t=b.textContent,v=toNum(t);if(!v||!v.n)return;const t0=performance.now(),dur=1000;
+    const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3),x=v.n*e;b.textContent=v.pre+x.toLocaleString(lang=='ar'?'ar-SA':'en-US',{minimumFractionDigits:v.dec,maximumFractionDigits:v.dec})+v.suf;if(k<1)requestAnimationFrame(step);else b.textContent=t};requestAnimationFrame(step)});
 }
 new ResizeObserver(()=>{if(scr=='weddings')drawFlow()}).observe(page);
 setInterval(tick,1000);
