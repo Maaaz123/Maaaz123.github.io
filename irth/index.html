@@ -8,6 +8,10 @@
 <meta name="claude:search" content="نموذج أولي يعمل لنظام إرث لإدارة الأصول الثابتة والمحافظ الاستثمارية باللغة العربية. يسجل المستخدم الأصول بحقول تختلف حسب الفئة ويعتمدها، ويشغّل الإهلاك الشهري، وينقل الأصول ويدير العهد والصيانة والجرد بسلسلة موافقات ومرفقات، مع مركز للتقارير الرقابية ومؤشر داخلي للجاهزية الرقابية. واجهة بقائمة جانبية خضراء داكنة ولمسات ذهبية.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
 <style>
+@font-face{font-family:'Merriweather';font-weight:700;font-display:swap;src:url(fonts/merriweather-700.woff2) format('woff2')}
+@font-face{font-family:'Merriweather';font-weight:900;font-display:swap;src:url(fonts/merriweather-900.woff2) format('woff2')}
+@font-face{font-family:'Noto Kufi Arabic';font-weight:700;font-display:swap;src:url(fonts/noto-kufi-arabic-700.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Kufi Arabic';font-weight:800;font-display:swap;src:url(fonts/noto-kufi-arabic-800.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 /* Colours follow the Foundation's identity guide: navy #003A70 and light blue-grey #B6C1D3, as in its official logo. Dark mode swaps them on <html data-theme="dark">. Red is for risk only. */
 :root,:root[data-theme=light]{--page:#EDF1F5;--card:#FFFFFF;--sand:#F2F5F9;--sand2:#E8EEF4;--tint:#E5ECF4;
 --ink:#0E2033;--ink2:#3A4B5E;--body:#66778A;--faint:#93A2B3;--brand:#003A70;--brand2:#003A70;--brandT:#003A70;--on:#FFFFFF;
@@ -20,11 +24,13 @@
 --ok:#56C796;--okBg:#133227;--warn:#E3AE5F;--warnBg:#33281A;--risk:#F0554A;--riskBg:#3A1D1A;--zebra:#142130;
 --sh:none;--sh2:0 12px 32px rgba(0,0,0,.5);--scrim:rgba(0,0,0,.55);color-scheme:dark}
 :root{--f-xs:12px;--f-sm:13px;--f-md:14px;--f-lg:16px;--f-xl:20px;--f-2xl:24px;--f-kpi:26px;--r:16px;--rs:10px;
---kufi:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;--numf:'Manrope','IBM Plex Sans Arabic',system-ui,sans-serif}
+--kufi:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;
+/* Headings echo the lettering in the Foundation's logo: a slab serif for Latin, a kufi for Arabic. The logo file carries no font names, so these are the closest open fonts. */
+--head:'Merriweather','Noto Kufi Arabic',Georgia,serif;--numf:'Manrope','IBM Plex Sans Arabic',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--page);color:var(--ink);font:var(--f-md)/1.75 var(--kufi);-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
-h1,h2,h3,h4{font-family:var(--kufi);margin:0;line-height:1.4;font-weight:700}
+h1,h2,h3,h4{font-family:var(--head);margin:0;line-height:1.5;font-weight:700}
 p{margin:0}
 a{color:var(--brandT)}
 button,input,select,textarea{font:inherit;color:inherit}
