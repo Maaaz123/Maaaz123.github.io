@@ -45,6 +45,7 @@ header p{margin:6px 0 0;color:var(--soft)}
   <button class="chip" data-pillar="security">Access</button>
   <button class="chip" data-pillar="cost">Cost</button>
   <button class="chip" data-pillar="ai">AI</button>
+  <button class="chip" data-pillar="bi">Customer BI</button>
   <button class="chip" data-pillar="zeroops">Operations</button>
   <button class="chip" data-pillar="delivery">Deployment</button>
 </div>
@@ -100,26 +101,26 @@ header p{margin:6px 0 0;color:var(--soft)}
     <button class="node" data-id="bronze" data-p="trust delivery"><b>Bronze</b><span>FOODICS_ORDERS, ODOO_*</span></button>
     <button class="node" data-id="silver"><b>Silver</b><span>STD_ORDERS, STD_PRODUCTS</span></button>
     <button class="node" data-id="gold" data-p="security cost trust"><b>Gold</b><span>facts, dimensions, ML forecasts</span></button>
-    <button class="node" data-id="semantic" data-p="trust ai"><b>Semantic</b><span>metrics.yml → views</span></button>
+    <button class="node" data-id="semantic" data-p="trust ai bi"><b>Semantic</b><span>metrics.yml → views</span></button>
   </div>
   <div class="pipe" aria-hidden="true"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
   <div class="col" data-step="3">
     <h2>Serving</h2>
     <button class="node" data-id="gate" data-p="trust"><b>Numbers check</b><span>numbers_gate</span></button>
-    <button class="node" data-id="postgres" data-p="security cost"><b>Postgres</b><span>screens.*, row-level security</span></button>
+    <button class="node" data-id="postgres" data-p="security cost bi"><b>Postgres</b><span>screens.*, row-level security</span></button>
     <button class="node" data-id="cortex" data-p="ai cost security"><b>Cortex</b><span>AI_COMPLETE</span></button>
   </div>
   <div class="pipe" aria-hidden="true"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
   <div class="col" data-step="4">
     <h2>Users</h2>
-    <button class="node" data-id="app" data-p="security"><b>Web app</b><span>React, FastAPI</span></button>
-    <button class="node" data-id="ask" data-p="ai trust security"><b>Questions: app and WhatsApp</b><span>run in the user’s scope</span></button>
-    <button class="node" data-id="agents" data-p="ai trust zeroops"><b>Agents</b><span>analyst, ops_agent</span></button>
+    <button class="node" data-id="app" data-p="security bi"><b>Web app</b><span>React, FastAPI</span></button>
+    <button class="node" data-id="ask" data-p="ai trust security bi"><b>Questions: app and WhatsApp</b><span>run in the user’s scope</span></button>
+    <button class="node" data-id="agents" data-p="ai trust zeroops bi"><b>Agents</b><span>analyst, ops_agent</span></button>
   </div>
 </div>
 
 <style>
-.panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
 .card{background:var(--panel);border-radius:12px;padding:20px 22px}
 .card h3{font-size:20px;line-height:1.25;margin:0 0 6px}
 .card .where{font-size:13px;color:var(--mute);margin:0 0 4px}
@@ -168,6 +169,44 @@ header p{margin:6px 0 0;color:var(--soft)}
 @keyframes lit{0%,5%{background:var(--accbg)}20%,100%{background:var(--node)}}
 @media (max-width:980px){.ai-grid{grid-template-columns:1fr}}
 </style>
+<section class="ai" aria-labelledby="bi-title">
+  <h2 id="bi-title">What the customer uses: screens, their own boards, and an analyst agent</h2>
+  <p>Owners and managers get ready-made screens, can build their own boards by asking questions, and get findings with suggested actions after every refresh.</p>
+  <div class="ai-grid">
+    <button class="agent" data-agent="boards">
+      <h3>Their own boards</h3>
+      <p>A customer builds a dashboard from questions in Arabic or English, with no SQL.</p>
+      <ol class="steps" style="--n:4">
+        <li style="--i:0"><b>Asks</b> a question in the app, e.g. sales by branch this month</li>
+        <li style="--i:1"><b>Pins</b> the answer to one of their boards</li>
+        <li style="--i:2"><b>Recalculates</b> each figure for the period and region picked in the app</li>
+        <li style="--i:3"><b>Shares</b> it: a colleague sees only their own branches’ figures</li>
+      </ol>
+    </button>
+    <button class="agent" data-agent="analyst">
+      <h3>Analyst agent</h3>
+      <p>Runs after every refresh, without being asked.</p>
+      <ol class="steps" style="--n:5">
+        <li style="--i:0"><b>Checks</b> each rule in <code>insights.yml</code> against the data</li>
+        <li style="--i:1"><b>Breaks down</b> a change by branch, product or channel to find its cause</li>
+        <li style="--i:2"><b>Links</b> findings that explain each other</li>
+        <li style="--i:3"><b>Writes</b> a short card with the figures and a suggested action</li>
+        <li style="--i:4"><b>Follows up:</b> reopens a card while it keeps firing, closes it when it stops</li>
+      </ol>
+    </button>
+    <button class="agent" data-agent="actions">
+      <h3>From finding to action</h3>
+      <p>A finding becomes a task for the person responsible for that branch.</p>
+      <ol class="steps" style="--n:4">
+        <li style="--i:0"><b>Creates</b> a task from a card, a screen or an answer</li>
+        <li style="--i:1"><b>Routes</b> it to whoever holds that duty in that branch</li>
+        <li style="--i:2"><b>Sends</b> it on WhatsApp; the reply comes back into the app</li>
+        <li style="--i:3"><b>Escalates</b> to the person above if there is no answer in time <em>(person)</em></li>
+      </ol>
+    </button>
+  </div>
+</section>
+
 <section class="ai" aria-labelledby="ai-title">
   <h2 id="ai-title">Where AI is used in operations</h2>
   <p>Claude runs inside Snowflake through Cortex. It suggests and explains. A person approves anything that changes data or code.</p>
@@ -233,6 +272,7 @@ const PILLARS={
   security:{t:"Access",l:["One Snowflake database per customer","Scope roles and a row access policy in Snowflake; row-level security in Postgres","Secrets Manager, key-pair sign-in for services, a web firewall at the load balancer"]},
   cost:{t:"Cost",l:["One X-Small warehouse with a monthly resource monitor","Incremental loads and builds; the app reads Postgres","Each query is tagged with its customer. Cortex Analyst was 23% of spend over 10 days, so it was replaced with our own query planner"]},
   ai:{t:"AI",l:["Cortex inside Snowflake","The model picks metrics; our code writes the SQL","LLM mapper and matcher at onboarding, reviewed by a person"]},
+  bi:{t:"Customer BI",l:["Ready-made screens for owners, area and branch managers","Their own boards built from questions, recalculated in each viewer’s scope","Findings with suggested actions, sent as WhatsApp tasks to the person responsible"]},
   zeroops:{t:"Operations",l:["Every run is recorded in Connect","The ops agent re-runs temporary failures and starts late pipelines","Everything else is assigned to a person, with the cause"]},
   delivery:{t:"Deployment",l:["Terraform for AWS and Snowflake account objects; DCM for databases, roles and policies","CI: lint, tests and a dbt build on Snowflake","Merges go to the UAT app; production is promoted by hand"]}
 };
@@ -241,6 +281,11 @@ const AGENTS={
   quality:{w:"Data quality",t:"Data quality issues",p:"Failures of type error stop the build; warnings go on. For a data problem on the customer’s side, the agent writes the message and it is sent as a WhatsApp task to the person responsible.",l:["The customer’s admin sees the share of checks that passed and the open issues","Fixes are made in the source system; the next run picks them up"]},
   mapper:{w:"Onboarding",t:"Mapper and matcher",p:"The mapper works from column names, counts and masked samples, never whole tables. Its proposal must compile and reconcile before it becomes a pull request.",l:["Matcher: exact code or name first, then the 5 closest records, then Claude chooses one or none with a confidence and a reason","High-confidence matches are accepted; the rest are listed for review","After approval the mapping is plain SQL in the daily run"]}
 };
+Object.assign(AGENTS,{
+  boards:{w:"Customer",t:"Their own boards",p:"An answer reaches a board only from the answer the app itself recorded, never from figures sent by the browser. Each figure is worked out again for whoever opens the board, in their own access scope, for the period and region set in the app.",l:["A colleague opening a shared board sees their own branches’ figures","Readings are kept until the next refresh, so opening a board again costs nothing","A figure whose query fails shows its last reading, marked as stale"]},
+  analyst:{w:"Customer",t:"Analyst agent",p:"It evaluates the rules in insights.yml on the semantic view, digs into what drives each finding, and writes a short card. Figures in a card are checked against the data.",l:["Morning brief on the first run of the day; monthly report in the first days of the month","Cards users mark as not useful are skipped","The branch plan screen gives each branch a verdict and recommendations"]},
+  actions:{w:"Customer",t:"From finding to action",p:"The task carries what the screen shows, read back with the user’s own access. It goes to the person with that duty in the branch, on WhatsApp.",l:["The person replies on WhatsApp and the reply is attached to the task","No answer by its time: it goes to the person above, and up the chain","A figure that hasn’t passed the numbers check is never put in a task"]}
+});
 const STEPS=[
   {w:"Step 1 of 5",t:"Sources",p:"Foodics for sales, Odoo for accounting and stock. Other systems use the same adapter format."},
   {w:"Step 2 of 5",t:"Ingestion on AWS",p:"Airflow runs each customer’s DAGs. Loads are incremental from the last saved position."},
