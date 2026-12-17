@@ -85,6 +85,27 @@ h1{font:700 clamp(28px,3.4vw,44px)/1.08 'Space Grotesk',Arial,sans-serif;margin:
 .progress div{height:100%;width:0;background:var(--mint)}
 .touring-on .progress{display:block}
 
+.ai{display:flex;flex-direction:column;gap:14px}
+.ai-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.ai-head h2{font:700 clamp(22px,2.4vw,30px)/1.15 'Space Grotesk',sans-serif;margin:0}
+.ai-head p{margin:0;color:var(--soft);font-size:15px;max-width:560px}
+.ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.agent{background:var(--panel);border-radius:18px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:box-shadow .3s,background .3s;border:0;text-align:left;color:var(--ink);font:inherit}
+.agent:hover,.agent.sel{background:#1C3A31;box-shadow:0 0 0 2px var(--mint) inset}
+.agent .tag{font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0}
+.agent h3{font:700 21px/1.2 'Space Grotesk',sans-serif;margin:0}
+.agent>p{margin:0;color:var(--soft);font-size:15px;line-height:1.5}
+.steps{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:s}
+.steps li{position:relative;padding:8px 12px 8px 40px;border-radius:10px;background:var(--node);font-size:14px;color:var(--soft);line-height:1.35;animation:lit calc(var(--n)*1.4s) infinite;animation-delay:calc(var(--i)*1.4s)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:8px;width:18px;height:18px;border-radius:50%;background:rgba(95,211,165,.18);color:var(--mint);font:700 11px/18px 'Space Grotesk',sans-serif;text-align:center}
+.steps li b{color:var(--ink);font-weight:600}
+.steps li.human{background:#3A2F1A}
+.steps li.human b{color:#F3D39B}
+@keyframes lit{0%,4%{background:var(--node2);box-shadow:0 0 0 1px var(--mint) inset}22%,100%{box-shadow:0 0 0 0 transparent}}
+.never{font-size:13px;color:var(--mute);margin:4px 0 0}
+@media (max-width:980px){
+  .ai-grid{grid-template-columns:1fr}
+}
 @media (max-width:980px){
   .board{grid-template-columns:1fr;gap:0;height:auto}
   .pipe{height:34px}
@@ -122,6 +143,7 @@ h1{font:700 clamp(28px,3.4vw,44px)/1.08 'Space Grotesk',Arial,sans-serif;margin:
   <button class="chip" data-pillar="cost">Cost</button>
   <button class="chip" data-pillar="ai">AI</button>
   <button class="chip" data-pillar="delivery">Delivery</button>
+  <button class="chip" data-pillar="zeroops">Zero-ops</button>
 </div>
 
 <div class="board" id="board">
@@ -129,14 +151,14 @@ h1{font:700 clamp(28px,3.4vw,44px)/1.08 'Space Grotesk',Arial,sans-serif;margin:
     <h2>Sources</h2>
     <button class="node" data-id="pos" data-p="security"><b>POS</b><span>Foodics</span></button>
     <button class="node" data-id="erp"><b>ERP</b><span>Odoo</span></button>
-    <button class="node" data-id="any" data-p="ai"><b>Any system</b><span>one adapter contract</span></button>
+    <button class="node" data-id="any" data-p="ai zeroops"><b>Any system</b><span>one adapter contract</span></button>
   </div>
   <div class="pipe" aria-hidden="true"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
   <div class="col" data-step="1">
     <h2>Ingest · AWS</h2>
-    <button class="node" data-id="airflow" data-p="delivery"><b>Apache Airflow</b><span>DAGs per customer</span></button>
+    <button class="node" data-id="airflow" data-p="delivery zeroops"><b>Apache Airflow</b><span>DAGs per customer</span></button>
     <button class="node" data-id="loads" data-p="cost"><b>Incremental loads</b><span>watermarks, dlt</span></button>
-    <button class="node" data-id="connect" data-p="trust delivery"><b>Connect</b><span>onboard, monitor</span></button>
+    <button class="node" data-id="connect" data-p="trust delivery zeroops"><b>Connect</b><span>onboard, monitor</span></button>
   </div>
   <div class="pipe" aria-hidden="true"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
   <div class="col" data-step="2">
@@ -158,7 +180,7 @@ h1{font:700 clamp(28px,3.4vw,44px)/1.08 'Space Grotesk',Arial,sans-serif;margin:
     <h2>Use</h2>
     <button class="node" data-id="app" data-p="security"><b>Web app</b><span>React, FastAPI</span></button>
     <button class="node" data-id="ask" data-p="ai trust security"><b>Ask &amp; WhatsApp</b><span>plain language</span></button>
-    <button class="node" data-id="agents" data-p="ai trust"><b>AI agents</b><span>analyst, operations</span></button>
+    <button class="node" data-id="agents" data-p="ai trust zeroops"><b>AI agents</b><span>analyst, operations</span></button>
   </div>
 </div>
 
@@ -171,10 +193,59 @@ h1{font:700 clamp(28px,3.4vw,44px)/1.08 'Space Grotesk',Arial,sans-serif;margin:
       <div class="fact"><b>1 DB</b><span>per customer in Snowflake</span></div>
       <div class="fact"><b>0</b><span>full reloads of large tables</span></div>
       <div class="fact"><b>X-Small</b><span>one warehouse, monitored</span></div>
+      <div class="fact"><b>1 SAR</b><span>sales gap that holds publishing</span></div>
+      <div class="fact"><b>15 min</b><span>operations agent cycle</span></div>
+      <div class="fact"><b>0</b><span>secrets or numbers the agents can change</span></div>
     </div>
     <div class="progress" id="progress"><div></div></div>
   </div>
 </div>
+
+<section class="ai" aria-labelledby="ai-title">
+  <div class="ai-head">
+    <h2 id="ai-title">AI that runs the platform, with a person in charge</h2>
+    <p>Claude runs inside Snowflake. It proposes, explains and fixes from a fixed list; anything that changes data or code waits for a person.</p>
+  </div>
+  <div class="ai-grid">
+    <button class="agent" data-agent="zeroops">
+      <p class="tag">Zero-ops</p>
+      <h3>An operations agent, every 15 minutes</h3>
+      <p>Each failed task opens an issue. The agent finds the cause and takes one safe action.</p>
+      <ol class="steps" style="--n:4">
+        <li style="--i:0"><b>Detect</b> a failed task, a late source or a test that failed</li>
+        <li style="--i:1"><b>Classify</b> the cause: transient, late data, credentials, customer data, code</li>
+        <li style="--i:2"><b>Act</b> on its own: re-run the task or start the pipeline</li>
+        <li class="human" style="--i:3"><b>Hand over</b> anything else to a person, with the reason</li>
+      </ol>
+      <p class="never">Never types a secret, deletes data, edits a number or merges code.</p>
+    </button>
+    <button class="agent" data-agent="quality">
+      <p class="tag">Data quality</p>
+      <h3>Problems reach the person who can fix them</h3>
+      <p>Tests find bad data; the agent explains the cause and writes the message.</p>
+      <ol class="steps" style="--n:4">
+        <li style="--i:0"><b>Test</b> every run; results and failing rows are kept</li>
+        <li style="--i:1"><b>Explain</b> the cause in plain words, e.g. a product without a recipe</li>
+        <li style="--i:2"><b>Route</b> it as a WhatsApp task to the customer’s ERP team</li>
+        <li class="human" style="--i:3"><b>Track</b> it on the customer’s data quality screen until fixed</li>
+      </ol>
+      <p class="never">The agent never edits a number: the source is fixed, then the data flows again.</p>
+    </button>
+    <button class="agent" data-agent="mapper">
+      <p class="tag">Mapper &amp; matcher</p>
+      <h3>A new system onboarded in days, not weeks</h3>
+      <p>Claude maps a new POS or ERP to the standard model, and links the same things across systems.</p>
+      <ol class="steps" style="--n:5">
+        <li style="--i:0"><b>Profile</b> the source tables; personal fields masked, never whole tables</li>
+        <li style="--i:1"><b>Propose</b> one SQL expression per standard field</li>
+        <li style="--i:2"><b>Check</b> it in Snowflake: compiles, unique keys, allowed values, totals reconcile</li>
+        <li style="--i:3"><b>Match</b> branches, products and accounts across POS and ERP, with confidence</li>
+        <li class="human" style="--i:4"><b>Approve</b>: a person reviews the pull request and the matches</li>
+      </ol>
+      <p class="never">Runs once at onboarding; the approved mapping is plain SQL in the daily pipeline.</p>
+    </button>
+  </div>
+</section>
 
 <div class="base">
   <i>AWS us-west-2</i><i>EC2 · load balancer · web firewall</i><i>Secrets Manager · Cognito</i><i>Snowflake &amp; Snowflake Postgres on AWS</i><i>Terraform · Snowflake DCM</i><i>GitHub Actions, self-hosted runner</i>
@@ -205,7 +276,13 @@ const PILLARS = {
   security:{t:"Security",p:"Isolation is enforced by the database, not by app code.",l:["One Snowflake database per customer","Scope roles and a row access policy; the same rules as Postgres row-level security","The API is not the table owner, so policies always apply"]},
   cost:{t:"Cost",p:"Measure first, then cut what the numbers point to.",l:["One X-Small warehouse, one cluster, 60-second auto-suspend","Monthly resource monitor: alerts at 75% and 90%, suspends at 100%","Cortex Analyst was 23% of spend over ten days: replaced with our own planner"]},
   ai:{t:"AI on governed data",p:"The model reads the question; our code produces the number.",l:["Cortex inside Snowflake, one metric catalog","Queries run under the person’s own row access","Agents act only from a fixed list of safe actions"]},
+  zeroops:{t:"Zero-ops",p:"The platform watches and repairs itself, inside clear limits.",l:["Airflow runs each customer’s pipelines; every run is recorded in Connect","The operations agent re-runs transient failures and starts late pipelines","Everything else is handed to a person, with the cause already explained"]},
   delivery:{t:"Delivery",p:"Everything is code, and every change goes through UAT.",l:["Terraform for AWS and Snowflake; DCM for databases, roles and policies","CI on a self-hosted runner: lint, tests, dbt build on Snowflake","A merge deploys to UAT; production moves on approval"]}
+};
+const AGENTS = {
+  zeroops:{s:"Zero-ops",t:"Operations agent",p:"Runs every 15 minutes across all customers. Each open issue gets a cause and one action from a fixed list.",l:["Transient errors (timeouts, 429, 5xx): re-runs the failed task, twice a day per issue at most","Late data: starts the pipeline once; optional source missing: marks it ignored","Credentials, customer data, numbers or code: explains and hands over to a person","Every step is logged, and the board shows what the AI fixed and what waits for you"]},
+  quality:{s:"Data quality",t:"AI-assisted data quality",p:"Tests come from the standard model’s contract; the agent turns failures into clear tasks.",l:["Errors stop the build; warnings are recorded and shown","The agent reads each issue’s cause and drafts the message for the customer","The customer’s admin sees the share of checks passed and the issues on their side","A numbers gate holds publishing when sales don’t match the source"]},
+  mapper:{s:"Mapper & matcher",t:"LLM mapper and matcher",p:"Onboarding a new POS or ERP without hand-writing adapters, and linking records across systems.",l:["Mapper: profile, pick tables, propose SQL per field, check in Snowflake, repair, open a pull request","Matcher: exact match first, then a shortlist of 5, then Claude picks one or none with confidence and a reason","High confidence is accepted; the rest go to review on the app’s master data screens","Nothing changes until a person approves"]}
 };
 const STEPS = [
   {t:"1 · Sources",p:"Point of sale and ERP, today Foodics and Odoo. Any new system plugs in through one adapter contract."},
@@ -226,7 +303,7 @@ function show(tag,title,text,list){
   detail.classList.remove('swap'); void detail.offsetWidth; detail.classList.add('swap');
 }
 function clearFilter(){board.classList.remove('filtering');nodes.forEach(n=>n.classList.remove('match'));document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));}
-function clearSel(){nodes.forEach(n=>n.classList.remove('sel'));}
+function clearSel(){document.querySelectorAll('.node.sel,.agent.sel').forEach(n=>n.classList.remove('sel'));}
 function intro(){show('How to read it','Click any box, or press “Walk through”','Data moves left to right: from the customer’s systems, through Airflow on AWS, into a medallion lakehouse in Snowflake, through a numbers gate, to the app and the AI.');}
 
 nodes.forEach(n=>n.addEventListener('click',()=>{
@@ -242,6 +319,12 @@ document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
   const p=PILLARS[c.dataset.pillar]; show('Highlight',p.t,p.p,p.l);
 }));
 
+const agents=[...document.querySelectorAll('.agent')];
+agents.forEach(a=>a.addEventListener('click',()=>{
+  endTour(); clearFilter(); clearSel(); agents.forEach(x=>x.classList.remove('sel')); a.classList.add('sel');
+  const d=AGENTS[a.dataset.agent]; show(d.s,d.t,d.p,d.l);
+  detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+}));
 function goStep(i){
   clearFilter(); clearSel();
   step=(i+STEPS.length)%STEPS.length;
