@@ -102,6 +102,7 @@ header p{margin:6px 0 0;color:var(--soft)}
     <button class="node" data-id="silver"><b>Silver</b><span>STD_ORDERS, STD_PRODUCTS</span></button>
     <button class="node" data-id="gold" data-p="security cost trust"><b>Gold</b><span>facts, dimensions, ML forecasts</span></button>
     <button class="node" data-id="semantic" data-p="trust ai bi"><b>Semantic</b><span>metrics.yml → views</span></button>
+    <button class="node" data-id="terms" data-p="trust ai bi"><b>Business terms</b><span>77 terms, AR + EN</span></button>
   </div>
   <div class="pipe" aria-hidden="true"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
   <div class="col" data-step="3">
@@ -260,6 +261,7 @@ const NODES={
   silver:{w:"Snowflake + dbt",t:"Silver",p:"One table per standard entity across all of a customer’s systems, with one naming convention. The conformed models join POS to ERP: branches, product links, recipes, prices."},
   gold:{w:"Snowflake + dbt",t:"Gold",p:"Facts and dimensions with a stated grain, plus forecasts trained with Snowflake ML.",l:["Large facts are incremental and rebuild only the periods that changed","A row access policy limits each role to its branches"]},
   semantic:{w:"Snowflake + dbt",t:"Semantic",p:"Each metric is defined once in metrics.yml. A script generates one semantic view per screen and one view for questions, so screens and answers use the same definition."},
+  terms:{w:"Snowflake + dbt",t:"Business terms",p:"An ontology of the business, kept with the metrics in metrics.yml and read by the screens, the question answering and the analyst. Each of the 77 terms has:",l:["Its name and meaning in Arabic and English, e.g. net sales: completed orders before VAT and after discounts, as the books record revenue","What it leaves out: VAT, cancelled orders, delivery-app commission, tips","Its source (POS, books, stock, rota…), the metric that answers for it and the target it is measured against","The words people use for it: “sales”, “revenue”, «المبيعات», «دخل الفرع»","Look-alikes that must never stand in for it: sales with VAT, gross sales, ERP sales","CI fails if a meaning is missing in either language or a word points to two terms"]},
   gate:{w:"Serving",t:"Numbers check",p:"After each build, the last 7 days of sales per branch are compared between Silver and Gold. A gap of 1 SAR or more stops publishing; the screens keep the previous figures and show why."},
   postgres:{w:"Serving",t:"Postgres",p:"After each refresh, every screen is computed at branch, region and company level and written to Postgres. The app reads only Postgres, so browsing never starts the warehouse. Row-level security separates customers and branches."},
   cortex:{w:"Serving",t:"Cortex",p:"Claude through Cortex AI_COMPLETE, inside Snowflake. It reads a question and picks metrics from the catalog; our code writes and runs the SQL."},
@@ -271,7 +273,7 @@ const PILLARS={
   trust:{t:"Data checks",l:["dbt tests: errors stop the build, warnings are recorded","Numbers check before publishing (1 SAR, last 7 days)","Bronze keeps every version, so any figure can be traced back"]},
   security:{t:"Access",l:["One Snowflake database per customer","Scope roles and a row access policy in Snowflake; row-level security in Postgres","Secrets Manager, key-pair sign-in for services, a web firewall at the load balancer"]},
   cost:{t:"Cost",l:["One X-Small warehouse with a monthly resource monitor","Incremental loads and builds; the app reads Postgres","Each query is tagged with its customer. Cortex Analyst was 23% of spend over 10 days, so it was replaced with our own query planner"]},
-  ai:{t:"AI",l:["Cortex inside Snowflake","The model picks metrics; our code writes the SQL","LLM mapper and matcher at onboarding, reviewed by a person"]},
+  ai:{t:"AI",l:["Cortex inside Snowflake","Business terms (an ontology in Arabic and English) tell the model which metric a word means and which look-alikes to avoid","The model picks metrics; our code writes the SQL","LLM mapper and matcher at onboarding, reviewed by a person"]},
   bi:{t:"Customer BI",l:["Ready-made screens for owners, area and branch managers","Their own boards built from questions, recalculated in each viewer’s scope","Findings with suggested actions, sent as WhatsApp tasks to the person responsible"]},
   zeroops:{t:"Operations",l:["Every run is recorded in Connect","The ops agent re-runs temporary failures and starts late pipelines","Everything else is assigned to a person, with the cause"]},
   delivery:{t:"Deployment",l:["Terraform for AWS and Snowflake account objects; DCM for databases, roles and policies","CI: lint, tests and a dbt build on Snowflake","Merges go to the UAT app; production is promoted by hand"]}
