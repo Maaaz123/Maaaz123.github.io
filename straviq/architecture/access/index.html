@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STRAVIQ access model · Maaz Majid</title>
+<meta name="claude:search" content="An interactive page on how STRAVIQ enforces data access: one definition per user, applied by Postgres row-level security for screens and by Snowflake scope roles and a row access policy for questions. Pick a sample person to see their settings, their Snowflake role and which branches they can see, and step through the request flow.">
+<meta name="description" content="How STRAVIQ enforces access per customer and branch in Postgres and Snowflake.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#F3F3EF;--panel:#FFFFFF;--node:#ECEEE9;--node2:#E1E6DF;--ink:#16201D;--soft:#4E5B56;--mute:#7A8580;--acc:#1F6B4F;--accbg:#DCEBE3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'IBM Plex Sans',Arial,sans-serif}
+code{font-family:'IBM Plex Mono',Consolas,monospace;font-size:.86em}
+.wrap{width:min(1360px,100%);margin:0 auto;padding:28px 28px 32px;display:flex;flex-direction:column;gap:18px}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+header h1{font-size:clamp(26px,3vw,38px);line-height:1.1;font-weight:700;margin:0}
+header p{margin:6px 0 0;color:var(--soft);max-width:820px}
+.back{font-size:15px;text-decoration:none}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn,.chip{font:500 14px 'IBM Plex Sans',sans-serif;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;background:var(--panel);color:var(--ink);transition:background .2s,color .2s}
+.btn:hover,.chip:hover{background:var(--node2)}
+.btn.primary{background:var(--acc);color:#fff}
+.chip.on{background:var(--acc);color:#fff}
+.btn:focus-visible,.chip:focus-visible,.node:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.label{color:var(--mute);font-size:14px;margin-left:8px}
+</style>
+<div class="top">
+  <header>
+    <h1>Access model</h1>
+    <p>Who can see what is defined once per user and enforced inside the databases: Postgres for screens and boards, Snowflake for questions. The API never filters rows itself.</p>
+  </header>
+  <a class="back" href="../">← Platform architecture</a>
+</div>
+<div class="controls" role="toolbar" aria-label="Controls">
+  <button class="btn primary" id="play">Step through a request</button>
+  <button class="btn" id="prev" aria-label="Previous step">←</button>
+  <button class="btn" id="next" aria-label="Next step">→</button>
+  <span class="label">Sample person:</span>
+  <button class="chip on" data-who="owner">Owner</button>
+  <button class="chip" data-who="area">Area manager</button>
+  <button class="chip" data-who="branch">Branch manager</button>
+  <button class="chip" data-who="super">Supervisor of 2 branches</button>
+</div>
+
+<style>
+.flow{display:grid;grid-template-columns:1fr 40px 1.1fr 40px 1.5fr;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:var(--panel);transition:box-shadow .3s,opacity .3s;animation:rise .6s ease-out both}
+.col:nth-child(3){animation-delay:.12s}.col:nth-child(5){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.col h2{font-size:15px;font-weight:600;margin:2px 4px 4px;color:var(--soft)}
+.node{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;background:var(--node);border:0;border-radius:8px;padding:10px 12px;color:var(--ink);cursor:pointer;font:inherit;transition:background .2s,box-shadow .2s,opacity .3s}
+.node:hover{background:var(--node2)}
+.node b{font-size:15px;font-weight:600;line-height:1.25}
+.node span{font-family:'IBM Plex Mono',Consolas,monospace;font-size:12px;color:var(--soft);line-height:1.35}
+.node.lit,.node.sel{background:var(--accbg);box-shadow:0 0 0 2px var(--acc)}
+.flow.touring .node:not(.lit){opacity:.45}
+.paths{display:grid;grid-template-rows:1fr 1fr;gap:8px}
+.path{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:stretch}
+.path .tag{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:600;color:var(--mute);text-align:center;padding:4px 0}
+.pipe{position:relative;overflow:hidden}
+.pipe::before{content:"";position:absolute;left:4px;right:8px;top:50%;height:2px;background:#C5CEC9}
+.pipe::after{content:"";position:absolute;right:2px;top:50%;margin-top:-5px;border-left:8px solid #9FB0A8;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.dot{position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-2px;border-radius:50%;background:var(--acc);animation:flow 2.6s linear infinite;opacity:0}
+.dot:nth-child(2){animation-delay:.87s}.dot:nth-child(3){animation-delay:1.74s}
+@keyframes flow{10%,85%{opacity:1}100%{transform:translateX(30px);opacity:0}}
+@media (max-width:980px){
+  .flow{grid-template-columns:1fr}
+  .pipe{height:30px}
+  .pipe::before{left:50%;right:auto;top:3px;bottom:8px;width:2px;height:auto}
+  .pipe::after{right:auto;left:50%;top:auto;bottom:0;margin:0 0 0 -5px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid #9FB0A8;border-bottom:0}
+  .dot{left:50%;top:0;margin:0 0 0 -3px;animation-name:flowv}
+  @keyframes flowv{10%,85%{opacity:1}100%{transform:translateY(22px);opacity:0}}
+  .path{grid-template-columns:1fr}
+  .path .tag{writing-mode:horizontal-tb;transform:none;text-align:left}
+}
+</style>
+<div class="flow" id="flow">
+  <div class="col">
+    <h2>1 · Who is asking</h2>
+    <button class="node" data-id="signin"><b>Sign-in</b><span>Amazon Cognito token</span></button>
+    <button class="node" data-id="user"><b>User record</b><span>tenant, role, branch_ids, region_codes</span></button>
+    <button class="node" data-id="accessyml"><b>Screens and actions per role</b><span>api/app/access.yml</span></button>
+  </div>
+  <div class="pipe" aria-hidden="true"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+  <div class="col">
+    <h2>2 · API sets the scope</h2>
+    <button class="node" data-id="setlocal"><b>Postgres session</b><span>SET LOCAL app.tenant, app.branch_ids…</span></button>
+    <button class="node" data-id="scoperole"><b>Snowflake session</b><span>scope role for this person</span></button>
+    <button class="node" data-id="notowner"><b>API role is not the owner</b><span>member of app_api</span></button>
+  </div>
+  <div class="pipe" aria-hidden="true"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+  <div class="col">
+    <h2>3 · Database filters the rows</h2>
+    <div class="paths">
+      <div class="path">
+        <span class="tag">Screens, boards, tasks</span>
+        <button class="node" data-id="tenantpolicy"><b>Tenant policy</b><span>restrictive, every table</span></button>
+        <button class="node" data-id="rls"><b>Branch and region rules</b><span>app.can_see_branch / can_see_scope</span></button>
+      </div>
+      <div class="path">
+        <span class="tag">Questions, WhatsApp</span>
+        <button class="node" data-id="rap"><b>Row access policy</b><span>SECURITY.BRANCH_SCOPE</span></button>
+        <button class="node" data-id="scopemap"><b>Scope map</b><span>SECURITY.SCOPE_MAP role → branch</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--panel);border-radius:12px;padding:20px 22px}
+.card h3{font-size:20px;line-height:1.25;margin:0 0 6px}
+.card .where{font-size:13px;color:var(--mute);margin:0 0 4px}
+.card p{margin:0;color:var(--soft)}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.card li+li{margin-top:4px}
+.swap{animation:swap .3s ease-out}
+@keyframes swap{from{opacity:0;transform:translateY(4px)}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 14px;font-size:14px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;font-family:'IBM Plex Mono',Consolas,monospace;font-size:13px;color:var(--ink);word-break:break-word}
+.regions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.region p{margin:0 0 6px;font-size:13px;color:var(--mute)}
+.br{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.br div{border-radius:6px;padding:8px 6px;font-size:13px;text-align:center;background:var(--node);color:var(--mute);transition:background .35s,color .35s,transform .35s}
+.br div.yes{background:var(--acc);color:#fff;transform:scale(1.03)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media (max-width:980px){.panel{grid-template-columns:1fr}}
+</style>
+<div class="panel">
+  <div class="card" id="detail" aria-live="polite"></div>
+  <div class="card">
+    <h3 id="who-title">Owner</h3>
+    <dl class="kv" id="who-kv"></dl>
+    <div class="regions" id="grid"></div>
+    <p class="note">Sample company with two regions and six branches, for illustration. Green: rows this person gets back.</p>
+  </div>
+</div>
+
+<style>
+.rules h2{font-size:22px;margin:10px 0 10px}
+.rules-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rule{background:var(--panel);border-radius:12px;padding:18px}
+.rule h3{font-size:17px;margin:0 0 6px}
+.rule p{margin:0;color:var(--soft);font-size:15px}
+@media (max-width:980px){.rules-grid{grid-template-columns:1fr}}
+</style>
+<section class="rules" aria-labelledby="rules-title">
+  <h2 id="rules-title">Design rules</h2>
+  <div class="rules-grid">
+    <div class="rule"><h3>Defined once</h3><p>A person’s branches and regions live in one user record. Postgres settings and the Snowflake role are both derived from it on every request.</p></div>
+    <div class="rule"><h3>Enforced by the database</h3><p>Row-level security in Postgres and a row access policy in Snowflake. The API has no filter of its own to forget.</p></div>
+    <div class="rule"><h3>Fails closed</h3><p>The Snowflake policy reads the exact current role, not inherited ones. An admin role sees no rows, so a mistake returns nothing rather than too much.</p></div>
+    <div class="rule"><h3>Customer from the sign-in</h3><p>The tenant comes from the signed-in username, never from a header, a URL or the request body.</p></div>
+    <div class="rule"><h3>Same scope everywhere</h3><p>A shared board, a task created from a screen and an AI answer are all recalculated or read back in the viewer’s own scope.</p></div>
+    <div class="rule"><h3>Provisioned as code</h3><p>Scope roles, the scope map and the policy are created by the Snowflake DCM project and the provisioner; the dbt builder can attach the policy but not change it.</p></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+{
+const NODES={
+  signin:{w:"Who is asking",t:"Sign-in",p:"The API reads the username from a verified Amazon Cognito token. Nothing in the request can name another user or customer."},
+  user:{w:"Who is asking",t:"User record",p:"One row per person in the app database: their customer, role, and the branches and regions they may see. A supervisor can hold any set of branches."},
+  accessyml:{w:"Who is asking",t:"Screens and actions per role",p:"Which screens a role opens and which actions it may take (for example sending a task) are listed in one file, api/app/access.yml, and checked by the API before any query."},
+  setlocal:{w:"API sets the scope",t:"Postgres session",p:"Each request runs in one transaction that first sets app.tenant, app.user_id, app.branch_ids and app.region_codes with set_config(…, true), so they last only for that transaction.",l:["Owners get ALL; others get their exact branch and region list","Pooled connections never carry one user’s scope into the next request"]},
+  scoperole:{w:"API sets the scope",t:"Snowflake session",p:"For a question, the API opens a Snowflake session as the service user in this person’s scope role:",l:["All branches: <DB>_SCOPE_ALL","One region: <DB>_SCOPE_R_<region>","One branch: <DB>_SCOPE_B_<branch>","Any other set: <DB>_SCOPE_GROUP, with exactly those branches’ roles as secondary roles"]},
+  notowner:{w:"API sets the scope",t:"API role is not the owner",p:"The API signs in to Postgres as a member of app_api, which does not own the tables. Row-level security therefore always applies to it; there is no bypass path in the application."},
+  tenantpolicy:{w:"Postgres",t:"Tenant policy",p:"Every table carries the customer id and a restrictive policy: a transaction sees only rows of the customer in app.tenant. Restrictive means it is combined with AND, so no other policy can widen it."},
+  rls:{w:"Postgres",t:"Branch and region rules",p:"Within the customer, app.can_see_branch and app.can_see_scope compare each row’s branch or region with the session’s lists. Screens are published at branch, region and company level, so each person reads the level that is theirs."},
+  rap:{w:"Snowflake",t:"Row access policy",p:"SECURITY.BRANCH_SCOPE is attached by dbt to every Gold and insights table that has a BRANCH_ID. It passes a row when:",l:["the current role is the builder, the agent or SCOPE_ALL, or","the scope map lists the current role for that branch, or","the role is SCOPE_GROUP and that branch’s role is one of the session’s secondary roles"]},
+  scopemap:{w:"Snowflake",t:"Scope map",p:"SECURITY.SCOPE_MAP lists which branches each scope role covers. The provisioner keeps it in step with the customer’s branches; dbt can read it but not change it."}
+};
+const STEPS=[
+  {ids:["signin"],w:"Request · 1 of 5",t:"The user signs in",p:"The API verifies the Cognito token and takes the username from it."},
+  {ids:["user","accessyml"],w:"Request · 2 of 5",t:"The API loads the user",p:"Customer, role, branches and regions from the user record; the role’s allowed screens and actions from access.yml."},
+  {ids:["setlocal","notowner"],w:"Request · 3 of 5",t:"Screens: Postgres scope",p:"One transaction, scope set with SET LOCAL, queried as a role that does not own the tables."},
+  {ids:["tenantpolicy","rls"],w:"Request · 4 of 5",t:"Postgres filters",p:"The tenant policy keeps other customers out; the branch and region rules keep other branches out."},
+  {ids:["scoperole","rap","scopemap"],w:"Request · 5 of 5",t:"Questions: Snowflake scope",p:"The question runs in the person’s scope role; the row access policy checks it against the scope map on every Gold table."}
+];
+const BRANCHES={"Riyadh":["Olaya","Malqa","Yasmin"],"Jeddah":["Rawdah","Corniche","Safa"]};
+const WHO={
+  owner:{t:"Owner",see:["Olaya","Malqa","Yasmin","Rawdah","Corniche","Safa"],pg:["ALL","ALL"],sf:"DEMO_SCOPE_ALL",sec:"none"},
+  area:{t:"Area manager, Riyadh",see:["Olaya","Malqa","Yasmin"],pg:["olaya,malqa,yasmin","riyadh"],sf:"DEMO_SCOPE_R_RIYADH",sec:"none"},
+  branch:{t:"Branch manager, Olaya",see:["Olaya"],pg:["olaya",""],sf:"DEMO_SCOPE_B_OLAYA",sec:"none"},
+  super:{t:"Supervisor of Malqa and Corniche",see:["Malqa","Corniche"],pg:["malqa,corniche",""],sf:"DEMO_SCOPE_GROUP",sec:"DEMO_SCOPE_B_MALQA, DEMO_SCOPE_B_CORNICHE"}
+};
+const flow=document.getElementById('flow'),detail=document.getElementById('detail'),nodes=[...flow.querySelectorAll('.node')];
+const play=document.getElementById('play');
+let step=-1,timer=null;
+const show=(w,t,p,l)=>{detail.innerHTML=`<p class="where">${w}</p><h3>${t}</h3><p>${p}</p>`+(l?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:'');detail.classList.remove('swap');void detail.offsetWidth;detail.classList.add('swap');};
+const clear=()=>nodes.forEach(n=>n.classList.remove('lit','sel'));
+const stop=()=>{if(timer){clearInterval(timer);timer=null;}play.textContent='Step through a request';};
+const end=()=>{stop();step=-1;flow.classList.remove('touring');clear();};
+const go=i=>{step=(i+STEPS.length)%STEPS.length;const s=STEPS[step];clear();flow.classList.add('touring');nodes.forEach(n=>{if(s.ids.includes(n.dataset.id))n.classList.add('lit');});show(s.w,s.t,s.p);};
+nodes.forEach(n=>n.addEventListener('click',()=>{end();n.classList.add('sel');const d=NODES[n.dataset.id];show(d.w,d.t,d.p,d.l);}));
+play.addEventListener('click',()=>{if(timer){stop();return;}play.textContent='Pause';go(step<0?0:step);timer=setInterval(()=>go(step+1),5000);});
+document.getElementById('next').addEventListener('click',()=>{stop();go(step+1);});
+document.getElementById('prev').addEventListener('click',()=>{stop();go(step<0?STEPS.length-1:step-1);});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(step+1);}else if(e.key==='ArrowLeft'){stop();go(step<0?STEPS.length-1:step-1);}else if(e.key==='Escape'){end();intro();}});
+const grid=document.getElementById('grid'),kv=document.getElementById('who-kv'),whoTitle=document.getElementById('who-title');
+const pick=k=>{
+  const w=WHO[k];whoTitle.textContent=w.t;
+  kv.innerHTML=`<dt>app.branch_ids</dt><dd>${w.pg[0]||'—'}</dd><dt>app.region_codes</dt><dd>${w.pg[1]||'—'}</dd><dt>Snowflake role</dt><dd>${w.sf}</dd><dt>Secondary roles</dt><dd>${w.sec}</dd>`;
+  grid.innerHTML=Object.entries(BRANCHES).map(([r,bs])=>`<div class="region"><p>${r}</p><div class="br">${bs.map(b=>`<div class="${w.see.includes(b)?'yes':''}">${b}</div>`).join('')}</div></div>`).join('');
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.who===k));
+};
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>pick(c.dataset.who)));
+const intro=()=>show('How to read this','From sign-in to filtered rows','Click a box for details, step through a request, or pick a sample person to see their settings and which branches they get back.');
+intro();pick('owner');
+}
+</script>
+</body>
+</html>
