@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STRAVIQ · Data platform architecture · Maaz Majid</title>
+<meta name="claude:search" content="An interactive architecture diagram of the STRAVIQ data platform: sources, ingestion on AWS with Airflow, a Snowflake medallion lakehouse built with dbt, a serving layer and AI. Click a box for details, play a guided walk-through, or highlight trust, security, cost, AI and delivery. Dark green board with animated data flow.">
+<meta name="description" content="STRAVIQ: Snowflake on AWS, orchestrated by Airflow, transformed with dbt. A governed medallion lakehouse that serves apps and AI.">
+<meta property="og:title" content="STRAVIQ · Data platform architecture">
+<meta property="og:description" content="Snowflake on AWS, Airflow, dbt, a medallion lakehouse, and AI on governed data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#0E1C18; --panel:#152A24; --node:#1B352D; --node2:#22443A;
+  --ink:#F3F5F0; --soft:#B7CBC3; --mute:#7F978E;
+  --mint:#5FD3A5; --amber:#E0A84A; --line:rgba(95,211,165,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',Arial,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:min(1400px,100%);margin:0 auto;padding:28px 28px 24px;flex:1;display:flex;flex-direction:column;gap:18px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.eyebrow{font:600 13px/1 'Space Grotesk',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin:0 0 10px}
+h1{font:700 clamp(28px,3.4vw,44px)/1.08 'Space Grotesk',Arial,sans-serif;margin:0}
+.by{color:var(--soft);font-size:15px;margin:10px 0 0}
+.by b{color:var(--ink);font-weight:600}
+
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:600 14px 'Inter',sans-serif;color:var(--ink);background:var(--panel);border:0;border-radius:999px;padding:10px 18px;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.btn:hover{background:var(--node2)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--mint);color:#0E1C18}
+.btn.primary:hover{background:#7FE0B9}
+.chip{font:600 13px 'Inter',sans-serif;color:var(--soft);background:transparent;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;background:rgba(255,255,255,.04);transition:all .2s}
+.chip:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+.chip.on{color:#0E1C18;background:var(--mint)}
+.sep{width:1px;height:24px;background:rgba(255,255,255,.12);margin:0 4px}
+
+.board{display:grid;grid-template-columns:1fr 46px 1fr 46px 1.3fr 46px 1fr 46px 1fr;align-items:stretch;gap:0}
+.col{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;background:var(--panel);transition:background .4s,box-shadow .4s,opacity .4s;opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.col:nth-child(1){animation-delay:.05s}.col:nth-child(3){animation-delay:.2s}.col:nth-child(5){animation-delay:.35s}.col:nth-child(7){animation-delay:.5s}.col:nth-child(9){animation-delay:.65s}
+@keyframes rise{to{opacity:1;transform:none}}
+.col h2{font:700 13px/1 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:4px 4px 6px}
+.col.lit{background:#1C3A31;box-shadow:0 0 0 2px var(--mint) inset}
+.board.touring .col:not(.lit){opacity:.45}
+
+.node{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:left;background:var(--node);border:0;border-radius:12px;padding:10px 14px;color:var(--ink);cursor:pointer;font:inherit;transition:background .2s,transform .2s,box-shadow .25s,opacity .3s;position:relative}
+.node:hover{background:var(--node2);transform:translateY(-2px)}
+.node:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.node b{font:600 16px/1.2 'Space Grotesk',sans-serif}
+.node span{font-size:13px;color:var(--soft);line-height:1.3}
+.node.gold{background:#3A2F1A}
+.node.gold b{color:#F3D39B}
+.node.key{background:#23473D}
+.node.sel{box-shadow:0 0 0 2px var(--mint) inset;background:var(--node2)}
+.board.filtering .node{opacity:.28}
+.board.filtering .node.match{opacity:1;box-shadow:0 0 0 2px var(--mint) inset;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 2px var(--mint) inset,0 0 18px rgba(95,211,165,.35)}}
+
+.pipe{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pipe::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:2px;background:var(--line);transform:translateY(-50%)}
+.pipe::after{content:"";position:absolute;right:4px;top:50%;width:0;height:0;border-left:9px solid var(--mint);border-top:6px solid transparent;border-bottom:6px solid transparent;transform:translateY(-50%)}
+.dot{position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:flow 2.4s linear infinite;opacity:0}
+.dot:nth-child(2){animation-delay:.8s}.dot:nth-child(3){animation-delay:1.6s}
+@keyframes flow{0%{transform:translateX(2px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(36px);opacity:0}}
+.pipe.fast .dot{animation-duration:.9s}
+
+.panel{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.card{background:var(--panel);border-radius:18px;padding:22px 24px;min-height:150px}
+.card h3{font:700 22px/1.2 'Space Grotesk',sans-serif;margin:0 0 8px}
+.card .tag{font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 8px}
+.card p{margin:0;color:var(--soft);font-size:16px;line-height:1.55}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:15px;line-height:1.6}
+.swap{animation:swap .35s ease-out}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.fact{background:var(--node);border-radius:12px;padding:12px}
+.fact b{display:block;font:700 22px 'Space Grotesk',sans-serif;color:var(--mint)}
+.fact span{font-size:13px;color:var(--soft);line-height:1.35}
+
+.base{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:13px}
+.base i{font-style:normal;background:rgba(255,255,255,.04);padding:6px 10px;border-radius:999px;color:var(--soft)}
+.progress{height:3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:14px;display:none}
+.progress div{height:100%;width:0;background:var(--mint)}
+.touring-on .progress{display:block}
+
+@media (max-width:980px){
+  .board{grid-template-columns:1fr;gap:0;height:auto}
+  .pipe{height:34px}
+  .pipe::before{left:50%;right:auto;top:4px;bottom:4px;width:2px;height:auto;transform:none}
+  .pipe::after{right:auto;left:50%;top:auto;bottom:2px;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--mint);border-bottom:0}
+  .dot{left:50%;top:0;margin-left:-3.5px;margin-top:0;animation-name:flowv}
+  @keyframes flowv{0%{transform:translateY(2px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+  .panel{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .col{opacity:1;transform:none}
+  .dot{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <p class="eyebrow">Data &amp; AI platform · architecture</p>
+    <h1>STRAVIQ: from source systems to trusted numbers</h1>
+    <p class="by"><b>Maaz Majid</b> · Data Architect · designed and built end to end</p>
+  </div>
+  </header>
+
+<div class="controls" role="toolbar" aria-label="Controls">
+  <button class="btn primary" id="play">▶ Walk through</button>
+  <button class="btn" id="prev" aria-label="Previous step">←</button>
+  <button class="btn" id="next" aria-label="Next step">→</button>
+  <span class="sep"></span>
+  <span style="color:var(--mute);font-size:13px">Highlight:</span>
+  <button class="chip" data-pillar="trust">Trust</button>
+  <button class="chip" data-pillar="security">Security</button>
+  <button class="chip" data-pillar="cost">Cost</button>
+  <button class="chip" data-pillar="ai">AI</button>
+  <button class="chip" data-pillar="delivery">Delivery</button>
+</div>
+
+<div class="board" id="board">
+  <div class="col" data-step="0">
+    <h2>Sources</h2>
+    <button class="node" data-id="pos" data-p="security"><b>POS</b><span>Foodics</span></button>
+    <button class="node" data-id="erp"><b>ERP</b><span>Odoo</span></button>
+    <button class="node" data-id="any" data-p="ai"><b>Any system</b><span>one adapter contract</span></button>
+  </div>
+  <div class="pipe" aria-hidden="true"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+  <div class="col" data-step="1">
+    <h2>Ingest · AWS</h2>
+    <button class="node" data-id="airflow" data-p="delivery"><b>Apache Airflow</b><span>DAGs per customer</span></button>
+    <button class="node" data-id="loads" data-p="cost"><b>Incremental loads</b><span>watermarks, dlt</span></button>
+    <button class="node" data-id="connect" data-p="trust delivery"><b>Connect</b><span>onboard, monitor</span></button>
+  </div>
+  <div class="pipe" aria-hidden="true"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+  <div class="col" data-step="2">
+    <h2>Snowflake · dbt</h2>
+    <button class="node" data-id="bronze" data-p="trust delivery"><b>BRONZE</b><span>raw, every version</span></button>
+    <button class="node" data-id="silver"><b>SILVER</b><span>one standard model</span></button>
+    <button class="node" data-id="gold" data-p="security cost trust"><b>GOLD</b><span>star schema, Snowflake ML</span></button>
+    <button class="node key" data-id="semantic" data-p="trust ai"><b>SEMANTIC</b><span>every metric defined once</span></button>
+  </div>
+  <div class="pipe" aria-hidden="true"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+  <div class="col" data-step="3">
+    <h2>Serve</h2>
+    <button class="node gold" data-id="gate" data-p="trust"><b>Numbers gate</b><span>reconciled to the POS</span></button>
+    <button class="node" data-id="postgres" data-p="security cost"><b>Postgres</b><span>row-level security</span></button>
+    <button class="node" data-id="cortex" data-p="ai cost security"><b>Cortex AI</b><span>inside Snowflake</span></button>
+  </div>
+  <div class="pipe" aria-hidden="true"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+  <div class="col" data-step="4">
+    <h2>Use</h2>
+    <button class="node" data-id="app" data-p="security"><b>Web app</b><span>React, FastAPI</span></button>
+    <button class="node" data-id="ask" data-p="ai trust security"><b>Ask &amp; WhatsApp</b><span>plain language</span></button>
+    <button class="node" data-id="agents" data-p="ai trust"><b>AI agents</b><span>analyst, operations</span></button>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="card" id="detail" aria-live="polite"></div>
+  <div class="card">
+    <p class="tag">At a glance</p>
+    <h3>Built to be correct, isolated and cheap</h3>
+    <div class="facts">
+      <div class="fact"><b>1 DB</b><span>per customer in Snowflake</span></div>
+      <div class="fact"><b>0</b><span>full reloads of large tables</span></div>
+      <div class="fact"><b>X-Small</b><span>one warehouse, monitored</span></div>
+    </div>
+    <div class="progress" id="progress"><div></div></div>
+  </div>
+</div>
+
+<div class="base">
+  <i>AWS us-west-2</i><i>EC2 · load balancer · web firewall</i><i>Secrets Manager · Cognito</i><i>Snowflake &amp; Snowflake Postgres on AWS</i><i>Terraform · Snowflake DCM</i><i>GitHub Actions, self-hosted runner</i>
+</div>
+</div>
+
+<script>
+const NODES = {
+  pos:{t:"POS · Foodics",s:"Sources",p:"Orders, payments, products and branches, read from the POS API.",l:["Read incrementally by last-modified time","Read-only access, keys kept in Secrets Manager"]},
+  erp:{t:"ERP · Odoo",s:"Sources",p:"Accounting, stock, purchases and recipes from the ERP.",l:["Keyset paging by write date and id: nothing missed in the same second","Each customer’s field names set in Connect, not in code"]},
+  any:{t:"Any POS or ERP",s:"Sources",p:"A new system joins through one adapter contract per system type.",l:["An LLM proposes the field mapping; a person approves it","The standard model stays the same for every system"]},
+  airflow:{t:"Apache Airflow",s:"Ingest · AWS",p:"Runs one set of DAGs per customer, generated from a registry.",l:["A new customer gets its pipelines within a minute, no deploy","First read backfills once, then the daily schedule turns itself on"]},
+  loads:{t:"Incremental loads",s:"Ingest · AWS",p:"Each source keeps a watermark in Snowflake, so only changes are pulled.",l:["History is never pulled twice","Loaders and dlt land data into BRONZE"]},
+  connect:{t:"STRAVIQ Connect",s:"Ingest · AWS",p:"The internal console: customers, connections, mapping and run monitoring.",l:["Every run: status per step, rows per layer, freshness, issues","An operations agent triages issues with a fixed list of safe actions"]},
+  bronze:{t:"BRONZE",s:"Snowflake",p:"An exact copy of every source row and every version.",l:["Tables defined as code with Snowflake DCM projects","Any number can be rebuilt and audited from here"]},
+  silver:{t:"SILVER",s:"Snowflake · dbt",p:"One standard entity per table, across every system the customer uses.",l:["One naming standard for ids, times, dates and amounts","POS joined to ERP: branches, products, recipes, prices"]},
+  gold:{t:"GOLD",s:"Snowflake · dbt",p:"A star schema with declared grains, plus forecasts trained with Snowflake ML.",l:["Large facts rebuild only the periods that changed","Row access policy: each person sees only their branches"]},
+  semantic:{t:"SEMANTIC",s:"Snowflake · dbt",p:"Every metric is defined once in a catalog; views are generated from it.",l:["One semantic view per screen, one for AI","The app and the AI read the same definition"]},
+  gate:{t:"Numbers gate",s:"Serve",p:"After each build, sales per branch and day are compared between the source and GOLD.",l:["One riyal apart holds the publish","Screens keep the last good numbers and say why"]},
+  postgres:{t:"Postgres serving layer",s:"Serve",p:"Screens are computed after each refresh and written to Postgres.",l:["The app never wakes the warehouse","Row-level security keeps every customer and branch apart"]},
+  cortex:{t:"Cortex AI",s:"Serve",p:"Claude runs inside Snowflake through Cortex, so data never leaves it.",l:["The model maps questions to catalog metrics; it never writes SQL","Our code builds the query in the person’s own access scope"]},
+  app:{t:"Web app",s:"Use",p:"React and FastAPI, in Arabic and English, for owners, area and branch managers.",l:["Identity comes from the sign-in, never from the request","Each role sees its own screens and actions"]},
+  ask:{t:"Ask STRAVIQ & WhatsApp",s:"Use",p:"Questions in plain language, answered from the customer’s own data.",l:["Every number in an answer must exist in the result rows","No figure while the latest build hasn’t passed the numbers check"]},
+  agents:{t:"AI agents",s:"Use",p:"An analyst agent and an operations agent work on their own.",l:["Analyst: finds what changed, digs into why, writes short cards","Operations: re-runs failed tasks; anything else goes to a person"]}
+};
+const PILLARS = {
+  trust:{t:"Trust",p:"A wrong number is worse than no number.",l:["dbt tests: an error stops the build","Numbers gate reconciles sales to the POS before publishing","The AI says “no figure” until the numbers pass"]},
+  security:{t:"Security",p:"Isolation is enforced by the database, not by app code.",l:["One Snowflake database per customer","Scope roles and a row access policy; the same rules as Postgres row-level security","The API is not the table owner, so policies always apply"]},
+  cost:{t:"Cost",p:"Measure first, then cut what the numbers point to.",l:["One X-Small warehouse, one cluster, 60-second auto-suspend","Monthly resource monitor: alerts at 75% and 90%, suspends at 100%","Cortex Analyst was 23% of spend over ten days: replaced with our own planner"]},
+  ai:{t:"AI on governed data",p:"The model reads the question; our code produces the number.",l:["Cortex inside Snowflake, one metric catalog","Queries run under the person’s own row access","Agents act only from a fixed list of safe actions"]},
+  delivery:{t:"Delivery",p:"Everything is code, and every change goes through UAT.",l:["Terraform for AWS and Snowflake; DCM for databases, roles and policies","CI on a self-hosted runner: lint, tests, dbt build on Snowflake","A merge deploys to UAT; production moves on approval"]}
+};
+const STEPS = [
+  {t:"1 · Sources",p:"Point of sale and ERP, today Foodics and Odoo. Any new system plugs in through one adapter contract."},
+  {t:"2 · Ingest on AWS",p:"Airflow runs one set of pipelines per customer. Loads are incremental with watermarks, so history is never pulled twice."},
+  {t:"3 · Snowflake and dbt",p:"A medallion lakehouse, one database per customer: BRONZE keeps every version, SILVER is one standard model, GOLD is a star schema, SEMANTIC defines every metric once."},
+  {t:"4 · Serve",p:"A numbers gate reconciles sales to the POS before anything is published. The app reads Postgres with row-level security; AI runs on Cortex inside Snowflake."},
+  {t:"5 · Use",p:"The web app in Arabic and English, questions in the app and on WhatsApp, and two agents that work on their own."}
+];
+
+const board=document.getElementById('board'), detail=document.getElementById('detail');
+const cols=[...board.querySelectorAll('.col')], pipes=[...board.querySelectorAll('.pipe')];
+const nodes=[...board.querySelectorAll('.node')];
+let step=-1, timer=null;
+const prog=document.querySelector('#progress div');
+
+function show(tag,title,text,list){
+  detail.innerHTML=`<p class="tag">${tag}</p><h3>${title}</h3><p>${text}</p>`+(list?`<ul>${list.map(x=>`<li>${x}</li>`).join('')}</ul>`:'');
+  detail.classList.remove('swap'); void detail.offsetWidth; detail.classList.add('swap');
+}
+function clearFilter(){board.classList.remove('filtering');nodes.forEach(n=>n.classList.remove('match'));document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));}
+function clearSel(){nodes.forEach(n=>n.classList.remove('sel'));}
+function intro(){show('How to read it','Click any box, or press “Walk through”','Data moves left to right: from the customer’s systems, through Airflow on AWS, into a medallion lakehouse in Snowflake, through a numbers gate, to the app and the AI.');}
+
+nodes.forEach(n=>n.addEventListener('click',()=>{
+  endTour(); clearFilter(); clearSel(); n.classList.add('sel');
+  const d=NODES[n.dataset.id]; show(d.s,d.t,d.p,d.l);
+}));
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  endTour(); clearSel();
+  const on=c.classList.contains('on'); clearFilter();
+  if(on){intro();return;}
+  c.classList.add('on'); board.classList.add('filtering');
+  nodes.forEach(n=>{if((n.dataset.p||'').split(' ').includes(c.dataset.pillar))n.classList.add('match');});
+  const p=PILLARS[c.dataset.pillar]; show('Highlight',p.t,p.p,p.l);
+}));
+
+function goStep(i){
+  clearFilter(); clearSel();
+  step=(i+STEPS.length)%STEPS.length;
+  board.classList.add('touring');
+  cols.forEach((c,k)=>c.classList.toggle('lit',k===step));
+  pipes.forEach((p,k)=>p.classList.toggle('fast',k===step));
+  show('Walk through',STEPS[step].t,STEPS[step].p);
+  if(timer){prog.style.transition='none';prog.style.width='0';void prog.offsetWidth;prog.style.transition='width 6s linear';prog.style.width='100%';}
+}
+function startTour(){
+  document.body.classList.add('touring-on');
+  document.getElementById('play').textContent='❚❚ Pause';
+  timer=setInterval(()=>goStep(step+1),6000); goStep(step<0?0:step);
+}
+function stopTour(){
+  if(timer){clearInterval(timer);timer=null;}
+  document.body.classList.remove('touring-on');
+  document.getElementById('play').textContent='▶ Walk through';
+}
+function endTour(){stopTour();step=-1;board.classList.remove('touring');cols.forEach(c=>c.classList.remove('lit'));pipes.forEach(p=>p.classList.remove('fast'));}
+document.getElementById('play').addEventListener('click',()=>timer?stopTour():startTour());
+document.getElementById('next').addEventListener('click',()=>{stopTour();goStep(step+1);});
+document.getElementById('prev').addEventListener('click',()=>{stopTour();goStep(step<0?STEPS.length-1:step-1);});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){stopTour();goStep(step+1);}
+  else if(e.key==='ArrowLeft'){stopTour();goStep(step<0?STEPS.length-1:step-1);}
+  else if(e.key==='Escape'){endTour();clearFilter();clearSel();intro();}
+  else if(e.key===' '&&e.target===document.body){e.preventDefault();timer?stopTour():startTour();}
+});
+intro();
+</script>
+</body>
+</html>
