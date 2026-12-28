@@ -13,7 +13,7 @@ function live(value){
   const copy=Array.isArray(value)?[]:{};
   for(const k of Object.keys(value)){
     const v=value[k];
-    if(typeof v==='string')Object.defineProperty(copy,k,{get:()=>tr(v),enumerable:true});
+    if(typeof v==='string'&&/[\u0600-\u06FF]/.test(v))Object.defineProperty(copy,k,{get:()=>tr(v),enumerable:true});
     else copy[k]=live(v);
   }
   return copy;
